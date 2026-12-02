@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install WebP tools
+        run: sudo apt-get update && sudo apt-get install --yes webp
+      # same Ruby setup as jekyll.yml
+      - uses: ruby/setup-ruby@afeafc3d1ab54a631816aba4c914a0081c12ff2f
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+          cache-version: 0
+      - name: Build with Jekyll
+        run: make webp-all && bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
