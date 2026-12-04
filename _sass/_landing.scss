@@ -830,8 +830,8 @@ section {
 	cursor: pointer;
 }
 
-// The hero's only action: a plain text link, its arrow marking that it
-// leaves the page.
+// The hero's actions: plain text links, stacked. A diagonal arrow marks a link
+// that leaves the site, a chevron one that stays on it.
 .hero-action {
 	display: inline-flex;
 	align-items: center;
