@@ -135,8 +135,8 @@ body {
 // widths: that is what lines the cells up from row to row.
 .download-row {
 	display: grid;
-	grid-template-columns: 2.4rem minmax(0, 20rem) minmax(0, 1fr) 15rem 6rem 2rem;
-	column-gap: 1.6rem;
+	grid-template-columns: 2.4rem minmax(0, 20rem) minmax(0, 1fr) 13.5rem 10rem 2rem;
+	column-gap: 1.2rem;
 	align-items: center;
 	min-height: 5.4rem;
 	padding: 1rem 1.2rem;
@@ -193,6 +193,7 @@ body {
 .download-row-version {
 	grid-column: 5;
 	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
 }
 
 .download-row-arrow {
