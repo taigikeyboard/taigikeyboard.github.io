@@ -1,7 +1,7 @@
 {
-  "version": "3.9.0",
-  "tag": "desktop-3.9.0",
-  "downloadURL": "https://dl.taigikeyboard.tw/desktop/taigikeyboard-3.9.0-1.x86_64.rpm",
-  "sha256": "f8c7fe0ba653953799f0076d4f0fb35b409b3f3114fa0a8068a0b300243ddb27",
-  "releasePageURL": "https://github.com/taigikeyboard/taigikeyboard/releases/tag/desktop-3.9.0"
+  "version": "2026.12.0",
+  "tag": "desktop-2026.12.0",
+  "downloadURL": "https://dl.taigikeyboard.tw/desktop/taigikeyboard-2026.12.0-1.x86_64.rpm",
+  "sha256": "03e1f9397aded6e87b56172e4dbe0cdfb0916628860ccf9d553385a8e11a9908",
+  "releasePageURL": "https://github.com/taigikeyboard/taigikeyboard/releases/tag/desktop-2026.12.0"
 }

@@ -1,5 +1,7 @@
 {
-  "version": "3.9.0",
-  "tag": "desktop-3.9.0",
-  "releasePageURL": "https://github.com/taigikeyboard/taigikeyboard/releases/tag/desktop-3.9.0"
+  "version": "2026.12.0",
+  "tag": "desktop-2026.12.0",
+  "downloadURL": "https://dl.taigikeyboard.tw/desktop/TaigiKeyboard-2026.12.0-extension.zip",
+  "sha256": "62e72bba64a216020eff3b9a3aed80257a29feacc7c9d10b88e1e783f9712afc",
+  "releasePageURL": "https://github.com/taigikeyboard/taigikeyboard/releases/tag/desktop-2026.12.0"
 }
