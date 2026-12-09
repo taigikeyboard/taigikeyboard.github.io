@@ -32,7 +32,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install --yes webp
       - name: Setup Ruby
         # https://github.com/ruby/setup-ruby/releases/tag/v1.310.0
-        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7
         with:
           ruby-version: '4.0' # Match Gemfile.lock (BUNDLED WITH 4.0.6); needs ruby >= 3.2
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
