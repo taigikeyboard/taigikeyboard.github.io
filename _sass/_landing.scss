@@ -308,20 +308,6 @@ main > section:nth-of-type(even) {
 	clip-path: inset(0 -100vmax);
 }
 
-// A hairline between sections, as wide as their content (inside the gutters).
-main > section + section {
-	position: relative;
-}
-
-main > section + section::before {
-	content: "";
-	position: absolute;
-	top: 0;
-	right: 2rem;
-	left: 2rem;
-	border-top: 1px solid var(--color-border);
-}
-
 .section-title {
 	font-size: 4.8rem;
 	font-weight: 500;
@@ -352,7 +338,7 @@ main > section + section::before {
 // (video first on odd rows), the video column slightly wider; one column with
 // the caption first on narrow screens. The phone recording carries its own
 // device frame, so it gets no box of its own.
-// Each demo is its own band, ruled off like the sections.
+// Each demo is ruled off from the one before.
 .demo-list .demo + .demo {
 	margin-top: 12rem;
 	padding-top: 12rem;
