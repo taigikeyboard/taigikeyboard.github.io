@@ -50,7 +50,8 @@ body {
 	align-items: center;
 	gap: clamp(2.8rem, 4vw, 5.6rem);
 	max-width: calc(var(--hero-width) + 4rem);
-	padding: 4rem 2rem 8rem;
+	// Mozkey's video starts about 108px under its header.
+	padding: 10rem 2rem 8rem;
 }
 
 // The hero's video takes its caption underneath, in small type.
@@ -282,6 +283,20 @@ section {
 	margin: 0 auto;
 }
 
+// A hairline between sections, as wide as their content (inside the gutters).
+main > section + section {
+	position: relative;
+}
+
+main > section + section::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 2rem;
+	left: 2rem;
+	border-top: 1px solid var(--color-border);
+}
+
 .section-title {
 	font-size: 4.8rem;
 	font-weight: 500;
@@ -312,9 +327,11 @@ section {
 // (video first on odd rows), the video column slightly wider; one column with
 // the caption first on narrow screens. The phone recording carries its own
 // device frame, so it gets no box of its own.
-.demo-list {
-	display: grid;
-	gap: 12rem;
+// Each demo is its own band, ruled off like the sections.
+.demo-list .demo + .demo {
+	margin-top: 12rem;
+	padding-top: 12rem;
+	border-top: 1px solid var(--color-border);
 }
 
 .demo {
@@ -411,8 +428,9 @@ section {
 }
 
 @media (max-width: 768px) {
-	.demo-list {
-		gap: 8rem;
+	.demo-list .demo + .demo {
+		margin-top: 8rem;
+		padding-top: 8rem;
 	}
 
 	.hero,
@@ -420,6 +438,10 @@ section {
 	.demo-list .demo:nth-child(odd) {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 2.4rem;
+	}
+
+	.hero {
+		padding-top: 4rem;
 	}
 
 	.demo-list .demo:nth-child(odd) figcaption {
