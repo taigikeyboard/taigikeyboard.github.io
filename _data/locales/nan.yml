@@ -18,6 +18,12 @@ nav_labels:
 hero:
   subtitle: 免費、開源、跨裝置 ê 台灣話拍字家私
   try_web: 台語齒盤網頁版
+  # The hero's download button: its label before the page knows the visitor's
+  # system (it then jumps to the download center), and the labels it swaps in.
+  download: 揀版本下載
+  download_for: 下載 %s 版
+  get_on: 佇 %s 下載
+  other_systems: 其他系統
   lead: 台羅、白話字、方音符號、漢羅濫、全羅攏會使拍，辭典嘛會使家己整理，電腦、手機仔、網頁免安裝版本攏有做。
 demo:
   title: 實際操作

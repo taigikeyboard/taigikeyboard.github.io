@@ -18,6 +18,12 @@ nav_labels:
 hero:
   subtitle: A free, open-source, cross-platform Taiwanese input method
   try_web: Try it in your browser
+  # The hero's download button: its label before the page knows the visitor's
+  # system (it then jumps to the download center), and the labels it swaps in.
+  download: Choose a download
+  download_for: Download for %s
+  get_on: Get it on %s
+  other_systems: Other systems
   lead: Type in Tâi-lô, Pe̍h-ōe-jī, Phonetic Symbols, mixed or full romanization, and curate your own dictionary, on computers, phones or the no-install web version.
 demo:
   title: See it in action

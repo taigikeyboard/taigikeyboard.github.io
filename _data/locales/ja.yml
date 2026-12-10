@@ -18,6 +18,12 @@ nav_labels:
 hero:
   subtitle: 無料・オープンソースで、幅広いOSに対応する台湾語入力ツール
   try_web: ブラウザで試す
+  # The hero's download button: its label before the page knows the visitor's
+  # system (it then jumps to the download center), and the labels it swaps in.
+  download: ダウンロード版を選ぶ
+  download_for: "%s版をダウンロード"
+  get_on: "%sで入手"
+  other_systems: 他のOS
   lead: 台羅・白話字・方音符号・漢羅混じり・全ローマ字で入力でき、辞書も自分で整理でき、パソコン・スマートフォン・インストール不要のWeb版があります。
 demo:
   title: 実際の操作

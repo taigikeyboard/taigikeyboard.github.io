@@ -144,6 +144,38 @@ when their own data file names the same release too (no Arch arm64).
 				</h1>
 				<p class="hero-subtitle">{{ translation.hero.subtitle }}</p>
 				<p class="hero-lead">{{ translation.hero.lead }}</p>
+				{%- comment -%}
+				The download button jumps to the download center until
+				assets/hero-download.js recognizes the visitor's system and points it
+				at that system's installer or store page, with the "other systems"
+				link beside it. A system missing from data-targets keeps the jump.
+				{%- endcomment -%}
+				{%- capture hero_targets -%}
+				{
+				"ios": {"href": {{ site.appstore_link | jsonify }}, "external": true, "label": {{ translation.hero.get_on | replace: '%s', 'App Store' | jsonify }}, "meta": "iPhone · iPad · iOS 17+"},
+				"android": {"href": {{ site.playstore_link | jsonify }}, "external": true, "label": {{ translation.hero.get_on | replace: '%s', 'Google Play' | jsonify }}, "meta": "Android 9+"}
+				{%- if site.chromeos_link -%},
+				"chromeos": {"href": {{ site.chromeos_link | jsonify }}, "external": true, "label": {{ translation.hero.get_on | replace: '%s', 'Chrome Web Store' | jsonify }}, "meta": "ChromeOS 116+"}
+				{%- endif -%}
+				{%- if macos_download_url != "" -%},
+				"macos": {"href": {{ macos_download_url | jsonify }}, "label": {{ translation.hero.download_for | replace: '%s', 'macOS' | jsonify }}, "meta": {{ "macOS 14+ · " | append: site.data.macos_release.version | append: " · PKG" | jsonify }}}
+				{%- endif -%}
+				{%- if windows_download_url != "" -%},
+				"windows": {"href": {{ windows_download_url | jsonify }}, "label": {{ translation.hero.download_for | replace: '%s', 'Windows' | jsonify }}, "meta": {{ "Windows 10+ · " | append: site.data.windows_release.version | append: " · x64 / Arm64" | jsonify }}}
+				{%- endif %}
+				}
+				{%- endcapture %}
+				<div class="hero-actions">
+					<a class="hero-download" href="#download" data-hero-download data-targets="{{ hero_targets | strip_newlines | escape }}">
+						<svg class="hero-download-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 18v3h16v-3" /></svg>
+						<span class="hero-download-copy">
+							<strong data-label>{{ translation.hero.download }}</strong>
+							<small data-meta>macOS · Windows · Linux · iOS · Android</small>
+						</span>
+						<svg class="hero-download-external" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><path d="M7 17 17 7M9 7h8v8" /></svg>
+					</a>
+					<a class="hero-other" href="#download" data-hero-other hidden>{{ translation.hero.other_systems }}<span aria-hidden="true">↓</span></a>
+				</div>
 				<a class="hero-action" href="{{ site.web_link }}" target="_blank" rel="noopener noreferrer">{{ translation.hero.try_web }}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
 			</div>
 			{% include demo-figure.html video=site.data.demo_videos.first preload="metadata" %}
@@ -423,6 +455,7 @@ when their own data file names the same release too (no Arch arm64).
 	<script src="{{ '/assets/feature-slideshow.js' | relative_url }}" defer></script>
 	{% endif %}
 	<script src="{{ '/assets/demo-videos.js' | relative_url }}" defer></script>
+	<script src="{{ '/assets/hero-download.js' | relative_url }}" defer></script>
 	<script src="{{ '/assets/install-tabs.js' | relative_url }}" defer></script>
 	<script src="{{ '/assets/language-switcher.js' | relative_url }}" defer></script>
 	<script src="{{ '/assets/navbar.js' | relative_url }}" defer></script>
