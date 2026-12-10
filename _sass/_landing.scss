@@ -1052,14 +1052,16 @@ main > section:nth-of-type(even) {
 	margin: 3.2rem 0 1.6rem;
 }
 
-// The picked system's requirement, under the buttons once the page knows it.
-.hero-requires {
+// What the picked system's download is and needs, under the buttons once the
+// page knows the system.
+.hero-details {
 	margin: -0.6rem 0 1.6rem;
-	font-size: 1.4rem;
+	font-size: 1.3rem;
+	line-height: 1.6;
 	color: var(--color-text-secondary);
 }
 
-.hero-requires[hidden] {
+.hero-details[hidden] {
 	display: none;
 }
 

@@ -2,8 +2,8 @@
 (() => {
 	const button = document.querySelector("[data-hero-download]");
 	const other = document.querySelector("[data-hero-other]");
-	const requires = document.querySelector("[data-hero-requires]");
-	if (!button || !other || !requires) {
+	const details = document.querySelector("[data-hero-details]");
+	if (!button || !other || !details) {
 		return;
 	}
 	const targets = JSON.parse(button.dataset.targets);
@@ -36,7 +36,11 @@
 		button.querySelector(".hero-download-external").hidden = false;
 	}
 	button.querySelector("[data-label]").textContent = target.label;
-	requires.textContent = target.requires;
-	requires.hidden = false;
+	details.replaceChildren(
+		...target.details.flatMap((line, index) =>
+			index ? [document.createElement("br"), line] : [line],
+		),
+	);
+	details.hidden = false;
 	other.hidden = false;
 })();
