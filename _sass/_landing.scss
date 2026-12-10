@@ -41,15 +41,39 @@ body {
 
 
 // The hero alone fills the first screen below the sticky navbar
-// (--navbar-height tracks its one-row and two-row layouts).
+// (--navbar-height tracks its one-row and two-row layouts): its copy beside
+// the first demo video, in the demo rows' proportions.
 .hero {
-	display: flex;
-	flex-direction: column;
+	display: grid;
+	grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+	align-content: center;
 	align-items: center;
-	justify-content: center;
+	gap: clamp(4rem, 6vw, 8rem);
 	min-height: calc(100svh - var(--navbar-height));
 	padding: 6rem 2rem 10rem;
-	text-align: center;
+}
+
+// The hero's video takes its caption underneath, in small type.
+.hero .demo {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.2rem;
+}
+
+.hero .demo figcaption {
+	order: 1;
+	gap: 0.2rem;
+	max-width: none;
+}
+
+.hero .demo-title {
+	font-size: 1.6rem;
+	letter-spacing: 0;
+}
+
+.hero .demo-label,
+.hero .demo-description {
+	font-size: 1.4rem;
+	line-height: 1.6;
 }
 
 .policy-content {
@@ -92,7 +116,7 @@ body {
 	font-size: 5.6rem;
 	font-weight: 500;
 	line-height: 1.2;
-	margin-bottom: 3.6rem;
+	margin-bottom: 2.4rem;
 	color: var(--color-text-primary);
 	letter-spacing: -0.015em;
 }
@@ -100,7 +124,7 @@ body {
 .hero-subtitle {
 	font-size: 2.6rem;
 	color: var(--color-text-secondary);
-	margin-bottom: 8rem;
+	margin-bottom: 4rem;
 	font-weight: 400;
 	line-height: 1.45;
 }
@@ -273,9 +297,10 @@ section {
 	margin-bottom: 0;
 }
 
-// One demo per row: caption beside video, sides alternating, the video column
-// slightly wider; one column with the caption first on narrow screens. The
-// phone recording carries its own device frame, so it gets no box of its own.
+// One demo per row: caption beside video, sides alternating from the hero's
+// (video first on odd rows), the video column slightly wider; one column with
+// the caption first on narrow screens. The phone recording carries its own
+// device frame, so it gets no box of its own.
 .demo-list {
 	display: grid;
 	gap: 12rem;
@@ -289,7 +314,7 @@ section {
 	margin: 0;
 }
 
-.demo:nth-child(even) {
+.demo-list .demo:nth-child(odd) {
 	grid-template-columns: minmax(0, 1.07fr) minmax(0, 0.93fr);
 }
 
@@ -300,13 +325,13 @@ section {
 	overflow: hidden;
 }
 
-.demo-desktop .demo-frame {
+.demo-frame-desktop {
 	border: 1px solid var(--color-border);
 	border-radius: 20px;
 	background-color: var(--color-surface);
 }
 
-.demo-phone .demo-frame {
+.demo-frame-phone {
 	max-width: 32rem;
 }
 
@@ -325,7 +350,7 @@ section {
 }
 
 // Over the status bar, clear of the keyboard's Enter key.
-.demo-phone .demo-toggle {
+.demo-frame-phone .demo-toggle {
 	top: 1.6rem;
 	right: 2rem;
 	bottom: auto;
@@ -351,7 +376,7 @@ section {
 	text-wrap: balance;
 }
 
-.demo:nth-child(even) figcaption {
+.demo-list .demo:nth-child(odd) figcaption {
 	order: 1;
 }
 
@@ -379,13 +404,14 @@ section {
 		gap: 8rem;
 	}
 
+	.hero,
 	.demo,
-	.demo:nth-child(even) {
+	.demo-list .demo:nth-child(odd) {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 2.4rem;
 	}
 
-	.demo:nth-child(even) figcaption {
+	.demo-list .demo:nth-child(odd) figcaption {
 		order: 0;
 	}
 
@@ -1360,7 +1386,7 @@ footer {
 
 	.hero h1 {
 		font-size: 2.8rem;
-		margin-bottom: 2.8rem;
+		margin-bottom: 1.6rem;
 	}
 
 	.hero-logo {
@@ -1370,7 +1396,7 @@ footer {
 
 	.hero-subtitle {
 		font-size: 1.8rem;
-		margin-bottom: 5.6rem;
+		margin-bottom: 2.4rem;
 	}
 
 	.phone-preview {

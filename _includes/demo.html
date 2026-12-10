@@ -1,31 +1,8 @@
-<section id="demo">
-	<h2 class="section-title">{{ translation.demo.title }}</h2>
+{% comment %}The first demo video sits in the hero; the rest follow it here.{% endcomment %}
+<section id="demo" aria-label="{{ translation.demo.title | escape }}">
 	<div class="demo-list">
-		{% for video in site.data.demo_videos %}
-		{% assign copy = translation.demo.videos[video.id] %}
-		{% assign source = '/assets/demo/' | append: video.id %}
-		<figure class="demo {% if video.height > video.width %}demo-phone{% else %}demo-desktop{% endif %}">
-			<figcaption>
-				<span class="demo-label">{{ copy.label }}</span>
-				<strong class="demo-title" id="demo-{{ video.id }}-title">{{ copy.title }}</strong>
-				<span class="demo-description" id="demo-{{ video.id }}-description">{{ copy.description }}</span>
-			</figcaption>
-			<div class="demo-frame">
-				<video class="demo-video" controls muted loop playsinline preload="none"
-					width="{{ video.width }}" height="{{ video.height }}"
-					poster="{{ source | append: '.webp' | relative_url }}"
-					aria-labelledby="demo-{{ video.id }}-title" aria-describedby="demo-{{ video.id }}-description">
-					<source src="{{ source | append: '.mp4' | relative_url }}" type="video/mp4">
-					{{ translation.demo.fallback }}
-				</video>
-				<button class="demo-toggle" type="button" data-play="{{ translation.demo.play | escape }}"
-					data-pause="{{ translation.demo.pause | escape }}" aria-label="{{ translation.demo.play | escape }}"
-					aria-describedby="demo-{{ video.id }}-title" hidden>
-					<svg class="demo-play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" /></svg>
-					<svg class="demo-pause-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h3v14H8zM13 5h3v14h-3z" /></svg>
-				</button>
-			</div>
-		</figure>
+		{% for video in site.data.demo_videos offset: 1 %}
+		{% include demo-figure.html video=video %}
 		{% endfor %}
 	</div>
 </section>
