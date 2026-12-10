@@ -16,6 +16,32 @@ nav_labels:
 hero:
   subtitle: 免費、開源、跨裝置 ê 台灣話拍字家私
   try_web: 台語齒盤網頁版
+demo:
+  title: 實際操作
+  play: 播放影片
+  pause: 暫停影片
+  fallback: 你 ê 瀏覽器無支援影片，內容請看下跤 ê 說明。
+  videos:
+    web-tl:
+      label: 電腦・網頁版・教育部台羅
+      title: 拍台羅，揀漢字
+      description: 一面拍字一面出現候選詞，揀好就轉做漢字。
+    android:
+      label: 手機仔・Android
+      title: 手機仔嘛仝款好拍
+      description: 候選詞排佇齒盤頂懸，漢字佮羅馬字做伙看。
+    web-poj:
+      label: 電腦・網頁版・白話字
+      title: 白話字，暗色模式
+      description: 會當用白話字拍字，候選視窗嘛綴系統變做暗色。
+    web-tps:
+      label: 電腦・網頁版・方音符號
+      title: 方音符號，有小齒盤
+      description: 方音符號直接拍，畫面下跤 ê 小齒盤共你講鍵位。
+    web-look:
+      label: 電腦・網頁版・自訂外觀
+      title: 候選視窗照你 ê 意思
+      description: 候選視窗 ê 排列、字型佮大細，攏會當家己調整。
 about:
   title: 關於台語齒盤
   paragraphs:

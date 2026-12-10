@@ -16,6 +16,32 @@ nav_labels:
 hero:
   subtitle: A free, open-source, cross-platform Taiwanese input method
   try_web: Try it in your browser
+demo:
+  title: See it in action
+  play: Play video
+  pause: Pause video
+  fallback: Your browser doesn't support video. The description below covers what it shows.
+  videos:
+    web-tl:
+      label: Computer · Web · Tâi-lô
+      title: Type Tâi-lô, pick Hanji
+      description: Candidates appear as you type; pick one and it becomes Hanji.
+    android:
+      label: Phone · Android
+      title: Just as easy on a phone
+      description: Candidates sit above the keyboard, Hanji paired with romanization.
+    web-poj:
+      label: Computer · Web · Pe̍h-ōe-jī
+      title: Pe̍h-ōe-jī in dark mode
+      description: Type in Pe̍h-ōe-jī; the candidate window follows dark mode too.
+    web-tps:
+      label: Computer · Web · Phonetic Symbols
+      title: Phonetic Symbols with a mini keyboard
+      description: Type Taiwanese Phonetic Symbols directly; the mini keyboard shows where each key is.
+    web-look:
+      label: Computer · Web · Appearance
+      title: A candidate window your way
+      description: Adjust the candidate window's layout, font and size.
 about:
   title: About TaigiKeyboard
   paragraphs:

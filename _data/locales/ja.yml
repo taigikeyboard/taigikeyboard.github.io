@@ -16,6 +16,32 @@ nav_labels:
 hero:
   subtitle: 無料・オープンソースで、幅広いOSに対応する台湾語入力ツール
   try_web: ブラウザで試す
+demo:
+  title: 実際の操作
+  play: 動画を再生
+  pause: 動画を一時停止
+  fallback: お使いのブラウザは動画に対応していません。内容は下の説明をご覧ください。
+  videos:
+    web-tl:
+      label: パソコン・Web版・教育部台羅
+      title: 台羅で入力して漢字を選ぶ
+      description: 入力に合わせて変換候補が表示され、選ぶと漢字になります。
+    android:
+      label: スマートフォン・Android
+      title: スマートフォンでも同じように
+      description: 変換候補はキーボードの上に、漢字とローマ字を並べて表示します。
+    web-poj:
+      label: パソコン・Web版・白話字
+      title: 白話字とダークモード
+      description: 白話字で入力でき、候補ウィンドウもダークモードに合わせて表示されます。
+    web-tps:
+      label: パソコン・Web版・方音符号
+      title: ミニキーボード付きの方音符号
+      description: 方音符号を直接入力でき、画面下のミニキーボードがキーの位置を示します。
+    web-look:
+      label: パソコン・Web版・外観のカスタマイズ
+      title: 好みに合わせた候補ウィンドウ
+      description: 候補ウィンドウの並び方、フォント、サイズを調整できます。
 about:
   title: TaigiKeyboardについて
   paragraphs:

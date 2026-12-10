@@ -1,0 +1,157 @@
+// Records the website's desktop demo videos from the live web keyboard.
+//
+//   node tools/record-web-demo.mjs [scene...]
+//
+// Playwright comes from the TaigiKeyboard checkout's web package (set
+// PLAYWRIGHT_FROM to another package.json that depends on @playwright/test).
+// Raw WebM recordings land in tools/.demo-raw/<scene>.webm (git-ignored), then
+// tools/encode-demo.sh turns each into the published assets/demo/ files,
+// trimmed to start where the typing starts.
+
+import { execFileSync } from "node:child_process";
+import { mkdir, rename } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const playwrightFrom =
+  process.env.PLAYWRIGHT_FROM ??
+  resolve(root, "../taigikeyboard/web/package.json");
+const { chromium } = createRequire(playwrightFrom)("@playwright/test");
+
+const URL = process.env.DEMO_URL ?? "https://taigikeyboard.tw/web/";
+const OUT = join(root, "tools/.demo-raw");
+// The page lays out at 1280x720 CSS pixels and is drawn at 2x (the recorder
+// ignores the context's deviceScaleFactor, so Chromium is launched with it),
+// then the video is cropped to the text and candidate window so they stay
+// legible on a phone.
+const VIEWPORT = { width: 1280, height: 720 };
+const SCALE = 2;
+const TYPING_AREA = { x: 280, y: 40, width: 720, height: 405 };
+
+/**
+ * Each scene: stored settings, a title, lines of words, the paragraphs they must
+ * produce, and an optional crop other than TYPING_AREA. A word is typed key by
+ * key and committed with Enter (the first candidate); a ranking change on the
+ * live page fails the recording instead of filming the wrong Hanji.
+ */
+const SCENES = {
+  poj: {
+    settings: { inputMode: "poj", candidateAppearanceMode: "dark" },
+    dark: true,
+    title: "Pe̍h-ōe-jī",
+    lines: [["goa", "chin", "ai", "taioan"], ["kinajit", "lai", "khi", "chhittho"]],
+    expected: ["我真愛台灣", "今仔日來去𨑨迌"],
+  },
+  tps: {
+    settings: { inputMode: "tps", tpsKeyboardShown: true },
+    title: "方音符號",
+    // Tall enough for the mini keyboard at the bottom of the page.
+    area: { ...TYPING_AREA, height: 660 },
+    // trace: tps_layout.rs x→ㄌ 0→ㄢ 2→ㄉ 9→ㄞ j→ㄨ ;→ㄤ r→ㄐ u→ㄧ p→ㄣ
+    // c→ㄏ *→ㆩ; tones 4→ˋ (2nd) 6→ˊ (5th). Checked against the live page:
+    // "x04296j06x;6" → 咱台灣人, "rupcj*cu4" → 真歡喜.
+    lines: [["x04296j06x;6"], ["rupcj*cu4"]],
+    expected: ["咱台灣人", "真歡喜"],
+  },
+  look: {
+    settings: {
+      candidateLayout: "horizontal",
+      candidateTextSize: "23",
+      candidateDisplayMode: "combined",
+      fontType: "genYoMin",
+    },
+    title: "候選視窗",
+    lines: [["taiuan", "lang"], ["tsiahpng"]],
+    expected: ["台灣人", "食飯"],
+  },
+};
+
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+
+async function record(browser, name, scene) {
+  const context = await browser.newContext({
+    viewport: VIEWPORT,
+    colorScheme: scene.dark ? "dark" : "light",
+    recordVideo: {
+      dir: OUT,
+      size: { width: VIEWPORT.width * SCALE, height: VIEWPORT.height * SCALE },
+    },
+  });
+  await context.addInitScript((values) => {
+    localStorage.setItem("taigi.settings", JSON.stringify({ values }));
+    localStorage.setItem("taigi.sidebar", "closed");
+  }, scene.settings);
+  const page = await context.newPage();
+  // The video starts with the page, a moment before this: the trim lands just
+  // before the typing, which the pause below absorbs.
+  const recordingStart = Date.now();
+  await page.goto(URL);
+  const editor = page.locator("#text");
+  await editor.waitFor();
+  await page
+    .locator('#message[data-state="ready"]')
+    .waitFor({ state: "attached", timeout: 60_000 });
+  await editor.evaluate((element) => element.taigiEditor.setMarkdown(""));
+  await editor.focus();
+  await page.locator("#title").fill(scene.title);
+  await editor.focus();
+  const typingStart = (Date.now() - recordingStart) / 1000;
+  await pause(800);
+  for (const [index, line] of scene.lines.entries()) {
+    if (index > 0) {
+      await editor.press("Enter");
+    }
+    for (const word of line) {
+      await editor.pressSequentially(word, { delay: 140 });
+      await pause(700);
+      await editor.press("Enter");
+      await pause(350);
+    }
+  }
+  await pause(1500);
+  const typed = await editor.evaluate((element) =>
+    element.taigiEditor.markdown().split(/\n+/).filter(Boolean),
+  );
+  if (typed.join("\n") !== scene.expected.join("\n")) {
+    throw new Error(
+      `Scene ${name} typed ${JSON.stringify(typed)}, expected ${JSON.stringify(scene.expected)}: update its words.`,
+    );
+  }
+  const video = page.video();
+  await context.close();
+  const raw = join(OUT, `${name}.webm`);
+  await rename(await video.path(), raw);
+  const { area = TYPING_AREA } = scene;
+  const crop = [area.width, area.height, area.x, area.y]
+    .map((pixels) => pixels * SCALE)
+    .join(":");
+  execFileSync(
+    join(root, "tools/encode-demo.sh"),
+    [raw, `web-${name}`, typingStart.toFixed(2), area.width * SCALE, crop],
+    { stdio: "inherit" },
+  );
+}
+
+const requested = process.argv.slice(2);
+const names = requested.length ? requested : Object.keys(SCENES);
+const unknown = names.filter((name) => !(name in SCENES));
+if (unknown.length) {
+  console.error(
+    `Unknown scene: ${unknown.join(", ")}. Scenes: ${Object.keys(SCENES).join(", ")}.`,
+  );
+  process.exit(1);
+}
+await mkdir(OUT, { recursive: true });
+const browser = await chromium.launch({
+  args: [`--force-device-scale-factor=${SCALE}`],
+});
+try {
+  for (const name of names) {
+    await record(browser, name, SCENES[name]);
+    console.log(`recorded ${name}`);
+  }
+} finally {
+  await browser.close();
+}

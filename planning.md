@@ -1,3 +1,10 @@
+# Demo videos — 2026-12-10
+
+- User approved (auto mode): new `#demo` section between hero and download, mozkey-style stacked blocks (video over label/title/description), autoplay while ≥50% on screen, corner pause button, muted loop, poster, no autoplay with reduced motion; native controls without JavaScript.
+- Videos: user's `web.mp4` (TL, cropped to typing area) and `android.mp4`; POJ dark, TPS mini keyboard and candidate-window appearance scenes recorded by `tools/record-web-demo.mjs` from the live web keyboard (2x via `--force-device-scale-factor`, cropped). `tools/encode-demo.sh` → H.264 MP4 + JPG poster; WebP poster from `make webp-all`. WebM dropped (VP9 larger than H.264 here).
+- Not yet: macOS / Windows native and mobile custom theme / custom layout recordings — user records; add an entry to `_data/demo_videos.yml` + `demo.videos.<id>` in each locale.
+- Best practices: code-review rules §1–5; reuse existing section/title styles, Apple media-control sizing from install viewer, data-driven Liquid loop like install screenshots.
+
 # Installation screenshots — 2026-10-26
 
 - Fix reviewed composition: CSS focus windows on macOS Input Sources and Windows language/keyboard controls, with locale-specific bounds and original-image links. Full-width stage centers with progress dots;360px/240px stage improves proportions. Shared caption/image/command rows via subgrid reserve actual text height rather than fixed oversized caption minimums. Restore normal print flow. Independent pre-review approved; verify every locale focus plus fixed-arrow and noJS/print cases.
