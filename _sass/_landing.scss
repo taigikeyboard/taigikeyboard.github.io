@@ -10,10 +10,10 @@
 	--color-text-secondary: #6b6b70;
 	--color-border: rgba(0, 0, 0, 0.08);
 	--font-size-body: 2.1rem;
-	// Shared by the navbar, every section and the footer; excludes the 2rem
-	// side gutters.
+	// Shared by every section and the footer; excludes the 2rem side gutters.
 	--content-width: 106rem;
-	// The hero alone runs wider, so the title fits on one line beside its video.
+	// The hero and the navbar run wider, so the title fits on one line beside
+	// its video.
 	--hero-width: 118rem;
 	// Reading measure for prose inside the wider content column.
 	--prose-width: 76rem;

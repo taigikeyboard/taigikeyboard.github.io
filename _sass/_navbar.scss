@@ -16,7 +16,8 @@ html {
 }
 
 .navbar-container {
-	max-width: var(--content-width);
+	// As wide as the hero below it.
+	max-width: var(--hero-width);
 	margin: 0 auto;
 	display: flex;
 	justify-content: space-between;
