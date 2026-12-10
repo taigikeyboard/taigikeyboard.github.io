@@ -362,33 +362,21 @@ when their own data file names the same release too (no Arch arm64).
 		<section id="keys" class="keys-section">
 			<h2 class="section-title">{{ translation.keys.title }}</h2>
 			<p class="keys-lead">{{ translation.keys.lead }}</p>
-			<div class="keys-tables">
-				<div class="keys-group">
-					<h3>{{ translation.keys.typing_title }}</h3>
-					<table class="keys-table">
-						<thead><tr><th scope="col">{{ translation.keys.key }}</th><th scope="col">{{ translation.keys.action }}</th></tr></thead>
-						<tbody>
-						{%- for row in translation.keys.typing %}
-							<tr><th scope="row">{% assign key_parts = row.keys | split: " / " %}{% for part in key_parts %}{% unless forloop.first %} / {% endunless %}<kbd>{{ part }}</kbd>{% endfor %}</th><td>{{ row.action }}</td></tr>
-						{%- endfor %}
-						</tbody>
-					</table>
-					<p class="keys-note">{{ translation.keys.telex_note }}</p>
-				</div>
-				<div class="keys-group">
-					<h3>{{ translation.keys.global_title }}</h3>
-					<p class="keys-note">{{ translation.keys.global_note }}</p>
-					<table class="keys-table">
-						<thead><tr><th scope="col">{{ translation.keys.key }}</th><th scope="col">{{ translation.keys.action }}</th></tr></thead>
-						<tbody>
-						{%- for row in translation.keys.global %}
-							<tr><th scope="row"><kbd>{{ row.keys }}</kbd></th><td>{{ row.action }}</td></tr>
-						{%- endfor %}
-						</tbody>
-					</table>
-					<p class="keys-note">{{ translation.keys.backtick_note }}</p>
-				</div>
-			</div>
+			<table class="keys-table">
+				<thead><tr><th scope="col">{{ translation.keys.action }}</th><th scope="col">macOS</th><th scope="col">Windows · Linux</th></tr></thead>
+				{%- for group in site.data.shortcuts %}
+				<tbody>
+					<tr class="keys-group"><th scope="colgroup" colspan="3">{{ translation.keys.groups[group.group] }}</th></tr>
+					{%- for row in group.rows %}
+					<tr>
+						<th scope="row">{{ translation.keys.actions[row.id] }}</th>
+						<td data-platform="macOS">{% for chord in row.mac %}<kbd>{{ chord }}</kbd>{% endfor %}</td>
+						<td data-platform="Windows · Linux">{% for chord in row.pc %}<kbd>{{ chord }}</kbd>{% endfor %}</td>
+					</tr>
+					{%- endfor %}
+				</tbody>
+				{%- endfor %}
+			</table>
 		</section>
 		{% if site.enable_features %}
 		<section id="features" class="features-grid-section">
