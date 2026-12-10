@@ -13,6 +13,8 @@
 	// Shared by the navbar, every section and the footer; excludes the 2rem
 	// side gutters.
 	--content-width: 106rem;
+	// The hero alone runs wider, so the title fits on one line beside its video.
+	--hero-width: 128rem;
 	// Reading measure for prose inside the wider content column.
 	--prose-width: 76rem;
 	--navbar-height: 7rem;
@@ -40,17 +42,15 @@ body {
 }
 
 
-// The hero alone fills the first screen below the sticky navbar
-// (--navbar-height tracks its one-row and two-row layouts): its copy beside
-// the first demo video, in the demo rows' proportions.
+// The hero: its copy beside the first demo video, wider than the other
+// sections and close under the navbar.
 .hero {
 	display: grid;
-	grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
-	align-content: center;
-	align-items: center;
-	gap: clamp(4rem, 6vw, 8rem);
-	min-height: calc(100svh - var(--navbar-height));
-	padding: 6rem 2rem 10rem;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+	align-items: start;
+	gap: clamp(4rem, 5vw, 7rem);
+	max-width: calc(var(--hero-width) + 4rem);
+	padding: 4rem 2rem 8rem;
 }
 
 // The hero's video takes its caption underneath, in small type.
@@ -112,10 +112,13 @@ body {
 	margin-bottom: 1.5rem;
 }
 
+// One line at every width: the size follows the viewport while the hero has
+// two columns; the narrow-screen sizes below take over in one column.
 .hero h1 {
-	font-size: 5.6rem;
+	font-size: clamp(2.8rem, 3.6vw, 5rem);
 	font-weight: 500;
 	line-height: 1.2;
+	white-space: nowrap;
 	margin-bottom: 2.4rem;
 	color: var(--color-text-primary);
 	letter-spacing: -0.015em;
@@ -1304,10 +1307,6 @@ footer {
 		height: 554px;
 	}
 
-	.hero h1 {
-		font-size: 3.6rem;
-	}
-
 	.hero-logo {
 		width: 56px;
 		height: 56px;
@@ -1385,7 +1384,6 @@ footer {
 	}
 
 	.hero h1 {
-		font-size: 2.8rem;
 		margin-bottom: 1.6rem;
 	}
 
