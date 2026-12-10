@@ -36,7 +36,8 @@ const TYPING_AREA = { x: 280, y: 40, width: 720, height: 405 };
  * title; pick upbeat or neutral ones.
  *
  * Each scene: stored settings, a title, lines of words, the paragraphs they must
- * produce, and an optional crop other than TYPING_AREA. A word is typed key by
+ * produce, and an optional crop other than TYPING_AREA. A word (one or two
+ * syllables in every scene, so all videos type at the same pace) is typed key by
  * key and committed with Enter (the first candidate); a ranking change on the
  * live page fails the recording instead of filming the wrong Hanji.
  */
@@ -60,7 +61,7 @@ const SCENES = {
     // 6→ˊ (5th) 7→˙ (8th). A syllable without a tone mark at the end of a
     // word stays as glyphs (涼風 does), and Shift+letter keys don't reach the
     // page, so the passage skips both. Checked against the live page.
-    lines: [["cu;4vuj5hujhup3"], ["yl4hjo5huj5s86", "o6", "1u3!ug7"]],
+    lines: [["cu;4vuj5", "hujhup3"], ["yl4hjo5", "huj5s86", "o6", "1u3!ug7"]],
     expected: ["享受秋凊", "走揣樹林的祕密"],
   },
   look: {
@@ -70,10 +71,10 @@ const SCENES = {
       candidateDisplayMode: "combined",
       fontType: "genYoMin",
     },
-    // O̍h 電腦真心適: the title, then 網頁設計 from its second paragraph.
-    title: "O̍h 電腦真心適",
-    lines: [["tiannau", "tsin", "simsik"], ["bangiah", "siatke"]],
-    expected: ["電腦真心適", "網頁設計"],
+    // 阿媽兜的好食物 - 甜粿: 過年時仔，挨米的機器真無閒。
+    title: "阿媽兜的好食物 - 甜粿",
+    lines: [["kueni", "si", "a"], ["ebi", "e", "kikhi", "tsin", "boing"]],
+    expected: ["過年時仔", "挨米的機器真無閒"],
   },
 };
 
