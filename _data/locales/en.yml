@@ -24,6 +24,24 @@ hero:
   download_for: Download for %s
   get_on: Get it on %s
   other_systems: Other systems
+  # Two lines under the download button once it knows the visitor's system:
+  # what the download is, then what it needs.
+  details:
+    macos:
+    - Universal (Apple Silicon & Intel) · PKG installer
+    - Requires macOS 14 Sonoma or later · Signed and notarized by Apple
+    windows:
+    - x64 & Arm64 · EXE installer
+    - Requires Windows 10 or later; Arm64 requires Windows 11
+    ios:
+    - iPhone & iPad · App Store
+    - Requires iOS 17 or iPadOS 17 or later
+    android:
+    - Android phones · Google Play
+    - Requires Android 9 or later
+    chromeos:
+    - Chromebook (Arm & x86) · Chrome Web Store
+    - Requires ChromeOS 116 or later
   lead: Type in Tâi-lô, Pe̍h-ōe-jī, Phonetic Symbols, mixed or full romanization, and curate your own dictionary, on computers, phones or the no-install web version.
 demo:
   title: See it in action

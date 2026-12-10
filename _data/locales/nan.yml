@@ -24,6 +24,24 @@ hero:
   download_for: 下載 %s 版
   get_on: 佇 %s 下載
   other_systems: 其他系統
+  # Two lines under the download button once it knows the visitor's system:
+  # what the download is, then what it needs.
+  details:
+    macos:
+    - Universal（Apple Silicon 佮 Intel）· PKG 安裝檔
+    - 愛 macOS 14 Sonoma 抑是較新 ê 版本 · 有 Apple 簽章佮公證
+    windows:
+    - x64 佮 Arm64 · EXE 安裝檔
+    - 愛 Windows 10 抑是較新 ê 版本，Arm64 愛 Windows 11
+    ios:
+    - iPhone 佮 iPad · App Store
+    - 愛 iOS 17、iPadOS 17 抑是較新 ê 版本
+    android:
+    - Android 手機仔 · Google Play
+    - 愛 Android 9 抑是較新 ê 版本
+    chromeos:
+    - Chromebook（Arm 佮 x86）· Chrome Web Store
+    - 愛 ChromeOS 116 抑是較新 ê 版本
   lead: 台羅、白話字、方音符號、漢羅濫、全羅攏會使拍，辭典嘛會使家己整理，電腦、手機仔、網頁免安裝版本攏有做。
 demo:
   title: 實際操作

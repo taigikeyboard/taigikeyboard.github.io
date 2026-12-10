@@ -24,6 +24,24 @@ hero:
   download_for: "%s版をダウンロード"
   get_on: "%sで入手"
   other_systems: 他のOS
+  # Two lines under the download button once it knows the visitor's system:
+  # what the download is, then what it needs.
+  details:
+    macos:
+    - Universal（Apple Silicon・Intel）· PKGインストーラー
+    - macOS 14 Sonoma以降 · Appleによる署名・公証済み
+    windows:
+    - x64・Arm64 · EXEインストーラー
+    - Windows 10以降（Arm64はWindows 11）
+    ios:
+    - iPhone・iPad · App Store
+    - iOS 17・iPadOS 17以降
+    android:
+    - Androidスマートフォン · Google Play
+    - Android 9以降
+    chromeos:
+    - Chromebook（Arm・x86）· Chrome Web Store
+    - ChromeOS 116以降
   lead: 台羅・白話字・方音符号・漢羅混じり・全ローマ字で入力でき、辞書も自分で整理でき、パソコン・スマートフォン・インストール不要のWeb版があります。
 demo:
   title: 実際の操作
