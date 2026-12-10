@@ -19,10 +19,9 @@ hero:
   subtitle: A free, open-source, cross-platform Taiwanese input method
   try_web: Try it in your browser
   lead:
-  # Trailing spaces: the line breaks between them are hidden on phones.
+  # Trailing space: the line break between the two is hidden on phones.
   - "Type in Tâi-lô, Pe̍h-ōe-jī, Phonetic Symbols, mixed or full romanization. "
-  - "Curate your own dictionary. "
-  - On computers and phones, plus a web version with nothing to install.
+  - Curate your own dictionary, on computers, phones or the no-install web version.
 demo:
   title: See it in action
   play: Play video
