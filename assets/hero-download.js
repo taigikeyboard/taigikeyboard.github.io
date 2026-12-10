@@ -2,8 +2,7 @@
 (() => {
 	const button = document.querySelector("[data-hero-download]");
 	const other = document.querySelector("[data-hero-other]");
-	const meta = document.querySelector("[data-hero-meta]");
-	if (!button || !other || !meta) {
+	if (!button || !other) {
 		return;
 	}
 	const targets = JSON.parse(button.dataset.targets);
@@ -36,6 +35,5 @@
 		button.querySelector(".hero-download-external").hidden = false;
 	}
 	button.querySelector("[data-label]").textContent = target.label;
-	meta.textContent = target.meta;
 	other.hidden = false;
 })();

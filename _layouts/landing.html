@@ -152,16 +152,16 @@ when their own data file names the same release too (no Arch arm64).
 				{%- endcomment -%}
 				{%- capture hero_targets -%}
 				{
-				"ios": {"href": {{ site.appstore_link | jsonify }}, "external": true, "label": {{ translation.hero.get_on | replace: '%s', 'App Store' | jsonify }}, "meta": "iPhone · iPad · iOS 17+"},
-				"android": {"href": {{ site.playstore_link | jsonify }}, "external": true, "label": {{ translation.hero.get_on | replace: '%s', 'Google Play' | jsonify }}, "meta": "Android 9+"}
+				"ios": {"href": {{ site.appstore_link | jsonify }}, "external": true, "label": {{ translation.hero.get_on | replace: '%s', 'App Store' | jsonify }}},
+				"android": {"href": {{ site.playstore_link | jsonify }}, "external": true, "label": {{ translation.hero.get_on | replace: '%s', 'Google Play' | jsonify }}}
 				{%- if site.chromeos_link -%},
-				"chromeos": {"href": {{ site.chromeos_link | jsonify }}, "external": true, "label": {{ translation.hero.get_on | replace: '%s', 'Chrome Web Store' | jsonify }}, "meta": "ChromeOS 116+"}
+				"chromeos": {"href": {{ site.chromeos_link | jsonify }}, "external": true, "label": {{ translation.hero.get_on | replace: '%s', 'Chrome Web Store' | jsonify }}}
 				{%- endif -%}
 				{%- if macos_download_url != "" -%},
-				"macos": {"href": {{ macos_download_url | jsonify }}, "label": {{ translation.hero.download_for | replace: '%s', 'macOS' | jsonify }}, "meta": {{ "macOS 14+ · " | append: site.data.macos_release.version | append: " · PKG" | jsonify }}}
+				"macos": {"href": {{ macos_download_url | jsonify }}, "label": {{ translation.hero.download_for | replace: '%s', 'macOS' | jsonify }}}
 				{%- endif -%}
 				{%- if windows_download_url != "" -%},
-				"windows": {"href": {{ windows_download_url | jsonify }}, "label": {{ translation.hero.download_for | replace: '%s', 'Windows' | jsonify }}, "meta": {{ "Windows 10+ · " | append: site.data.windows_release.version | append: " · x64 / Arm64" | jsonify }}}
+				"windows": {"href": {{ windows_download_url | jsonify }}, "label": {{ translation.hero.download_for | replace: '%s', 'Windows' | jsonify }}}
 				{%- endif %}
 				}
 				{%- endcapture %}
@@ -173,7 +173,6 @@ when their own data file names the same release too (no Arch arm64).
 					</a>
 					<a class="hero-other" href="#download" data-hero-other hidden>{{ translation.hero.other_systems }}<span aria-hidden="true">↓</span></a>
 				</div>
-				<p class="hero-download-meta" data-hero-meta>macOS · Windows · Linux · iOS · Android</p>
 				<a class="hero-action" href="{{ site.web_link }}" target="_blank" rel="noopener noreferrer">{{ translation.hero.try_web }}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
 			</div>
 			{% include demo-figure.html video=site.data.demo_videos.first preload="metadata" %}
