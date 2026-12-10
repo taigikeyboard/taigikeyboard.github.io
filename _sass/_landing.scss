@@ -6,6 +6,8 @@
 	--color-accent: #0071e3;
 	--color-bg: #ffffff;
 	--color-surface: #fbfbfd;
+	// Apple's light grey, for every other section band and the footer.
+	--color-band: #f5f5f7;
 	--color-text-primary: #1d1d1f;
 	--color-text-secondary: #6b6b70;
 	--color-border: rgba(0, 0, 0, 0.08);
@@ -294,6 +296,16 @@ section {
 	padding: 12rem 2rem;
 	max-width: calc(var(--content-width) + 4rem);
 	margin: 0 auto;
+}
+
+// Sections alternate Apple white and grey, edge to edge: the hero white,
+// the next grey, and so on down to the grey footer. The shadow paints the band
+// past the section's max-width; the clip keeps it off the sections above and
+// below.
+main > section:nth-of-type(even) {
+	background-color: var(--color-band);
+	box-shadow: 0 0 0 100vmax var(--color-band);
+	clip-path: inset(0 -100vmax);
 }
 
 // A hairline between sections, as wide as their content (inside the gutters).
@@ -1230,7 +1242,7 @@ main > section + section::before {
 }
 
 footer {
-	background: #f5f5f7;
+	background: var(--color-band);
 	border-top: 1px solid var(--color-border);
 	padding: 4rem 2rem;
 	text-align: center;
