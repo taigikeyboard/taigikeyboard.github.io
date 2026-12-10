@@ -44,7 +44,7 @@ demo:
     web-look:
       label: パソコン・Web版・外観のカスタマイズ
       title: 好みに合わせた候補ウィンドウ
-      description: 候補ウィンドウの並び方、フォント、サイズを調整できます。
+      description: 候補ウィンドウの色や候補の表示方法を変えられ、展開して多くの候補から選べます。
 about:
   title: TaigiKeyboardについて
   paragraphs:

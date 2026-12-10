@@ -44,7 +44,7 @@ demo:
     web-look:
       label: 電腦・網頁版・自訂外觀
       title: 候選視窗照你 ê 意思
-      description: 候選視窗 ê 排列、字型佮大細，攏會當家己調整。
+      description: 候選視窗 ê 色水、候選詞 ê 顯示方式攏會當調整，候選詞嘛會當展開來揀。
 about:
   title: 關於台語齒盤
   paragraphs:

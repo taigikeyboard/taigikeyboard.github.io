@@ -45,7 +45,7 @@ demo:
     web-look:
       label: Computer · Web · Appearance
       title: A candidate window your way
-      description: Adjust the candidate window's layout, font and size.
+      description: Choose the candidate window's colours and how candidates show, and unfold it to see more.
 about:
   title: About TaigiKeyboard
   paragraphs:
