@@ -1049,13 +1049,13 @@ main > section:nth-of-type(even) {
 }
 
 // The hero's download button and "other systems" beside it, as apple.com's
-// pill buttons (filled blue, then outlined); the versions line sits under them.
+// pill buttons (filled blue, then outlined).
 .hero-actions {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 1.2rem 1.6rem;
-	margin-top: 3.2rem;
+	margin: 3.2rem 0 1.6rem;
 }
 
 .hero-download,
@@ -1097,12 +1097,6 @@ main > section:nth-of-type(even) {
 	stroke-width: 2;
 	stroke-linecap: round;
 	stroke-linejoin: round;
-}
-
-.hero-download-meta {
-	margin: 1rem 0 1.6rem;
-	font-size: 1.4rem;
-	color: var(--color-text-secondary);
 }
 
 // Marks a store page that opens in a new tab, as the web-version link does.
