@@ -273,25 +273,30 @@ section {
 	margin-bottom: 0;
 }
 
-// Demo videos stack one per row, video over caption. The phone recording
-// carries its own device frame, so it gets no box of its own.
+// One demo per row: caption beside video, sides alternating, the video column
+// slightly wider; one column with the caption first on narrow screens. The
+// phone recording carries its own device frame, so it gets no box of its own.
 .demo-list {
 	display: grid;
-	gap: 8rem;
+	gap: 12rem;
 }
 
 .demo {
 	display: grid;
-	gap: 2.4rem;
-	justify-items: center;
+	grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+	align-items: center;
+	gap: clamp(4rem, 6vw, 8rem);
 	margin: 0;
-	text-align: center;
+}
+
+.demo:nth-child(even) {
+	grid-template-columns: minmax(0, 1.07fr) minmax(0, 0.93fr);
 }
 
 .demo-frame {
 	position: relative;
+	justify-self: center;
 	width: 100%;
-	max-width: 86rem;
 	overflow: hidden;
 }
 
@@ -341,29 +346,59 @@ section {
 
 .demo figcaption {
 	display: grid;
-	gap: 0.6rem;
-	max-width: var(--prose-width);
+	gap: 1.2rem;
+	max-width: 46rem;
 	text-wrap: balance;
+}
+
+.demo:nth-child(even) figcaption {
+	order: 1;
 }
 
 .demo-label {
 	font-size: 1.4rem;
-	font-weight: 500;
+	font-weight: 600;
 	color: var(--color-text-secondary);
 }
 
 .demo-title {
-	font-size: 2.8rem;
+	font-size: 3.6rem;
 	font-weight: 500;
 	line-height: 1.3;
+	letter-spacing: -0.01em;
 }
 
 .demo-description {
 	font-size: 1.8rem;
+	line-height: 1.8;
 	color: var(--color-text-secondary);
 }
 
+@media (max-width: 768px) {
+	.demo-list {
+		gap: 8rem;
+	}
+
+	.demo,
+	.demo:nth-child(even) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.4rem;
+	}
+
+	.demo:nth-child(even) figcaption {
+		order: 0;
+	}
+
+	.demo-title {
+		font-size: 2.8rem;
+	}
+}
+
 @media print {
+	.demo {
+		break-inside: avoid;
+	}
+
 	.demo-toggle {
 		display: none;
 	}

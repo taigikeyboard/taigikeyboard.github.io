@@ -5,6 +5,11 @@
 		{% assign copy = translation.demo.videos[video.id] %}
 		{% assign source = '/assets/demo/' | append: video.id %}
 		<figure class="demo {% if video.height > video.width %}demo-phone{% else %}demo-desktop{% endif %}">
+			<figcaption>
+				<span class="demo-label">{{ copy.label }}</span>
+				<strong class="demo-title" id="demo-{{ video.id }}-title">{{ copy.title }}</strong>
+				<span class="demo-description" id="demo-{{ video.id }}-description">{{ copy.description }}</span>
+			</figcaption>
 			<div class="demo-frame">
 				<video class="demo-video" controls muted loop playsinline preload="none"
 					width="{{ video.width }}" height="{{ video.height }}"
@@ -20,11 +25,6 @@
 					<svg class="demo-pause-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5h3v14H8zM13 5h3v14h-3z" /></svg>
 				</button>
 			</div>
-			<figcaption>
-				<span class="demo-label">{{ copy.label }}</span>
-				<strong class="demo-title" id="demo-{{ video.id }}-title">{{ copy.title }}</strong>
-				<span class="demo-description" id="demo-{{ video.id }}-description">{{ copy.description }}</span>
-			</figcaption>
 		</figure>
 		{% endfor %}
 	</div>
