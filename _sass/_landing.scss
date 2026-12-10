@@ -155,7 +155,7 @@ body {
 }
 
 .hero-lead {
-	margin-bottom: 3.2rem;
+	margin-bottom: 0;
 	font-size: clamp(1.5rem, 1.25vw, 1.8rem);
 	line-height: 1.95;
 	color: var(--color-text-secondary);
@@ -1041,14 +1041,108 @@ main > section:nth-of-type(even) {
 	cursor: pointer;
 }
 
-// The hero's only action: a plain text link, its arrow marking that it
-// leaves the page.
+// The hero's download button (Mozkey's): an icon, then what it downloads
+// over a small line of versions; "other systems" beside it once the page has
+// picked the visitor's system.
+.hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.6rem 2.2rem;
+	margin: 3.2rem 0 2rem;
+}
+
+.hero-download {
+	display: inline-flex;
+	align-items: center;
+	gap: 1.2rem;
+	min-height: 6.2rem;
+	padding: 1rem 2.2rem 1rem 2rem;
+	border-radius: 8px;
+	color: #ffffff;
+	background-color: var(--color-secondary);
+	text-decoration: none;
+	box-shadow: 0 7px 20px rgba(0, 113, 227, 0.18);
+	transition: background-color 0.18s ease;
+}
+
+.hero-download:hover {
+	background-color: #0077ed;
+}
+
+.hero-download-icon {
+	flex: 0 0 auto;
+	width: 2rem;
+	height: 2rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.hero-download-copy {
+	display: grid;
+	gap: 0.1rem;
+}
+
+.hero-download-copy strong {
+	font-size: 1.6rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.hero-download-copy small {
+	font-size: 1.2rem;
+	line-height: 1.4;
+}
+
+// Marks a store page that opens in a new tab, as the web-version link does.
+.hero-download-external {
+	width: 1.4rem;
+	height: 1.4rem;
+	margin-left: 0.2rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.hero-download-external[hidden] {
+	display: none;
+}
+
+.hero-other {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	min-height: 44px;
+	padding: 0 1.4rem;
+	border: 1px solid var(--color-border);
+	border-radius: 8px;
+	font-size: 1.5rem;
+	color: var(--color-text-primary);
+	text-decoration: none;
+	transition: background-color 0.18s ease;
+}
+
+.hero-other:hover {
+	background-color: var(--color-band);
+}
+
+.hero-other[hidden] {
+	display: none;
+}
+
+// The web version: a plain text link under the buttons, its arrow marking
+// that it leaves the page.
 .hero-action {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.8rem;
 	min-height: 44px;
-	font-size: 2.2rem;
+	font-size: 1.7rem;
 	font-weight: 600;
 	line-height: 1.4;
 	color: var(--color-secondary);
@@ -1080,6 +1174,8 @@ main > section:nth-of-type(even) {
 
 .button:focus-visible,
 .hero-action:focus-visible,
+.hero-download:focus-visible,
+.hero-other:focus-visible,
 .sponsor-close:focus-visible,
 .sponsor-method:focus-visible,
 .download-row:focus-visible {
