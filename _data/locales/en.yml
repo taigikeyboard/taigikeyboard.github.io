@@ -24,17 +24,6 @@ hero:
   download_for: Download for %s
   get_on: Get it on %s
   other_systems: Other systems
-  # The strengths row under the hero, in the order of the links in landing.html.
-  opens_new_tab: " (opens in a new tab)"
-  values:
-  - title: "Five ways to write"
-    text: "Tâi-lô · Pe̍h-ōe-jī · Phonetic Symbols · mixed · full romanization"
-  - title: "Your own dictionary"
-    text: "Add your words and keep them in order"
-  - title: "On every device"
-    text: "Computers · phones · the web, nothing to install"
-  - title: "Free and open source"
-    text: "Code on GitHub"
   # Two lines under the download button once it knows the visitor's system:
   # what the download is, then what it needs.
   details:

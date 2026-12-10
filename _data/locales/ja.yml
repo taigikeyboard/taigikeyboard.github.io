@@ -24,17 +24,6 @@ hero:
   download_for: "%s版をダウンロード"
   get_on: "%sで入手"
   other_systems: 他のOS
-  # The strengths row under the hero, in the order of the links in landing.html.
-  opens_new_tab: "（新しいタブで開く）"
-  values:
-  - title: "5つの表記で入力"
-    text: "台羅・白話字・方音符号・漢羅・全ローマ字"
-  - title: "自分だけの辞書"
-    text: "単語を追加して整理"
-  - title: "どの端末でも"
-    text: "パソコン・スマホ・インストール不要のWeb版"
-  - title: "無料・オープンソース"
-    text: "コードはGitHubで公開"
   # Two lines under the download button once it knows the visitor's system:
   # what the download is, then what it needs.
   details:
