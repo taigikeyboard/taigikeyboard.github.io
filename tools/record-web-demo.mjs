@@ -36,7 +36,9 @@ const TYPING_AREA = { x: 280, y: 40, width: 720, height: 405 };
  * title; pick upbeat or neutral ones.
  *
  * Each scene: stored settings, a title, lines of words, the paragraphs they must
- * produce, and an optional crop other than TYPING_AREA. A word (one or two
+ * produce, an optional word after which the candidate window unfolds
+ * (PageDown) and stays open a moment before the commit, and an optional crop
+ * other than TYPING_AREA. A word (one or two
  * syllables in every scene, so all videos type at the same pace) is typed key by
  * key and committed with Enter (the first candidate); a ranking change on the
  * live page fails the recording instead of filming the wrong Hanji.
@@ -65,12 +67,14 @@ const SCENES = {
     expected: ["享受秋凊", "走揣樹林的祕密"],
   },
   look: {
+    // Colour and candidate display only; font and size stay the defaults.
     settings: {
-      candidateLayout: "horizontal",
-      candidateTextSize: "23",
+      candidateAppearanceMode: "dark",
+      candidateLayout: "expandable",
       candidateDisplayMode: "combined",
-      fontType: "genYoMin",
     },
+    dark: true,
+    unfold: "si",
     // 阿媽兜的好食物 - 甜粿: 過年時仔，挨米的機器真無閒。
     title: "阿媽兜的好食物 - 甜粿",
     lines: [["kueni", "si", "a"], ["ebi", "e", "kikhi", "tsin", "boing"]],
@@ -116,6 +120,10 @@ async function record(browser, name, scene) {
     for (const word of line) {
       await editor.pressSequentially(word, { delay: 140 });
       await pause(700);
+      if (word === scene.unfold) {
+        await editor.press("PageDown");
+        await pause(2000);
+      }
       await editor.press("Enter");
       await pause(350);
     }
