@@ -58,8 +58,9 @@ body {
 	grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
 	align-items: center;
 	gap: clamp(2.8rem, 4vw, 5.6rem);
-	// Close under the navbar: as tall as its content, not the whole screen.
-	padding: 6.4rem 2rem var(--section-space);
+	// As tall as its content, with the same space above and below, so the
+	// next section shows on the first screen as on apple.com.
+	padding: 6.4rem 2rem;
 }
 
 // The hero's video takes its caption underneath, in small type.
