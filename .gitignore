@@ -44,3 +44,4 @@ assets/**/*.webp
 assets/*.webp
 
 IMPLEMENTATION_PLAN.md
+tools/.demo-raw/

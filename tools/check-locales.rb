@@ -21,6 +21,12 @@ def shape(value)
 end
 
 reference = shape(locales.fetch('nan'))
+demo_ids = YAML.safe_load_file("#{root}/_data/demo_videos.yml").map { |video| video['id'] }
+# Other locales share nan's shape (checked below), so nan's captions cover every language.
+uncaptioned = demo_ids - locales.fetch('nan')['demo']['videos'].keys
+raise "Demo videos without captions: #{uncaptioned.join(', ')}" unless uncaptioned.empty?
+unencoded = demo_ids.reject { |id| %w[mp4 jpg].all? { |ext| File.file?("#{root}/assets/demo/#{id}.#{ext}") } }
+raise "Demo videos missing assets/demo files: #{unencoded.join(', ')}" unless unencoded.empty?
 downloads = nil
 languages.each do |language|
   id, path, tag = language.values_at('id', 'path', 'tag')

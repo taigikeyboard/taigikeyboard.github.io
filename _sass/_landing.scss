@@ -273,6 +273,102 @@ section {
 	margin-bottom: 0;
 }
 
+// Demo videos stack one per row, video over caption. The phone recording
+// carries its own device frame, so it gets no box of its own.
+.demo-list {
+	display: grid;
+	gap: 8rem;
+}
+
+.demo {
+	display: grid;
+	gap: 2.4rem;
+	justify-items: center;
+	margin: 0;
+	text-align: center;
+}
+
+.demo-frame {
+	position: relative;
+	width: 100%;
+	max-width: 86rem;
+	overflow: hidden;
+}
+
+.demo-desktop .demo-frame {
+	border: 1px solid var(--color-border);
+	border-radius: 20px;
+	background-color: var(--color-surface);
+}
+
+.demo-phone .demo-frame {
+	max-width: 32rem;
+}
+
+.demo-video {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+// The circle, colours and focus ring come from the install viewer's buttons
+// (Apple's media control).
+.demo-toggle {
+	position: absolute;
+	right: 1.2rem;
+	bottom: 1.2rem;
+}
+
+// Over the status bar, clear of the keyboard's Enter key.
+.demo-phone .demo-toggle {
+	top: 1.6rem;
+	right: 2rem;
+	bottom: auto;
+}
+
+.demo-toggle svg {
+	grid-area: 1 / 1;
+	position: relative;
+	width: 16px;
+	height: 16px;
+	fill: currentColor;
+}
+
+.demo-toggle.is-playing .demo-play-icon,
+.demo-toggle:not(.is-playing) .demo-pause-icon {
+	display: none;
+}
+
+.demo figcaption {
+	display: grid;
+	gap: 0.6rem;
+	max-width: var(--prose-width);
+	text-wrap: balance;
+}
+
+.demo-label {
+	font-size: 1.4rem;
+	font-weight: 500;
+	color: var(--color-text-secondary);
+}
+
+.demo-title {
+	font-size: 2.8rem;
+	font-weight: 500;
+	line-height: 1.3;
+}
+
+.demo-description {
+	font-size: 1.8rem;
+	color: var(--color-text-secondary);
+}
+
+@media print {
+	.demo-toggle {
+		display: none;
+	}
+}
+
 .features-grid-section {
 	padding: 8rem 2rem;
 	background-color: var(--color-bg);
@@ -680,7 +776,8 @@ section {
 	gap: 8px;
 }
 
-.install-controls button {
+.install-controls button,
+.demo-toggle {
 	display: grid;
 	place-items: center;
 	width: 44px;
@@ -693,7 +790,8 @@ section {
 	cursor: pointer;
 }
 
-.install-controls button::before {
+.install-controls button::before,
+.demo-toggle::before {
 	content: "";
 	grid-area: 1 / 1;
 	width: 36px;
@@ -714,15 +812,18 @@ section {
 	stroke-linejoin: round;
 }
 
-.install-controls button:hover:not(:disabled) {
+.install-controls button:hover:not(:disabled),
+.demo-toggle:hover:not(:disabled) {
 	color: rgba(0, 0, 0, 0.64);
 }
 
-.install-controls button:hover:not(:disabled)::before {
+.install-controls button:hover:not(:disabled)::before,
+.demo-toggle:hover:not(:disabled)::before {
 	background: #ececf0;
 }
 
-.install-controls button:active:not(:disabled)::before {
+.install-controls button:active:not(:disabled)::before,
+.demo-toggle:active:not(:disabled)::before {
 	background: #dfdfe4;
 }
 
@@ -731,7 +832,8 @@ section {
 	cursor: default;
 }
 
-.install-controls button:focus-visible {
+.install-controls button:focus-visible,
+.demo-toggle:focus-visible {
 	outline: 2px solid var(--color-secondary);
 	outline-offset: 2px;
 }

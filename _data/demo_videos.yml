@@ -1,0 +1,23 @@
+# Demo videos in page order; each id names assets/demo/<id>.mp4 and its poster
+# (<id>.jpg, served as the generated .webp), with the video's pixel size. A
+# portrait video is shown as a phone recording. Captions live in each locale's
+# demo.videos.<id>.
+#
+# web-poj, web-tps, web-look: node tools/record-web-demo.mjs
+# web-tl:  tools/encode-demo.sh web.mp4 web-tl 0 720 720:405:280:40
+# android: tools/encode-demo.sh android.mp4 android 0 600
+- id: web-tl
+  width: 720
+  height: 404
+- id: android
+  width: 600
+  height: 1270
+- id: web-poj
+  width: 1440
+  height: 810
+- id: web-tps
+  width: 1440
+  height: 1320
+- id: web-look
+  width: 1440
+  height: 810
