@@ -10,11 +10,9 @@
 	--color-text-secondary: #6b6b70;
 	--color-border: rgba(0, 0, 0, 0.08);
 	--font-size-body: 2.1rem;
-	// Shared by every section and the footer; excludes the 2rem side gutters.
-	--content-width: 106rem;
-	// The hero and the navbar run wider, so the title fits on one line beside
-	// its video.
-	--hero-width: 118rem;
+	// Shared by the navbar, every section and the footer (Mozkey's 1180px);
+	// excludes the 2rem side gutters.
+	--content-width: 118rem;
 	// Reading measure for prose inside the wider content column.
 	--prose-width: 76rem;
 	--navbar-height: 7rem;
@@ -43,13 +41,12 @@ body {
 
 
 // The hero: its copy beside the first demo video, close under the navbar, in
-// Mozkey's proportions (copy column slightly wider, 1180px overall).
+// Mozkey's proportions (copy column slightly wider).
 .hero {
 	display: grid;
 	grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
 	align-items: center;
 	gap: clamp(2.8rem, 4vw, 5.6rem);
-	max-width: calc(var(--hero-width) + 4rem);
 	// Mozkey's video starts about 108px under its header.
 	padding: 10rem 2rem 8rem;
 }
