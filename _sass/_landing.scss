@@ -80,7 +80,6 @@ body {
 	letter-spacing: 0;
 }
 
-.hero .demo-label,
 .hero .demo-description {
 	font-size: 1.4rem;
 	line-height: 1.6;
@@ -426,12 +425,6 @@ main > section:nth-of-type(even) {
 
 .demo-list .demo:nth-child(odd) figcaption {
 	order: 1;
-}
-
-.demo-label {
-	font-size: 1.4rem;
-	font-weight: 600;
-	color: var(--color-text-secondary);
 }
 
 .demo-title {

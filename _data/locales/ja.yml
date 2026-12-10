@@ -50,25 +50,20 @@ demo:
   fallback: お使いのブラウザは動画に対応していません。内容は下の説明をご覧ください。
   videos:
     web-tl:
-      label: パソコン・Web版・教育部台羅
-      title: 台羅で入力して漢字を選ぶ
-      description: 入力に合わせて変換候補が表示され、選ぶと漢字になります。
+      title: "台羅から漢字へ"
+      description: "入力途中から候補が表示され、選ぶとそのまま漢字に変わります。"
     android:
-      label: スマートフォン・Android
-      title: スマートフォンでも同じように
-      description: 変換候補はキーボードの上に、漢字とローマ字を並べて表示します。
+      title: "スマートフォンでも同じように"
+      description: "キーボードの上に候補が並び、漢字とローマ字を一緒に確認できます。"
     web-poj:
-      label: パソコン・Web版・白話字
-      title: 白話字とダークモード
-      description: 白話字で入力でき、候補ウィンドウもダークモードに合わせて表示されます。
+      title: "白話字にも対応"
+      description: "白話字で入力でき、ダークモードでも見やすく表示されます。"
     web-tps:
-      label: パソコン・Web版・方音符号
-      title: ミニキーボード付きの方音符号
-      description: 方音符号を直接入力でき、画面下のミニキーボードがキーの位置を示します。
+      title: "方音符号をそのまま入力"
+      description: "画面下の小さなキーボードで、キーの位置がすぐにわかります。"
     web-look:
-      label: パソコン・Web版・外観のカスタマイズ
-      title: 好みに合わせた候補ウィンドウ
-      description: 候補ウィンドウの色や候補の表示方法を変えられ、展開して多くの候補から選べます。
+      title: "候補ウィンドウを自分好みに"
+      description: "色や表示方法を変えられ、候補を展開して選ぶこともできます。"
 about:
   title: TaigiKeyboardについて
   paragraphs:

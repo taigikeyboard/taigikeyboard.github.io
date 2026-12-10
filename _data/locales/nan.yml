@@ -50,25 +50,20 @@ demo:
   fallback: 你 ê 瀏覽器無支援影片，內容請看下跤 ê 說明。
   videos:
     web-tl:
-      label: 電腦・網頁版・教育部台羅
-      title: 拍台羅，揀漢字
-      description: 一面拍字一面出現候選詞，揀好就轉做漢字。
+      title: "對台羅到漢字"
+      description: "一面拍台羅一面出現候選詞，揀一个就變做漢字。"
     android:
-      label: 手機仔・Android
-      title: 手機仔嘛仝款好拍
-      description: 候選詞排佇齒盤頂懸，漢字佮羅馬字做伙看。
+      title: "手機仔嘛仝款好拍"
+      description: "候選詞排佇齒盤頂懸，漢字佮羅馬字做伙看。"
     web-poj:
-      label: 電腦・網頁版・白話字
-      title: 白話字，暗色模式
-      description: 會當用白話字拍字，候選視窗嘛綴系統變做暗色。
+      title: "白話字嘛會通"
+      description: "用白話字拍字，暗色模式嘛看甲真清楚。"
     web-tps:
-      label: 電腦・網頁版・方音符號
-      title: 方音符號，有小齒盤
-      description: 方音符號直接拍，畫面下跤 ê 小齒盤共你講鍵位。
+      title: "方音符號直接拍"
+      description: "畫面下跤有小齒盤，鍵位一看就知。"
     web-look:
-      label: 電腦・網頁版・自訂外觀
-      title: 候選視窗照你 ê 意思
-      description: 候選視窗 ê 色水、候選詞 ê 顯示方式攏會當調整，候選詞嘛會當展開來揀。
+      title: "候選視窗照你 ê 意思"
+      description: "色水佮顯示方式攏會當調，候選詞嘛會當展開來揀。"
 about:
   title: 關於台語齒盤
   paragraphs:

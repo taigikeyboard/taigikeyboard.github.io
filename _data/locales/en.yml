@@ -50,25 +50,20 @@ demo:
   fallback: Your browser doesn't support video. The description below covers what it shows.
   videos:
     web-tl:
-      label: Computer · Web · Tâi-lô
-      title: Type Tâi-lô, pick Hanji
-      description: Candidates appear as you type; pick one and it becomes Hanji.
+      title: "From Tâi-lô to Han characters"
+      description: "Candidates appear as you type; pick one and it becomes Han characters."
     android:
-      label: Phone · Android
-      title: Just as easy on a phone
-      description: Candidates sit above the keyboard, Hanji paired with romanization.
+      title: "Just as easy on a phone"
+      description: "Candidates sit above the keyboard, Han characters and romanization side by side."
     web-poj:
-      label: Computer · Web · Pe̍h-ōe-jī
-      title: Pe̍h-ōe-jī in dark mode
-      description: Type in Pe̍h-ōe-jī; the candidate window follows dark mode too.
+      title: "Pe̍h-ōe-jī works too"
+      description: "Type in Pe̍h-ōe-jī, easy to read in dark mode as well."
     web-tps:
-      label: Computer · Web · Phonetic Symbols
-      title: Phonetic Symbols with a mini keyboard
-      description: Type Taiwanese Phonetic Symbols directly; the mini keyboard shows where each key is.
+      title: "Phonetic Symbols, typed directly"
+      description: "A small on-screen keyboard shows where every key is."
     web-look:
-      label: Computer · Web · Appearance
-      title: A candidate window your way
-      description: Choose the candidate window's colours and how candidates show, and unfold it to see more.
+      title: "A candidate window your way"
+      description: "Change its colours and layout, and expand it to pick from more candidates."
 about:
   title: About TaigiKeyboard
   paragraphs:
