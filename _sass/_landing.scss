@@ -125,12 +125,22 @@ body {
 	letter-spacing: -0.015em;
 }
 
+// Mozkey's bold headline above its lead, kept a step below the title.
 .hero-subtitle {
-	font-size: 2.6rem;
-	color: var(--color-text-secondary);
-	margin-bottom: 1.6rem;
-	font-weight: 400;
-	line-height: 1.45;
+	font-size: clamp(2.8rem, 2.8vw, 4rem);
+	color: var(--color-text-primary);
+	margin-bottom: 1.9rem;
+	font-weight: 700;
+	line-height: 1.38;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+	// Break at spaces and 、 marks, never inside a word.
+	word-break: keep-all;
+}
+
+// Japanese runs without spaces: let it break anywhere, balanced.
+:lang(ja) .hero-subtitle {
+	word-break: normal;
 }
 
 .hero-lead {
@@ -1342,9 +1352,6 @@ footer {
 		height: 56px;
 	}
 
-	.hero-subtitle {
-		font-size: 2rem;
-	}
 }
 
 @media (max-width: 768px) {
@@ -1423,7 +1430,7 @@ footer {
 	}
 
 	.hero-subtitle {
-		font-size: 1.8rem;
+		font-size: 2.2rem;
 		margin-bottom: 1.2rem;
 	}
 
@@ -1475,7 +1482,7 @@ footer {
 	}
 
 	.hero-subtitle {
-		font-size: 1.6rem;
+		font-size: 2rem;
 	}
 
 	.section-note {
