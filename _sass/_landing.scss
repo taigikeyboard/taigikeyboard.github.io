@@ -58,11 +58,8 @@ body {
 	grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
 	align-items: center;
 	gap: clamp(2.8rem, 4vw, 5.6rem);
-	// Fills the first screen under the navbar, as Apple's heroes do, with its
-	// copy and video centred in it.
-	min-height: calc(100svh - var(--navbar-height));
-	align-content: center;
-	padding: var(--section-space) 2rem;
+	// Close under the navbar: as tall as its content, not the whole screen.
+	padding: 6.4rem 2rem var(--section-space);
 }
 
 // The hero's video takes its caption underneath, in small type.
@@ -457,10 +454,7 @@ main > section:nth-of-type(even) {
 		gap: 2.4rem;
 	}
 
-	// Phones stack copy over video, taller than a screen: no minimum, and the
-	// title sits close under the navbar.
 	.hero {
-		min-height: 0;
 		padding-top: 4rem;
 	}
 
