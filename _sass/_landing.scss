@@ -8,16 +8,15 @@
 	--color-surface: #fbfbfd;
 	// Apple's light grey, for every other section band and the footer.
 	--color-band: #f5f5f7;
-	// Buttons in Things 3's blues (culturedcode.com/things), its strong #4f91fb
-	// toned down so it doesn't glare (and white text on it passes AA 4.5:1),
-	// with its soft blue-grey button for the second action.
-	--color-button: #2f6fd3;
-	--color-button-hover: #2a63bd;
-	--color-button-active: #2457a8;
-	--color-button-soft: #cfd8e6;
-	--color-button-soft-hover: #c6d0de;
-	--color-button-soft-active: #bec8d6;
-	--color-button-soft-text: rgba(0, 8, 19, 0.74);
+	// Buttons in Apple's blue for the main action and Apple's light grey fill
+	// for the second, as on apple.com.
+	--color-button: #0071e3;
+	--color-button-hover: #0077ed;
+	--color-button-active: #006edb;
+	--color-button-soft: #e8e8ed;
+	--color-button-soft-hover: #dfdfe4;
+	--color-button-soft-active: #d6d6db;
+	--color-button-soft-text: #1d1d1f;
 	// One vertical rhythm for every section and every demo row: Mozkey's 104px
 	// section padding (67px on phones), as on Apple's pages.
 	--section-space: 10.4rem;
@@ -1072,7 +1071,7 @@ main > section:nth-of-type(even) {
 	color: #ffffff;
 	background-color: var(--color-button);
 	text-decoration: none;
-	box-shadow: 0 7px 20px rgba(47, 111, 211, 0.18);
+	box-shadow: 0 7px 20px rgba(0, 113, 227, 0.18);
 	transition: background-color 0.18s ease;
 }
 
