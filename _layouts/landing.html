@@ -176,6 +176,7 @@ when their own data file names the same release too (no Arch arm64).
 					<a class="hero-try" href="{{ site.web_link }}" target="_blank" rel="noopener noreferrer" data-hero-try>{{ translation.hero.try_web }}<svg class="hero-download-external" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
 				</div>
 				<p class="hero-details" data-hero-details hidden><span data-hero-details-text></span> · <a class="hero-other" href="#download">{{ translation.hero.other_systems }}<span aria-hidden="true"> ↓</span></a></p>
+				<p class="hero-links"><a href="#install">{{ translation.hero.links.install }}</a><a href="#keys">{{ translation.hero.links.keys }}</a></p>
 			</div>
 			{% include demo-figure.html video=site.data.demo_videos.first preload="metadata" %}
 		</section>
@@ -357,6 +358,37 @@ when their own data file names the same release too (no Arch arm64).
 				{% endfor %}
 			</div>
 
+		</section>
+		<section id="keys" class="keys-section">
+			<h2 class="section-title">{{ translation.keys.title }}</h2>
+			<p class="keys-lead">{{ translation.keys.lead }}</p>
+			<div class="keys-tables">
+				<div class="keys-group">
+					<h3>{{ translation.keys.typing_title }}</h3>
+					<table class="keys-table">
+						<thead><tr><th scope="col">{{ translation.keys.key }}</th><th scope="col">{{ translation.keys.action }}</th></tr></thead>
+						<tbody>
+						{%- for row in translation.keys.typing %}
+							<tr><th scope="row">{% assign key_parts = row.keys | split: " / " %}{% for part in key_parts %}{% unless forloop.first %} / {% endunless %}<kbd>{{ part }}</kbd>{% endfor %}</th><td>{{ row.action }}</td></tr>
+						{%- endfor %}
+						</tbody>
+					</table>
+					<p class="keys-note">{{ translation.keys.telex_note }}</p>
+				</div>
+				<div class="keys-group">
+					<h3>{{ translation.keys.global_title }}</h3>
+					<p class="keys-note">{{ translation.keys.global_note }}</p>
+					<table class="keys-table">
+						<thead><tr><th scope="col">{{ translation.keys.key }}</th><th scope="col">{{ translation.keys.action }}</th></tr></thead>
+						<tbody>
+						{%- for row in translation.keys.global %}
+							<tr><th scope="row"><kbd>{{ row.keys }}</kbd></th><td>{{ row.action }}</td></tr>
+						{%- endfor %}
+						</tbody>
+					</table>
+					<p class="keys-note">{{ translation.keys.backtick_note }}</p>
+				</div>
+			</div>
 		</section>
 		{% if site.enable_features %}
 		<section id="features" class="features-grid-section">
