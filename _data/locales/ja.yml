@@ -73,7 +73,6 @@ demo:
 # the keys themselves are _data/shortcuts.yml.
 keys:
   title: "ショートカット"
-  lead: "デスクトップ版の初期設定のショートカットです。多くは設定の「ショートカット」で変更できます。"
   action: "操作"
   groups:
     candidate_selection: "候補選択"

@@ -73,7 +73,6 @@ demo:
 # the keys themselves are _data/shortcuts.yml.
 keys:
   title: "Shortcuts"
-  lead: "Default shortcuts on the desktop versions. Most can be changed under Shortcuts in Settings."
   action: "Action"
   groups:
     candidate_selection: "Candidate Selection"

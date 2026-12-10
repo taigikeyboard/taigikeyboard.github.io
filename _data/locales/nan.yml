@@ -73,7 +73,6 @@ demo:
 # the keys themselves are _data/shortcuts.yml.
 keys:
   title: "快速齒"
-  lead: "電腦版預設 ê 快速齒，大部分攏會當佇設定 ê「快速齒」內底改。"
   action: "功能"
   groups:
     candidate_selection: "選字"
