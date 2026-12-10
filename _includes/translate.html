@@ -1,8 +1,9 @@
 {% comment %}
 Translation suggestions page body. assets/translate.js reads every i18n/*.json and i18n/content/*.json
 from taigikeyboard main at view time, so the list never needs a sync commit
-here. Each Fix button opens an inline editor; Confirm opens taigikeyboard's
-.github/ISSUE_TEMPLATE/translation.yml with the title and suggested text prefilled.
+here. Any Fix button opens an inline editor for all five languages of that text; Confirm opens
+taigikeyboard's .github/ISSUE_TEMPLATE/translation.yml with the title and every changed language
+prefilled, so one text's languages arrive as one issue and one PR.
 {% endcomment %}
 {% include locale.html %}
 {% assign t = translation.translate %}

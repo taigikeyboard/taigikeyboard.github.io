@@ -1,12 +1,14 @@
 // Translation suggestions page: lists every i18n key of the TaigiKeyboard app,
-// read live from the main branch. Each value's Fix button opens an inline editor;
-// Confirm opens the repository's translation issue form with the title and suggested text filled.
+// read live from the main branch. Any value's Fix button opens an inline editor for all five
+// languages of that text; Confirm opens the repository's translation issue form with the title and
+// every changed language filled, so one text's languages arrive as one issue and one PR.
 (function () {
 	'use strict';
 
 	var REPO = 'taigikeyboard/taigikeyboard';
 	var CONTENTS_API = 'https://api.github.com/repos/' + REPO + '/contents/';
 	var ISSUE_URL = 'https://github.com/' + REPO + '/issues/new';
+	// Form order; also the issue form's field ids (.github/ISSUE_TEMPLATE/translation.yml).
 	var LANGUAGES = ['hanji', 'tailo', 'poj', 'en', 'ja'];
 	// Each value is tagged with its own language, so Han glyphs and screen-reader
 	// voices follow the text rather than the page.
@@ -62,22 +64,22 @@
 		});
 	}
 
-	// The title names the text (tools/i18n/apply_suggestion.py parses it); `suggestion` is the
-	// form's one prefilled field (.github/ISSUE_TEMPLATE/translation.yml).
-	function issueUrl(id, language, suggestion) {
-		var params = new URLSearchParams({
-			template: 'translation.yml',
-			title: '[i18n] ' + id + ' (' + language + ')',
-			suggestion: suggestion
+	// The title names the text (tools/i18n/apply_suggestion.py parses it); each changed language
+	// fills the form field whose id is that language. Unchanged languages are left out: the form
+	// shows them empty, which the script reads as "leave as is", and the URL stays short.
+	function issueUrl(id, changes) {
+		var params = new URLSearchParams({ template: 'translation.yml', title: '[i18n] ' + id });
+		// `changes` is built in LANGUAGES order, which the form follows.
+		Object.keys(changes).forEach(function (language) {
+			params.set(language, changes[language]);
 		});
 		var url = ISSUE_URL + '?' + params.toString();
 		return url.length <= MAX_URL_LENGTH ? url : '';
 	}
 
 	// Returns the reason the new text cannot be sent, or '' when it can.
-	function problemWith(text, current) {
+	function problemWith(text) {
 		if (!text) return strings.error_empty;
-		if (text === current) return strings.error_same;
 		// Code points, as Python counts: an Extension B Hanji like 𪜶 is one character.
 		if (Array.from(text).length > MAX_LENGTH) return strings.error_long;
 		var rejected = text.replace(/\n/g, '').match(REJECTED_CHARACTER);
@@ -95,22 +97,36 @@
 		return node;
 	}
 
-	function openEditor(cell, button, entry, language) {
-		if (cell.nextSibling && cell.nextSibling.classList.contains('translate-editor')) {
-			cell.nextSibling.querySelector('textarea').focus();
+	// One editor per card: a textarea under each language's value and one Cancel / Confirm bar.
+	// A second Fix press on the open card moves focus to that language's textarea.
+	function openEditor(entry, language) {
+		if (entry.fields) {
+			entry.fields[language].input.focus();
 			return;
 		}
-		var current = entry.values[language] || '';
-		var editor = element('dd', 'translate-editor');
-		var input = element('textarea');
-		input.value = current;
-		input.lang = LANGUAGE_TAGS[language];
-		input.rows = Math.min(8, current.split('\n').length + 1);
-		input.setAttribute('aria-label', strings.suggest + ' ' + entry.id + ' ' + strings.languages[language]);
-		var problem = element('p', 'translate-problem');
-		problem.id = 'translate-problem-' + entry.id.replace(/\./g, '-') + '-' + language;
-		problem.setAttribute('role', 'alert');
-		input.setAttribute('aria-describedby', problem.id);
+		var opener = entry.rows[language].button;
+		var fields = {};
+		LANGUAGES.forEach(function (lang) {
+			var row = entry.rows[lang];
+			var current = entry.values[lang] || '';
+			var editor = element('dd', 'translate-editor');
+			var input = element('textarea');
+			input.value = current;
+			input.lang = LANGUAGE_TAGS[lang];
+			input.rows = Math.min(8, current.split('\n').length + 1);
+			input.setAttribute('aria-label', strings.suggest + ' ' + entry.id + ' ' + strings.languages[lang]);
+			var problem = element('p', 'translate-problem');
+			problem.id = 'translate-problem-' + entry.id.replace(/\./g, '-') + '-' + lang;
+			problem.setAttribute('role', 'alert');
+			input.setAttribute('aria-describedby', problem.id);
+			editor.appendChild(input);
+			editor.appendChild(problem);
+			row.cell.after(editor);
+			row.button.setAttribute('aria-expanded', 'true');
+			var field = { input: input, problem: problem, node: editor, current: current };
+			input.addEventListener('input', function () { clear(field); });
+			fields[lang] = field;
+		});
 		var actions = element('div', 'translate-actions');
 		var cancel = element('button', 'translate-cancel', strings.cancel);
 		cancel.type = 'button';
@@ -118,33 +134,61 @@
 		confirm.type = 'button';
 		actions.appendChild(cancel);
 		actions.appendChild(confirm);
-		editor.appendChild(input);
-		editor.appendChild(problem);
-		editor.appendChild(actions);
-		cell.after(editor);
-		button.setAttribute('aria-expanded', 'true');
+		entry.node.appendChild(actions);
+		entry.fields = fields;
 
 		function close() {
-			editor.remove();
-			button.setAttribute('aria-expanded', 'false');
-			button.focus();
+			LANGUAGES.forEach(function (lang) {
+				fields[lang].node.remove();
+				entry.rows[lang].button.setAttribute('aria-expanded', 'false');
+			});
+			actions.remove();
+			entry.node.removeEventListener('keydown', onKeydown);
+			entry.fields = null;
+			opener.focus();
 		}
 
-		function report(reason) {
+		function clear(field) {
+			field.problem.textContent = '';
+			field.input.removeAttribute('aria-invalid');
+		}
+
+		function mark(field, reason) {
 			// Cleared first, so the alert is read again when the same reason repeats.
-			problem.textContent = '';
-			input.setAttribute('aria-invalid', 'true');
-			requestAnimationFrame(function () { problem.textContent = reason; });
-			input.focus();
+			field.problem.textContent = '';
+			field.input.setAttribute('aria-invalid', 'true');
+			requestAnimationFrame(function () { field.problem.textContent = reason; });
 		}
 
 		function send() {
-			var text = input.value.trim();
-			var reason = problemWith(text, current);
-			var url = reason ? '' : issueUrl(entry.id, language, text);
-			if (!reason && !url) reason = strings.error_url;
-			if (reason) {
-				report(reason);
+			var changes = {};
+			var firstInvalid = null;
+			function reject(field, reason) {
+				mark(field, reason);
+				firstInvalid = firstInvalid || field;
+			}
+			LANGUAGES.forEach(function (lang) {
+				var field = fields[lang];
+				// A mark from an earlier attempt goes; only this attempt's problems stay.
+				clear(field);
+				var text = field.input.value.trim();
+				if (text === field.current.trim()) return;
+				var reason = problemWith(text);
+				if (reason) reject(field, reason);
+				else changes[lang] = text;
+			});
+			var changed = Object.keys(changes);
+			if (!firstInvalid && !changed.length) reject(fields[language], strings.error_same);
+			var url = firstInvalid ? '' : issueUrl(entry.id, changes);
+			if (!firstInvalid && !url) {
+				// The longest changed text is the one to shorten.
+				var longest = changed.reduce(function (a, b) {
+					return changes[b].length > changes[a].length ? b : a;
+				});
+				reject(fields[longest], strings.error_url);
+			}
+			if (firstInvalid) {
+				firstInvalid.input.focus();
 				return;
 			}
 			var tab = window.open(url, '_blank');
@@ -158,13 +202,8 @@
 			close();
 		}
 
-		cancel.addEventListener('click', close);
-		confirm.addEventListener('click', send);
-		input.addEventListener('input', function () {
-			problem.textContent = '';
-			input.removeAttribute('aria-invalid');
-		});
-		editor.addEventListener('keydown', function (event) {
+		// Escape discards every field of the card, as Cancel does.
+		function onKeydown(event) {
 			// An input method's own Escape / Enter (cancel or commit a composition) is not ours.
 			if (event.isComposing || event.keyCode === 229) return;
 			if (event.key === 'Escape') {
@@ -174,13 +213,20 @@
 				event.preventDefault();
 				send();
 			}
-		});
-		input.focus();
-		input.setSelectionRange(input.value.length, input.value.length);
+		}
+
+		cancel.addEventListener('click', close);
+		confirm.addEventListener('click', send);
+		entry.node.addEventListener('keydown', onKeydown);
+		var focused = fields[language].input;
+		focused.focus();
+		focused.setSelectionRange(focused.value.length, focused.value.length);
 	}
 
 	function renderEntry(entry) {
 		var card = element('article', 'translate-entry');
+		entry.node = card;
+		entry.rows = {};
 		card.appendChild(element('code', 'translate-key', entry.id));
 		if (entry.comment) {
 			var note = element('p', 'translate-note');
@@ -200,8 +246,9 @@
 			button.type = 'button';
 			button.setAttribute('aria-expanded', 'false');
 			button.setAttribute('aria-label', strings.suggest + ' ' + entry.id + ' ' + strings.languages[language]);
-			button.addEventListener('click', function () { openEditor(cell, button, entry, language); });
+			button.addEventListener('click', function () { openEditor(entry, language); });
 			cell.appendChild(button);
+			entry.rows[language] = { cell: cell, button: button };
 			rows.appendChild(cell);
 		});
 		card.appendChild(rows);
@@ -266,8 +313,7 @@
 		var fragment = document.createDocumentFragment();
 		var namespaces = [];
 		found.forEach(function (entry) {
-			entry.node = renderEntry(entry);
-			fragment.appendChild(entry.node);
+			fragment.appendChild(renderEntry(entry));
 			entries.push(entry);
 			if (namespaces.indexOf(entry.namespace) === -1) namespaces.push(entry.namespace);
 		});
