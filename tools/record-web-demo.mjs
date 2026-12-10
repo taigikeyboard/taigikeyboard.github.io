@@ -54,17 +54,16 @@ const SCENES = {
   },
   tps: {
     settings: { inputMode: "tps", tpsKeyboardShown: true },
-    // 大自然食甲飽: 享受秋凊的涼風，走揣樹林的祕密。
-    title: "大自然食甲飽",
+    // 人生日記: 閣咧面對面金金相，變小鬼仔面比輸贏。
+    title: "人生日記",
     // Tall enough for the mini keyboard at the bottom of the page.
     area: { ...TYPING_AREA, height: 660 },
-    // trace: tps_layout.rs c→ㄏ u→ㄧ ;→ㄤ v→ㄒ j→ㄨ h→ㄘ p→ㄣ y→ㄗ l→ㄠ
-    // o→ㆤ s→ㄋ 8→ㄚ 1→ㄅ !→ㆠ g→ㆵ; tones 4→ˋ (2nd) 3→˪ (3rd) 5→˫ (7th)
-    // 6→ˊ (5th) 7→˙ (8th). A syllable without a tone mark at the end of a
+    // trace: tps_layout.rs !→ㆠ u→ㄧ p→ㄣ 2→ㄉ j→ㄨ 1→ㄅ 0→ㄢ v→ㄒ k→ㄜ
+    // e→ㄍ 8→ㄚ n→ㄙ *→ㆩ; tones 4→ˋ (2nd) 3→˪ (3rd) 5→˫ (7th) 6→ˊ (5th). A syllable without a tone mark at the end of a
     // word stays as glyphs (涼風 does), and Shift+letter keys don't reach the
     // page, so the passage skips both. Checked against the live page.
-    lines: [["cu;4vuj5", "hujhup3"], ["yl4hjo5", "huj5s86", "o6", "1u3!ug7"]],
-    expected: ["享受秋凊", "走揣樹林的祕密"],
+    lines: [["!up5", "2ju3", "!up5"], ["1u03vuk4", "eju484", "!up5", "1u4", "nju*6"]],
+    expected: ["面對面", "變小鬼仔面比輸贏"],
   },
   look: {
     // Colour and candidate display only; font and size stay the defaults.
