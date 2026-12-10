@@ -1,10 +1,10 @@
 ---
 app_name: TaigiKeyboard 台語齒盤
 # Short name on the page itself: the navbar and the hero title.
-brand_name: TaigiKeyboard
+brand_name: 台湾語キーボード
 app_description: 台湾語入力メソッド
 nav_labels:
-  about: TaigiKeyboardについて
+  about: 台湾語キーボードについて
   download: ダウンロード
   features: 機能
   how_to_type: 入力ガイド
