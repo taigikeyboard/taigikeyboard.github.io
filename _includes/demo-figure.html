@@ -2,7 +2,7 @@
 {% assign demo_video = include.video %}
 {% assign demo_copy = translation.demo.videos[demo_video.id] %}
 {% assign demo_source = '/assets/demo/' | append: demo_video.id %}
-<figure class="demo" id="demo-{{ demo_video.id }}">
+<figure class="demo">
 	<figcaption>
 		<span class="demo-label">{{ demo_copy.label }}</span>
 		<strong class="demo-title" id="demo-{{ demo_video.id }}-title">{{ demo_copy.title }}</strong>
