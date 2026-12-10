@@ -147,8 +147,10 @@ when their own data file names the same release too (no Arch arm64).
 				{%- comment -%}
 				The download button jumps to the download center until
 				assets/hero-download.js recognizes the visitor's system and points it
-				at that system's installer or store page, with the "other systems"
-				link beside it. A system missing from data-targets keeps the jump.
+				at that system's installer or store page, with its details and an
+				"other systems" link under it, and hides the web version on phones
+				(it types with a hardware keyboard). A system missing from
+				data-targets keeps the jump.
 				{%- endcomment -%}
 				{%- capture hero_targets -%}
 				{
@@ -171,10 +173,9 @@ when their own data file names the same release too (no Arch arm64).
 						<span data-label>{{ translation.hero.download }}</span>
 						<svg class="hero-download-external" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><path d="M7 17 17 7M9 7h8v8" /></svg>
 					</a>
-					<a class="hero-other" href="#download" data-hero-other hidden>{{ translation.hero.other_systems }}<span aria-hidden="true">↓</span></a>
+					<a class="hero-try" href="{{ site.web_link }}" target="_blank" rel="noopener noreferrer" data-hero-try>{{ translation.hero.try_web }}<svg class="hero-download-external" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
 				</div>
-				<p class="hero-details" data-hero-details hidden></p>
-				<a class="hero-action" href="{{ site.web_link }}" target="_blank" rel="noopener noreferrer">{{ translation.hero.try_web }}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+				<p class="hero-details" data-hero-details hidden><span data-hero-details-text></span> · <a class="hero-other" href="#download">{{ translation.hero.other_systems }}<span aria-hidden="true"> ↓</span></a></p>
 			</div>
 			{% include demo-figure.html video=site.data.demo_videos.first preload="metadata" %}
 		</section>

@@ -1,9 +1,10 @@
 // Points the hero's download button at the visitor's own system's installer or store page.
 (() => {
 	const button = document.querySelector("[data-hero-download]");
-	const other = document.querySelector("[data-hero-other]");
+	const tryWeb = document.querySelector("[data-hero-try]");
 	const details = document.querySelector("[data-hero-details]");
-	if (!button || !other || !details) {
+	const detailsText = document.querySelector("[data-hero-details-text]");
+	if (!button || !tryWeb || !details || !detailsText) {
 		return;
 	}
 	const targets = JSON.parse(button.dataset.targets);
@@ -36,11 +37,12 @@
 		button.querySelector(".hero-download-external").hidden = false;
 	}
 	button.querySelector("[data-label]").textContent = target.label;
-	details.replaceChildren(
+	detailsText.replaceChildren(
 		...target.details.flatMap((line, index) =>
 			index ? [document.createElement("br"), line] : [line],
 		),
 	);
 	details.hidden = false;
-	other.hidden = false;
+	// The web version types with a hardware keyboard: no use on a phone.
+	tryWeb.hidden = system === "ios" || system === "android";
 })();
