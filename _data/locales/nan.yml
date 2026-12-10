@@ -24,6 +24,10 @@ hero:
   download_for: 下載 %s 版
   get_on: 佇 %s 下載
   other_systems: 其他系統
+  # Kodama's row of links under the download details.
+  links:
+    install: "安裝說明"
+    keys: "快速鍵"
   # Two lines under the download button once it knows the visitor's system:
   # what the download is, then what it needs.
   details:
@@ -64,6 +68,57 @@ demo:
     web-look:
       title: "候選視窗照你 ê 意思"
       description: "色水佮顯示方式攏會當調，候選詞嘛會當展開來揀。"
+# The desktop versions' default keys, from taigi-desktop-core keys/action.rs
+# and keys/slot_key_set.rs, and the global chords (keys/shortcut_actions.rs,
+# macOS ShortcutActions.swift).
+keys:
+  title: "快速鍵"
+  lead: "電腦版預設 ê 按鍵。揀字鍵佮送出鍵攏會當佇設定內底改。"
+  key: "按鍵"
+  action: "功能"
+  typing_title: "拍字 ê 時"
+  typing:
+  - keys: "a–z"
+    action: "拍羅馬字"
+  - keys: "0–9"
+    action: "拍聲調，像 tai5"
+  - keys: "q w d f z x v y ;"
+    action: "揀第 1 到第 9 个候選詞"
+  - keys: "Shift + 揀字鍵"
+    action: "用另外一種文字送出（漢字 ↔ 羅馬字）"
+  - keys: "Space / Enter"
+    action: "送出反白 ê 候選詞"
+  - keys: "Shift + Enter"
+    action: "照拍 ê 羅馬字送出"
+  - keys: "Tab / Shift + Tab"
+    action: "下一个／頂一个候選詞"
+  - keys: "] / ["
+    action: "後一頁／前一頁"
+  - keys: "↑ ↓ ← →"
+    action: "佇候選詞中間徙"
+  - keys: "Backspace"
+    action: "刪掉頂一个字"
+  - keys: "Esc"
+    action: "取消拍字"
+  telex_note: "用 Telex 聲調 ê 時，聲調改用字母拍，數字 1–9 揀候選詞。"
+  global_title: "隨時會當用"
+  global_note: "macOS 加 ⌃⌘，Windows 佮 Linux 加 Ctrl + Alt。"
+  global:
+  - keys: "S"
+    action: "開設定"
+  - keys: "C"
+    action: "切換台羅／白話字"
+  - keys: "P"
+    action: "切換方音符號"
+  - keys: "H"
+    action: "換候選詞 ê 顯示方式"
+  - keys: ","
+    action: "符號表"
+  - keys: "/"
+    action: "Telex 按鍵說明"
+  - keys: "J"
+    action: "方音符號小齒盤"
+  backtick_note: "漢羅對照 ê 時，單獨按 ` 會當共漢字佮羅馬字對調。"
 about:
   title: 關於台語齒盤
   paragraphs:

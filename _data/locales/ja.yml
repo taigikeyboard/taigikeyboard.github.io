@@ -24,6 +24,10 @@ hero:
   download_for: "%s版をダウンロード"
   get_on: "%sで入手"
   other_systems: 他のOS
+  # Kodama's row of links under the download details.
+  links:
+    install: "インストール方法"
+    keys: "キー操作一覧"
   # Two lines under the download button once it knows the visitor's system:
   # what the download is, then what it needs.
   details:
@@ -64,6 +68,57 @@ demo:
     web-look:
       title: "候補ウィンドウを自分好みに"
       description: "色や表示方法を変えられ、候補を展開して選ぶこともできます。"
+# The desktop versions' default keys, from taigi-desktop-core keys/action.rs
+# and keys/slot_key_set.rs, and the global chords (keys/shortcut_actions.rs,
+# macOS ShortcutActions.swift).
+keys:
+  title: "キー操作一覧"
+  lead: "デスクトップ版の初期設定のキーです。候補選択キーと確定キーは設定で変更できます。"
+  key: "キー"
+  action: "操作"
+  typing_title: "入力中"
+  typing:
+  - keys: "a–z"
+    action: "ローマ字を入力"
+  - keys: "0–9"
+    action: "声調を入力（例：tai5）"
+  - keys: "q w d f z x v y ;"
+    action: "1〜9番目の候補を選ぶ"
+  - keys: "Shift + 選択キー"
+    action: "もう一方の文字で確定（漢字 ↔ ローマ字）"
+  - keys: "Space / Enter"
+    action: "選択中の候補を確定"
+  - keys: "Shift + Enter"
+    action: "入力したローマ字のまま確定"
+  - keys: "Tab / Shift + Tab"
+    action: "次／前の候補"
+  - keys: "] / ["
+    action: "次／前のページ"
+  - keys: "↑ ↓ ← →"
+    action: "候補間を移動"
+  - keys: "Backspace"
+    action: "1文字削除"
+  - keys: "Esc"
+    action: "入力を取り消す"
+  telex_note: "Telex声調では、声調を文字キーで入力し、数字1〜9で候補を選びます。"
+  global_title: "いつでも"
+  global_note: "macOSは⌃⌘、WindowsとLinuxはCtrl + Altと組み合わせます。"
+  global:
+  - keys: "S"
+    action: "設定を開く"
+  - keys: "C"
+    action: "台羅と白話字を切り替え"
+  - keys: "P"
+    action: "方音符号に切り替え／戻す"
+  - keys: "H"
+    action: "候補の表示方法を切り替え"
+  - keys: ","
+    action: "記号一覧"
+  - keys: "/"
+    action: "Telexキーガイド"
+  - keys: "J"
+    action: "方音符号の画面キーボード"
+  backtick_note: "漢字とローマ字の併記表示では、` 単独で両者を入れ替えます。"
 about:
   title: TaigiKeyboardについて
   paragraphs:

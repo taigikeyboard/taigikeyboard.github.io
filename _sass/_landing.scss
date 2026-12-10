@@ -1036,6 +1036,115 @@ main > section:nth-of-type(even) {
 	cursor: pointer;
 }
 
+// Kodama's links under the download details: install guide, key reference.
+.hero-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem 2rem;
+	margin: 0;
+	font-size: 1.4rem;
+}
+
+.hero-links a {
+	color: var(--color-secondary);
+	text-decoration: none;
+	text-underline-offset: 0.2em;
+}
+
+.hero-links a:hover {
+	text-decoration: underline;
+}
+
+// The key reference: two tables side by side, rows between hairlines, each
+// key drawn as a keycap.
+.keys-lead {
+	max-width: 64rem;
+	margin: 0 auto 4.8rem;
+	text-align: center;
+	font-size: 1.7rem;
+	line-height: 1.7;
+	color: var(--color-text-secondary);
+}
+
+.keys-tables {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 4rem 6.4rem;
+	align-items: start;
+}
+
+.keys-group h3 {
+	margin: 0 0 1.2rem;
+	font-size: 2rem;
+	font-weight: 600;
+}
+
+.keys-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 1.5rem;
+	line-height: 1.5;
+}
+
+.keys-table thead th {
+	padding: 0 0 0.8rem;
+	font-size: 1.2rem;
+	font-weight: 600;
+	text-align: left;
+	color: var(--color-text-secondary);
+	border-bottom: 1px solid var(--color-border);
+}
+
+.keys-table tbody th,
+.keys-table tbody td {
+	padding: 1.1rem 0;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.keys-table tbody th {
+	width: 42%;
+	padding-right: 1.6rem;
+	font-weight: 400;
+	white-space: nowrap;
+	color: var(--color-text-secondary);
+}
+
+.keys-table kbd {
+	display: inline-block;
+	min-width: 2.4rem;
+	padding: 0.1rem 0.7rem;
+	font: inherit;
+	font-size: 1.3rem;
+	text-align: center;
+	color: var(--color-text-primary);
+	background-color: var(--color-band);
+	border: 1px solid var(--color-border);
+	border-radius: 6px;
+}
+
+.keys-note {
+	margin: 1.2rem 0 0;
+	font-size: 1.4rem;
+	line-height: 1.6;
+	color: var(--color-text-secondary);
+}
+
+.keys-group h3 + .keys-note {
+	margin: 0 0 1.2rem;
+}
+
+@media (max-width: 768px) {
+	.keys-tables {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.keys-table tbody th {
+		white-space: normal;
+	}
+}
+
 // The hero's download button and the web version to try without installing
 // beside it, as apple.com's pill buttons (filled blue, then outlined).
 .hero-actions {
