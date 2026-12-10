@@ -8,15 +8,15 @@
 	--color-surface: #fbfbfd;
 	// Apple's light grey, for every other section band and the footer.
 	--color-band: #f5f5f7;
-	// Buttons in Things' colours (culturedcode.com/things): a strong blue for the
-	// main action, a soft blue-grey for the rest.
-	--color-button: #4f91fb;
-	--color-button-hover: #649fff;
-	--color-button-active: #3c84f3;
-	--color-button-soft: #cfd8e6;
-	--color-button-soft-hover: #c6d0de;
-	--color-button-soft-active: #bec8d6;
-	--color-button-soft-text: rgba(0, 8, 19, 0.74);
+	// Buttons as on Things 3's download cards (culturedcode.com/things): its
+	// pink "Download Free Trial" for the main action, its near-black App Store
+	// badge for the second.
+	--color-button: #fa1955;
+	--color-button-hover: #e5134c;
+	--color-button-active: #cf0f43;
+	--color-button-dark: #333336;
+	--color-button-dark-hover: #1d1d1f;
+	--color-button-dark-active: #000000;
 	// One vertical rhythm for every section and every demo row: Mozkey's 104px
 	// section padding (67px on phones), as on Apple's pages.
 	--section-space: 10.4rem;
@@ -1071,7 +1071,7 @@ main > section:nth-of-type(even) {
 	color: #ffffff;
 	background-color: var(--color-button);
 	text-decoration: none;
-	box-shadow: 0 7px 20px rgba(79, 145, 251, 0.22);
+	box-shadow: 0 7px 20px rgba(250, 25, 85, 0.2);
 	transition: background-color 0.18s ease;
 }
 
@@ -1135,18 +1135,18 @@ main > section:nth-of-type(even) {
 	border-radius: 8px;
 	font-size: 1.5rem;
 	font-weight: 600;
-	color: var(--color-button-soft-text);
-	background-color: var(--color-button-soft);
+	color: #ffffff;
+	background-color: var(--color-button-dark);
 	text-decoration: none;
 	transition: background-color 0.18s ease;
 }
 
 .hero-other:hover {
-	background-color: var(--color-button-soft-hover);
+	background-color: var(--color-button-dark-hover);
 }
 
 .hero-other:active {
-	background-color: var(--color-button-soft-active);
+	background-color: var(--color-button-dark-active);
 }
 
 .hero-other[hidden] {
