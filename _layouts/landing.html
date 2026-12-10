@@ -178,6 +178,24 @@ when their own data file names the same release too (no Arch arm64).
 				<p class="hero-details" data-hero-details hidden><span data-hero-details-text></span> · <a class="hero-other" href="#download">{{ translation.hero.other_systems }}<span aria-hidden="true"> ↓</span></a></p>
 			</div>
 			{% include demo-figure.html video=site.data.demo_videos.first preload="metadata" %}
+			{%- comment -%}
+			Mozkey's strengths row: each card links where the page shows it,
+			the last to the code on GitHub.
+			{%- endcomment -%}
+			{%- assign value_links = "#demo-web-poj|#about|#download|https://github.com/taigikeyboard/taigikeyboard" | split: "|" %}
+			<ul class="hero-values">
+				{%- for value in translation.hero.values %}
+				{%- assign value_link = value_links[forloop.index0] %}
+				{%- assign value_external = value_link | slice: 0, 4 %}
+				<li>
+					<a class="hero-value" href="{{ value_link }}"{% if value_external == "http" %} target="_blank" rel="noopener noreferrer"{% endif %}>
+						<span class="hero-value-number" aria-hidden="true">{{ forloop.index | prepend: "0" }}</span>
+						<span class="hero-value-text"><strong>{{ value.title }}</strong><span>{{ value.text }}</span></span>
+						<span class="hero-value-arrow" aria-hidden="true">{% if value_external == "http" %}↗{% else %}↓{% endif %}</span>{% if value_external == "http" %}<span class="visually-hidden">{{ translation.hero.opens_new_tab }}</span>{% endif %}
+					</a>
+				</li>
+				{%- endfor %}
+			</ul>
 		</section>
 
 		{% include demo.html %}

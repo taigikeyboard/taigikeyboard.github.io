@@ -24,6 +24,17 @@ hero:
   download_for: 下載 %s 版
   get_on: 佇 %s 下載
   other_systems: 其他系統
+  # The strengths row under the hero, in the order of the links in landing.html.
+  opens_new_tab: "（開新分頁）"
+  values:
+  - title: "五種寫法攏會使拍"
+    text: "台羅・白話字・方音符號・漢羅・全羅"
+  - title: "家己 ê 辭典"
+    text: "家己加詞、整理詞庫"
+  - title: "逐个裝置攏有"
+    text: "電腦・手機仔・網頁免安裝"
+  - title: "免費、開源"
+    text: "程式碼公開佇 GitHub"
   # Two lines under the download button once it knows the visitor's system:
   # what the download is, then what it needs.
   details:
