@@ -31,6 +31,10 @@ const SCALE = 2;
 const TYPING_AREA = { x: 280, y: 40, width: 720, height: 405 };
 
 /**
+ * Each scene types a passage from an article in the taigi_typing practice site
+ * (github.com/taigikeyboard/taigi_typing, articles.js), under that article's
+ * title; pick upbeat or neutral ones.
+ *
  * Each scene: stored settings, a title, lines of words, the paragraphs they must
  * produce, and an optional crop other than TYPING_AREA. A word is typed key by
  * key and committed with Enter (the first candidate); a ranking change on the
@@ -40,20 +44,24 @@ const SCENES = {
   poj: {
     settings: { inputMode: "poj", candidateAppearanceMode: "dark" },
     dark: true,
-    title: "Pe̍h-ōe-jī",
-    lines: [["goa", "chin", "ai", "taioan"], ["kinajit", "lai", "khi", "chhittho"]],
-    expected: ["我真愛台灣", "今仔日來去𨑨迌"],
+    // 心窗開開: 只要心窗開開，四界攏是驚喜，攏是幸福。
+    title: "心窗開開",
+    lines: [["sikoe", "long", "si", "kiannhi"], ["long", "si", "henghok"]],
+    expected: ["四界攏是驚喜", "攏是幸福"],
   },
   tps: {
     settings: { inputMode: "tps", tpsKeyboardShown: true },
-    title: "方音符號",
+    // 大自然食甲飽: 享受秋凊的涼風，走揣樹林的祕密。
+    title: "大自然食甲飽",
     // Tall enough for the mini keyboard at the bottom of the page.
     area: { ...TYPING_AREA, height: 660 },
-    // trace: tps_layout.rs x→ㄌ 0→ㄢ 2→ㄉ 9→ㄞ j→ㄨ ;→ㄤ r→ㄐ u→ㄧ p→ㄣ
-    // c→ㄏ *→ㆩ; tones 4→ˋ (2nd) 6→ˊ (5th). Checked against the live page:
-    // "x04296j06x;6" → 咱台灣人, "rupcj*cu4" → 真歡喜.
-    lines: [["x04296j06x;6"], ["rupcj*cu4"]],
-    expected: ["咱台灣人", "真歡喜"],
+    // trace: tps_layout.rs c→ㄏ u→ㄧ ;→ㄤ v→ㄒ j→ㄨ h→ㄘ p→ㄣ y→ㄗ l→ㄠ
+    // o→ㆤ s→ㄋ 8→ㄚ 1→ㄅ !→ㆠ g→ㆵ; tones 4→ˋ (2nd) 3→˪ (3rd) 5→˫ (7th)
+    // 6→ˊ (5th) 7→˙ (8th). A syllable without a tone mark at the end of a
+    // word stays as glyphs (涼風 does), and Shift+letter keys don't reach the
+    // page, so the passage skips both. Checked against the live page.
+    lines: [["cu;4vuj5hujhup3"], ["yl4hjo5huj5s86", "o6", "1u3!ug7"]],
+    expected: ["享受秋凊", "走揣樹林的祕密"],
   },
   look: {
     settings: {
@@ -62,9 +70,10 @@ const SCENES = {
       candidateDisplayMode: "combined",
       fontType: "genYoMin",
     },
-    title: "候選視窗",
-    lines: [["taiuan", "lang"], ["tsiahpng"]],
-    expected: ["台灣人", "食飯"],
+    // O̍h 電腦真心適: the title, then 網頁設計 from its second paragraph.
+    title: "O̍h 電腦真心適",
+    lines: [["tiannau", "tsin", "simsik"], ["bangiah", "siatke"]],
+    expected: ["電腦真心適", "網頁設計"],
   },
 };
 
