@@ -135,9 +135,12 @@ when their own data file names the same release too (no Arch arm64).
 			</div>
 			<img src="{{ '/assets/icon/180.png' | relative_url }}" alt="台語齒盤 Logo" class="hero-logo" width="180" height="180">
 			-->
-			<h1>{{ translation.app_name }}</h1>
-			<p class="hero-subtitle">{{ translation.hero.subtitle }}</p>
-			<a class="hero-action" href="{{ site.web_link }}" target="_blank" rel="noopener noreferrer">{{ translation.hero.try_web }}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+			<div class="hero-copy">
+				<h1>{{ translation.app_name }}</h1>
+				<p class="hero-subtitle">{{ translation.hero.subtitle }}</p>
+				<a class="hero-action" href="{{ site.web_link }}" target="_blank" rel="noopener noreferrer">{{ translation.hero.try_web }}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+			</div>
+			{% include demo-figure.html video=site.data.demo_videos.first preload="metadata" %}
 		</section>
 
 		{% include demo.html %}
