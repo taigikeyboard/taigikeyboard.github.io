@@ -8,6 +8,9 @@
 	--color-surface: #fbfbfd;
 	// Apple's light grey, for every other section band and the footer.
 	--color-band: #f5f5f7;
+	// One vertical rhythm for every section and every demo row: Mozkey's 104px
+	// section padding (67px on phones), as on Apple's pages.
+	--section-space: 10.4rem;
 	--color-text-primary: #1d1d1f;
 	--color-text-secondary: #6b6b70;
 	--color-border: rgba(0, 0, 0, 0.08);
@@ -50,7 +53,7 @@ body {
 	align-items: center;
 	gap: clamp(2.8rem, 4vw, 5.6rem);
 	// Mozkey's video starts about 108px under its header.
-	padding: 10rem 2rem 8rem;
+	padding: 10rem 2rem var(--section-space);
 }
 
 // The hero's video takes its caption underneath, in small type.
@@ -293,7 +296,7 @@ body {
 }
 
 section {
-	padding: 12rem 2rem;
+	padding: var(--section-space) 2rem;
 	max-width: calc(var(--content-width) + 4rem);
 	margin: 0 auto;
 }
@@ -340,8 +343,8 @@ main > section:nth-of-type(even) {
 // device frame, so it gets no box of its own.
 // Each demo is ruled off from the one before.
 .demo-list .demo + .demo {
-	margin-top: 12rem;
-	padding-top: 12rem;
+	margin-top: var(--section-space);
+	padding-top: var(--section-space);
 	border-top: 1px solid var(--color-border);
 }
 
@@ -439,11 +442,6 @@ main > section:nth-of-type(even) {
 }
 
 @media (max-width: 768px) {
-	.demo-list .demo + .demo {
-		margin-top: 8rem;
-		padding-top: 8rem;
-	}
-
 	.hero,
 	.demo,
 	.demo-list .demo:nth-child(odd) {
@@ -475,7 +473,7 @@ main > section:nth-of-type(even) {
 }
 
 .features-grid-section {
-	padding: 8rem 2rem;
+	padding: var(--section-space) 2rem;
 	background-color: var(--color-bg);
 }
 
@@ -1351,8 +1349,8 @@ footer {
 }
 
 @media (max-width: 768px) {
-	section {
-		padding: 8rem 2rem;
+	:root {
+		--section-space: 6.7rem;
 	}
 
 	.section-title {
