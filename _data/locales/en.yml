@@ -27,7 +27,7 @@ hero:
   # Kodama's row of links under the download details.
   links:
     install: "Install guide"
-    keys: "Keyboard reference"
+    keys: "Shortcuts"
   # Two lines under the download button once it knows the visitor's system:
   # what the download is, then what it needs.
   details:
@@ -68,57 +68,36 @@ demo:
     web-look:
       title: "A candidate window your way"
       description: "Change its colours and layout, and expand it to pick from more candidates."
-# The desktop versions' default keys, from taigi-desktop-core keys/action.rs
-# and keys/slot_key_set.rs, and the global chords (keys/shortcut_actions.rs,
-# macOS ShortcutActions.swift).
+
+# The desktop Shortcuts pane's wording (taigikeyboard strings/generated.rs);
+# the keys themselves are _data/shortcuts.yml.
 keys:
-  title: "Keyboard reference"
-  lead: "Default keys on the desktop versions. The pick and commit keys can be changed in Settings."
-  key: "Key"
+  title: "Shortcuts"
+  lead: "Default shortcuts on the desktop versions. Most can be changed under Shortcuts in Settings."
   action: "Action"
-  typing_title: "While typing"
-  typing:
-  - keys: "a–z"
-    action: "Type romanization"
-  - keys: "0–9"
-    action: "Type a tone, as in tai5"
-  - keys: "q w d f z x v y ;"
-    action: "Pick candidate 1 to 9"
-  - keys: "Shift + pick key"
-    action: "Commit it in the other script (Han characters ↔ romanization)"
-  - keys: "Space / Enter"
-    action: "Commit the highlighted candidate"
-  - keys: "Shift + Enter"
-    action: "Commit the romanization as typed"
-  - keys: "Tab / Shift + Tab"
-    action: "Next / previous candidate"
-  - keys: "] / ["
-    action: "Next / previous page"
-  - keys: "↑ ↓ ← →"
-    action: "Move between candidates"
-  - keys: "Backspace"
-    action: "Delete the last character"
-  - keys: "Esc"
-    action: "Cancel typing"
-  telex_note: "With Telex tones, letters type the tones and the digits 1–9 pick candidates."
-  global_title: "Anytime"
-  global_note: "With ⌃⌘ on macOS, Ctrl + Alt on Windows and Linux."
-  global:
-  - keys: "S"
-    action: "Open Settings"
-  - keys: "C"
-    action: "Switch between Tâi-lô and Pe̍h-ōe-jī"
-  - keys: "P"
-    action: "Switch to Phonetic Symbols and back"
-  - keys: "H"
-    action: "Change how candidates are shown"
-  - keys: ","
-    action: "Symbol picker"
-  - keys: "/"
-    action: "Telex key guide"
-  - keys: "J"
-    action: "On-screen Phonetic Symbols keyboard"
-  backtick_note: "When Han characters and romanization are paired, ` on its own swaps them."
+  groups:
+    candidate_selection: "Candidate Selection"
+    output: "Output"
+    romanization: "Romanization"
+    tps: "Phonetic Symbols"
+    other: "Other"
+  actions:
+    next_candidate: "Next Candidate"
+    previous_candidate: "Previous Candidate"
+    page_next: "Next Page"
+    page_previous: "Previous Page"
+    move_caret: "Fix What You Are Typing"
+    confirm: "Confirm Key"
+    commit_literal: "Output What You Are Typing"
+    commit_alternate: "Output the Other Script (Hanji / Romanization)"
+    toggle_romanization: "Switch Tâi-lô or Pe̍h-ōe-jī"
+    toggle_translate_swapped: "Switch Hanji or Romanization"
+    cycle_display: "Switch Candidate Display"
+    toggle_tps: "Switch Phonetic Symbols"
+    show_tps_keyboard: "Show Phonetic Symbols Mini Keyboard"
+    symbol_picker: "Open Symbol Menu"
+    telex_guide: "Open Telex Guide"
+    open_settings: "Open Settings Menu"
 about:
   title: About TaigiKeyboard
   paragraphs:
