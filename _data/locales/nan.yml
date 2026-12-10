@@ -1,5 +1,7 @@
 ---
 app_name: TaigiKeyboard 台語齒盤
+# Short name on the page itself: the navbar and the hero title.
+brand_name: 台語齒盤
 app_description: 台語輸入法
 nav_labels:
   about: 關於齒盤
@@ -14,7 +16,6 @@ nav_labels:
   code_signing: 程式碼簽章政策
   translate: 翻譯校對
 hero:
-  title: 台語齒盤
   subtitle: 免費、開源、跨裝置 ê 台灣話拍字家私
   try_web: 台語齒盤網頁版
   lead:
