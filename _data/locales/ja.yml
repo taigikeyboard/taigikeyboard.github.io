@@ -15,6 +15,7 @@ nav_labels:
   translate: 翻訳に協力
   layout: 配列を共有
 hero:
+  title: TaigiKeyboard 台語齒盤
   subtitle: 無料・オープンソースで、幅広いOSに対応する台湾語入力ツール
   try_web: ブラウザで試す
   lead:
