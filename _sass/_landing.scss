@@ -1042,8 +1042,8 @@ main > section:nth-of-type(even) {
 	cursor: pointer;
 }
 
-// The hero's download button and "other systems" beside it, as apple.com's
-// pill buttons (filled blue, then outlined).
+// The hero's download button and the web version to try without installing
+// beside it, as apple.com's pill buttons (filled blue, then outlined).
 .hero-actions {
 	display: flex;
 	flex-wrap: wrap;
@@ -1066,7 +1066,7 @@ main > section:nth-of-type(even) {
 }
 
 .hero-download,
-.hero-other {
+.hero-try {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.8rem;
@@ -1122,47 +1122,29 @@ main > section:nth-of-type(even) {
 	display: none;
 }
 
-.hero-other {
+.hero-try {
 	color: var(--color-button-outline);
 	border-color: var(--color-button-outline);
 }
 
-.hero-other:hover {
+.hero-try:hover {
 	color: #ffffff;
 	background-color: var(--color-button-outline);
 }
 
-.hero-other[hidden] {
+.hero-try[hidden] {
 	display: none;
 }
 
-// The web version: a plain text link under the buttons, its arrow marking
-// that it leaves the page.
-.hero-action {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.8rem;
-	min-height: 44px;
-	font-size: 1.7rem;
-	font-weight: 600;
-	line-height: 1.4;
+// "Other systems": a text link at the end of the details.
+.hero-other {
 	color: var(--color-secondary);
 	text-decoration: none;
 	text-underline-offset: 0.2em;
 }
 
-.hero-action:hover {
+.hero-other:hover {
 	text-decoration: underline;
-}
-
-.hero-action svg {
-	width: 0.9em;
-	height: 0.9em;
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 2.2;
-	stroke-linecap: round;
-	stroke-linejoin: round;
 }
 
 .button::-webkit-details-marker {
@@ -1178,8 +1160,8 @@ main > section:nth-of-type(even) {
 }
 
 .button:focus-visible,
-.hero-action:focus-visible,
 .hero-download:focus-visible,
+.hero-try:focus-visible,
 .hero-other:focus-visible,
 .sponsor-close:focus-visible,
 .sponsor-method:focus-visible,
