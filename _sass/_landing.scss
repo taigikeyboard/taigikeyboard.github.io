@@ -1052,6 +1052,17 @@ main > section:nth-of-type(even) {
 	margin: 3.2rem 0 1.6rem;
 }
 
+// The picked system's requirement, under the buttons once the page knows it.
+.hero-requires {
+	margin: -0.6rem 0 1.6rem;
+	font-size: 1.4rem;
+	color: var(--color-text-secondary);
+}
+
+.hero-requires[hidden] {
+	display: none;
+}
+
 .hero-download,
 .hero-other {
 	display: inline-flex;
