@@ -14,7 +14,7 @@
 	// side gutters.
 	--content-width: 106rem;
 	// The hero alone runs wider, so the title fits on one line beside its video.
-	--hero-width: 128rem;
+	--hero-width: 118rem;
 	// Reading measure for prose inside the wider content column.
 	--prose-width: 76rem;
 	--navbar-height: 7rem;
@@ -42,13 +42,13 @@ body {
 }
 
 
-// The hero: its copy beside the first demo video, wider than the other
-// sections and close under the navbar.
+// The hero: its copy beside the first demo video, close under the navbar, in
+// Mozkey's proportions (copy column slightly wider, 1180px overall).
 .hero {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-	align-items: start;
-	gap: clamp(4rem, 5vw, 7rem);
+	grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+	align-items: center;
+	gap: clamp(2.8rem, 4vw, 5.6rem);
 	max-width: calc(var(--hero-width) + 4rem);
 	padding: 4rem 2rem 8rem;
 }
@@ -127,9 +127,17 @@ body {
 .hero-subtitle {
 	font-size: 2.6rem;
 	color: var(--color-text-secondary);
-	margin-bottom: 4rem;
+	margin-bottom: 1.6rem;
 	font-weight: 400;
 	line-height: 1.45;
+}
+
+.hero-lead {
+	max-width: 51rem;
+	margin-bottom: 3.2rem;
+	font-size: clamp(1.5rem, 1.25vw, 1.8rem);
+	line-height: 1.95;
+	color: var(--color-text-secondary);
 }
 
 // Download center: a centred column, one group per device class with its
@@ -1394,7 +1402,11 @@ footer {
 
 	.hero-subtitle {
 		font-size: 1.8rem;
-		margin-bottom: 2.4rem;
+		margin-bottom: 1.2rem;
+	}
+
+	.hero-lead-break {
+		display: none;
 	}
 
 	.phone-preview {

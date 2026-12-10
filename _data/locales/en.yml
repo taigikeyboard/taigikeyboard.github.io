@@ -16,6 +16,10 @@ nav_labels:
 hero:
   subtitle: A free, open-source, cross-platform Taiwanese input method
   try_web: Try it in your browser
+  lead:
+  # Trailing space: the line break between the two is hidden on phones.
+  - "Type in Pe̍h-ōe-jī, Tâi-lô or Taiwanese Phonetic Symbols. "
+  - On computers, phones and the web, with a look you can make your own.
 demo:
   title: See it in action
   play: Play video
