@@ -17,7 +17,7 @@ nav_labels:
   translate: 翻譯校對
 hero:
   subtitle: 免費、開源、跨裝置 ê 台灣話拍字家私
-  try_web: 免安裝，先試看
+  try_web: 免安裝，先試看覓
   # The hero's download button: its label before the page knows the visitor's
   # system (it then jumps to the download center), and the labels it swaps in.
   download: 揀版本下載
