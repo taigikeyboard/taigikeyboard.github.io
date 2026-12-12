@@ -13,6 +13,7 @@ nav_labels:
   privacy_policy: 隱私政策
   code_signing: 程式碼簽章政策
   translate: 翻譯校對
+  layout: 分享佈局
 hero:
   subtitle: 免費、開源、跨裝置 ê 台灣話拍字家私
   try_web: 台語齒盤網頁版
@@ -148,6 +149,21 @@ social:
   facebook_page: 粉絲專頁
   facebook_group: 社團
 
+layout:
+  title: 分享你的佈局
+  notice: 需要 GitHub 口座才會使分享。
+  code: 分享碼
+  code_hint: "佇 App 的佈局頁，揤佈局卡片的「分享」，複製 taigi-layout:v1. 開頭的文字。"
+  name: 佈局名稱
+  description: 說明
+  submit: 送出
+  error_empty: 這格是空的。
+  error_code: "揣無分享碼，分享碼是 taigi-layout:v1. 開頭。"
+  error_name_long: 名稱傷長，上濟 40 字。
+  error_description_long: 說明傷長，上濟 1,000 字。
+  error_line: 名稱袂使換逝。
+  error_character: 內底有看袂著抑是無支援的字元。
+  error_url: 文字傷長，無法度送出，請縮短一寡。
 translate:
   title: 台語齒盤翻譯校對計畫
   notice: 需要 GitHub 口座才會使修正。

@@ -13,6 +13,7 @@ nav_labels:
   privacy_policy: プライバシーポリシー
   code_signing: コード署名ポリシー
   translate: 翻訳に協力
+  layout: 配列を共有
 hero:
   subtitle: 無料・オープンソースで、幅広いOSに対応する台湾語入力ツール
   try_web: ブラウザで試す
@@ -148,6 +149,21 @@ social:
   facebook_page: 公式ページ
   facebook_group: グループ
 
+layout:
+  title: キーボード配列を共有
+  notice: 共有するには GitHub アカウントが必要です。
+  code: 共有コード
+  code_hint: "アプリのレイアウト画面で配列カードの「共有」をタップし、taigi-layout:v1. で始まるテキストをコピーしてください。"
+  name: 配列名
+  description: 説明
+  submit: 送信
+  error_empty: この欄が空です。
+  error_code: "共有コードが見つかりません。共有コードは taigi-layout:v1. で始まります。"
+  error_name_long: 配列名が 40 文字を超えています。
+  error_description_long: 説明が 1,000 文字を超えています。
+  error_line: 配列名は 1 行で入力してください。
+  error_character: 見えない文字または使えない文字が含まれています。
+  error_url: テキストが長すぎて送信できません。短くしてください。
 translate:
   title: 台語齒盤 翻訳校正プロジェクト
   notice: 修正するには GitHub アカウントが必要です。

@@ -17,6 +17,7 @@
 			<li><a href="{{ home_path | relative_url }}#sponsor">{{ translation.nav_labels.sponsor }}</a></li>
 			<li><a href="{{ home_path | relative_url }}#issues">{{ translation.nav_labels.issues }}</a></li>
 			<li><a href="{{ home_path | append: 'translate/' | relative_url }}">{{ translation.nav_labels.translate }}</a></li>
+			<li><a href="{{ home_path | append: 'layout/' | relative_url }}">{{ translation.nav_labels.layout }}</a></li>
 		</ul>
 		{% include language-switcher.html %}
 		<button class="navbar-toggle" type="button" aria-label="{{ translation.ui.navigation_menu }}" aria-expanded="false" aria-controls="navbar-links" hidden>
