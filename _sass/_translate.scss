@@ -180,16 +180,14 @@
 	margin-top: 0.4rem;
 	justify-content: flex-end;
 	gap: 1rem;
-}
 
-// Also the layout store's copy button (_layout.scss).
-.translate-actions button,
-.layout-store-copy {
-	font: inherit;
-	font-size: 1.5rem;
-	padding: 0.6rem 1.6rem;
-	border-radius: 8px;
-	cursor: pointer;
+	button {
+		font: inherit;
+		font-size: 1.5rem;
+		padding: 0.6rem 1.6rem;
+		border-radius: 8px;
+		cursor: pointer;
+	}
 }
 
 .translate-cancel {
