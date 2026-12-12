@@ -39,3 +39,175 @@
 	color: var(--color-text-secondary);
 	margin-bottom: 0.6rem;
 }
+
+// Layout page (_includes/layout.html): the store's cards (_includes/layout-store.html) as a grid of
+// small windows, each led by its keyboard, above the submission form in a narrower column.
+.layout-page {
+	h1 {
+		text-align: left;
+	}
+
+	.translate-notice,
+	.layout-form,
+	.layout-share-heading {
+		max-width: 60rem;
+		margin-left: auto;
+		margin-right: auto;
+	}
+}
+
+.layout-store-count {
+	color: var(--color-text-secondary);
+	font-weight: 400;
+}
+
+.layout-store-intro {
+	font-size: 1.7rem;
+	color: var(--color-text-secondary);
+	margin-bottom: 2.4rem;
+}
+
+.layout-store-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr));
+	gap: 2.4rem;
+}
+
+.layout-store-card {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--color-border);
+	border-radius: 6px;
+	background: var(--color-surface);
+	overflow: hidden;
+}
+
+// The window's picture: a keyboard drawn like the app's, full width, rows of keys, function keys wider
+// and tinted.
+.layout-store-preview {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 1.2rem 0.8rem;
+	background: #d1d4da;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.layout-store-row {
+	display: flex;
+	gap: 0.4rem;
+}
+
+.layout-store-key {
+	flex: 1 1 0;
+	min-width: 0;
+	height: 3.6rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 5px;
+	background: #ffffff;
+	box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+	font-size: 1.5rem;
+	color: #000000;
+	overflow: hidden;
+	white-space: nowrap;
+
+	&[data-function] {
+		background: #abb0ba;
+		font-size: 1.3rem;
+	}
+
+	&[data-function="shift"],
+	&[data-function="backspace"] {
+		flex-grow: 1.5;
+	}
+
+	&[data-function="return"] {
+		flex-grow: 1.75;
+	}
+
+	&[data-function="space"] {
+		flex-grow: 4;
+		background: #ffffff;
+	}
+}
+
+.layout-store-body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding: 1.6rem;
+
+	h2 {
+		font-size: 1.9rem;
+		font-weight: 600;
+		color: var(--color-secondary);
+		margin: 0 0 0.6rem;
+	}
+}
+
+.layout-store-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.2rem;
+	font-size: 1.4rem;
+	color: var(--color-text-secondary);
+
+	span {
+		padding-left: 1.2rem;
+		border-left: 1px solid var(--color-border);
+	}
+}
+
+// Two lines at most, so the cards of a row line up.
+.layout-store-description {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	font-size: 1.5rem;
+	margin: 1rem 0 1.6rem;
+}
+
+.layout-store-actions {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.8rem;
+	margin-top: auto;
+}
+
+.layout-store-copy,
+.layout-store-issue {
+	font: inherit;
+	font-size: 1.4rem;
+	text-align: center;
+	padding: 0.6rem 1rem;
+	border: 1px solid var(--color-secondary);
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.layout-store-copy {
+	background: var(--color-secondary);
+	color: #ffffff;
+}
+
+.layout-store-issue {
+	background: none;
+	color: var(--color-secondary);
+	text-decoration: none;
+}
+
+.layout-share-heading {
+	font-size: 2.4rem;
+	font-weight: 500;
+	text-align: center;
+	margin-top: 6.4rem;
+	margin-bottom: 1.6rem;
+	scroll-margin-top: 12rem;
+}
+
+.layout-store-empty {
+	color: var(--color-text-secondary);
+}

@@ -13,6 +13,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The layout store reads taigikeyboard's community layout records and custom-layout geometry
+      # (public repository, no token): the store index and geometry go into _data/ (make layouts-data).
+      - name: Checkout taigikeyboard layout data
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: taigikeyboard/taigikeyboard
+          path: _taigikeyboard
+          persist-credentials: false
+          sparse-checkout: |
+            tools/layouts
+            docs/community-layouts
+      - name: Build layout store data
+        run: make layouts-data TAIGIKEYBOARD=_taigikeyboard
+      - name: Check layout store previews
+        run: make test TAIGIKEYBOARD=_taigikeyboard
       - name: Install WebP tools
         run: sudo apt-get update && sudo apt-get install --yes webp
       # same Ruby setup as jekyll.yml
