@@ -150,15 +150,15 @@ social:
   facebook_group: 社團
 
 layout:
-  title: 分享你的佈局
+  title: 分享你的齒盤
   notice: 需要 GitHub 口座才會使分享。
   code: 分享碼
-  code_hint: "佇 App 的佈局頁，揤佈局卡片的「分享」，複製 taigi-layout:v1. 開頭的文字。"
+  code_hint: "佇 App 的佈局頁，揤佈局卡片的「分享」，khóo-phih taigi-layout:v1. 起頭的文字。"
   name: 佈局名稱
   description: 說明
   submit: 送出
   error_empty: 這格是空的。
-  error_code: "揣無分享碼，分享碼是 taigi-layout:v1. 開頭。"
+  error_code: "揣無分享碼，分享碼是 taigi-layout:v1. 起頭。"
   error_name_long: 名稱傷長，上濟 40 字。
   error_description_long: 說明傷長，上濟 1,000 字。
   error_line: 名稱袂使換逝。
