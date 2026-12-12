@@ -7,22 +7,21 @@ draws the keyboard previews from site.data.layout_geometry and copies share code
 {% assign s = translation.layout_store %}
 {% assign layouts = site.data.community_layouts %}
 {% if layouts.size > 0 %}
-<div class="translate-list layout-store-list">
+<div class="layout-store-grid">
 	{% for entry in layouts %}
-	<article class="translate-entry layout-store-card" id="{{ entry.number }}">
+	<article class="layout-store-card" id="{{ entry.number }}">
 		<div class="layout-store-preview" data-layout="{{ entry.layout | jsonify | escape }}" aria-hidden="true"></div>
-		<h2>{{ entry.title | escape }}</h2>
-		{% for paragraph in entry.description %}
-		<p class="layout-store-description">{{ paragraph | escape }}</p>
-		{% endfor %}
-		<p class="layout-store-meta">
-			{{ s.app_name }}{{ s.separator }}{{ entry.appName | escape }} ·
-			{{ s.contributor }}{{ s.separator }}<a href="https://github.com/{{ entry.contributor | escape }}" target="_blank" rel="noopener noreferrer">@{{ entry.contributor | escape }}</a> ·
-			<a href="https://github.com/taigikeyboard/taigikeyboard/issues/{{ entry.number }}" target="_blank" rel="noopener noreferrer">#{{ entry.number }}</a>
-		</p>
-		<div class="layout-store-share">
-			<code class="layout-store-code">{{ entry.code | escape }}</code>
-			<button type="button" class="layout-store-copy translate-confirm">{{ s.copy }}</button>
+		<div class="layout-store-body">
+			<h2>{{ entry.title | escape }}</h2>
+			<p class="layout-store-meta">
+				<a href="https://github.com/{{ entry.contributor | escape }}" target="_blank" rel="noopener noreferrer">@{{ entry.contributor | escape }}</a>
+				<span>{{ s.app_name }}{{ s.separator }}{{ entry.appName | escape }}</span>
+			</p>
+			<p class="layout-store-description">{{ entry.description | join: " " | escape }}</p>
+			<div class="layout-store-actions">
+				<button type="button" class="layout-store-copy" data-code="{{ entry.code | escape }}">{{ s.copy }}</button>
+				<a class="layout-store-issue" href="https://github.com/taigikeyboard/taigikeyboard/issues/{{ entry.number }}" target="_blank" rel="noopener noreferrer">GitHub #{{ entry.number }}</a>
+			</div>
 		</div>
 	</article>
 	{% endfor %}

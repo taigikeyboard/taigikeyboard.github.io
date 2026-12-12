@@ -7,7 +7,7 @@ docs/community-layouts/ there (.github/workflows/layout-submission.yml).
 {% include locale.html %}
 {% assign t = translation.layout %}
 <div class="translate-page layout-page">
-	<h1>{{ t.title }}</h1>
+	<h1>{{ t.title }}{% if site.data.community_layouts.size > 0 %} <span class="layout-store-count">({{ site.data.community_layouts.size }})</span>{% endif %}</h1>
 	<p class="layout-store-intro">{{ translation.layout_store.intro }} <a href="#share">{{ t.share }}</a></p>
 	{% include layout-store.html %}
 
