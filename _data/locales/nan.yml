@@ -151,6 +151,7 @@ social:
 
 layout:
   title: 分享你的齒盤
+  share: 送出你的齒盤
   notice: 需要 GitHub 口座才會使分享。
   code: 分享碼
   code_hint: "佇 App 的佈局頁，揤佈局卡片的「分享」，khóo-phih taigi-layout:v1. 起頭的文字。"
@@ -164,6 +165,14 @@ layout:
   error_line: 名稱袂使換逝。
   error_character: 內底有看袂著抑是無支援的字元。
   error_url: 文字傷長，無法度送出，請縮短一寡。
+layout_store:
+  intro: "揤「khóo-phih 分享碼」，佇 App 的佈局頁揤「新佈局…」，貼佇「匯入佈局」。"
+  app_name: App 內底的名
+  contributor: 分享者
+  separator: "："
+  copy: khóo-phih 分享碼
+  copied: khóo-phih 好矣
+  empty: 猶無人分享齒盤。
 translate:
   title: 台語齒盤翻譯校對計畫
   notice: 需要 GitHub 口座才會使修正。

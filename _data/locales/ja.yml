@@ -151,6 +151,7 @@ social:
 
 layout:
   title: キーボード配列を共有
+  share: 配列を投稿する
   notice: 共有するには GitHub アカウントが必要です。
   code: 共有コード
   code_hint: "アプリのレイアウト画面で配列カードの「共有」をタップし、taigi-layout:v1. で始まるテキストをコピーしてください。"
@@ -164,6 +165,14 @@ layout:
   error_line: 配列名は 1 行で入力してください。
   error_character: 見えない文字または使えない文字が含まれています。
   error_url: テキストが長すぎて送信できません。短くしてください。
+layout_store:
+  intro: "共有コードをコピーし、アプリのレイアウト画面で「新しい配列…」をタップして「配列を読み込む」に貼り付けてください。"
+  app_name: アプリでの名前
+  contributor: 共有者
+  separator: "："
+  copy: 共有コードをコピー
+  copied: コピーしました
+  empty: まだ共有された配列はありません。
 translate:
   title: 台語齒盤 翻訳校正プロジェクト
   notice: 修正するには GitHub アカウントが必要です。

@@ -174,6 +174,7 @@ social:
 
 layout:
   title: Share Your Layout
+  share: Submit your layout
   notice: You need a GitHub account to share.
   code: Share code
   code_hint: "In the app's Layout tab, tap Share on the layout card and copy the text starting with taigi-layout:v1."
@@ -187,6 +188,14 @@ layout:
   error_line: The name must be one line.
   error_character: The text contains an invisible or unsupported character.
   error_url: The text is too long to send. Please shorten it.
+layout_store:
+  intro: "Copy a share code, then in the app's Layout tab tap New Layout… and paste it into Import Layout."
+  app_name: Name in the app
+  contributor: Shared by
+  separator: ": "
+  copy: Copy share code
+  copied: Copied
+  empty: No layouts shared yet.
 translate:
   title: TaigiKeyboard Translation Review Project
   notice: You need a GitHub account to make fixes.
