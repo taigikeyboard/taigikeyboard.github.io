@@ -153,7 +153,7 @@ layout:
   title: 分享你的齒盤
   notice: 需要 GitHub 口座才會使分享。
   code: 分享碼
-  code_hint: "佇 App 的佈局頁，揤佈局卡片的「分享」，抄 taigi-layout:v1. 起頭的文字。"
+  code_hint: "佇 App 的佈局頁，揤佈局卡片的「分享」，khóo-phih taigi-layout:v1. 起頭的文字。"
   name: 佈局名稱
   description: 說明
   submit: 送出
