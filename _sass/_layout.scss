@@ -1,0 +1,41 @@
+// Layout submission page (_includes/layout.html); notice, problem and button styles come from _translate.scss.
+.layout-form {
+	display: flex;
+	flex-direction: column;
+	margin-top: 2.4rem;
+
+	label {
+		font-size: 1.7rem;
+		font-weight: 500;
+		margin-bottom: 0.6rem;
+	}
+
+	input,
+	textarea {
+		width: 100%;
+		font: inherit;
+		font-size: 1.7rem;
+		line-height: 1.5;
+		padding: 0.8rem 1.2rem;
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		background: var(--color-surface);
+		color: inherit;
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	#layout-code {
+		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+		font-size: 1.5rem;
+		word-break: break-all;
+	}
+}
+
+.layout-hint {
+	font-size: 1.5rem;
+	color: var(--color-text-secondary);
+	margin-bottom: 0.6rem;
+}

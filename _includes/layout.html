@@ -1,0 +1,35 @@
+{% comment %}
+Layout submission page body. assets/layout.js checks the three fields and opens taigikeyboard's
+.github/ISSUE_TEMPLATE/layout.yml with them prefilled; the issue becomes a record in
+docs/community-layouts/ there (.github/workflows/layout-submission.yml).
+{% endcomment %}
+{% include locale.html %}
+{% assign t = translation.layout %}
+<div class="translate-page layout-page">
+	<h1>{{ t.title }}</h1>
+	<p class="translate-notice" role="note">
+		<svg class="translate-notice-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm.9 12.2H7.1V6.8h1.8v5.4ZM8 5.5a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z" /></svg>
+		<span>{{ t.notice }} <a class="translate-notice-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">{{ translation.translate.notice_link }}<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" /></svg></a></span>
+	</p>
+
+	<form id="layout-form" class="layout-form" novalidate>
+		<label for="layout-code">{{ t.code }}</label>
+		<p id="layout-code-hint" class="layout-hint">{{ t.code_hint }}</p>
+		<textarea id="layout-code" rows="4" spellcheck="false" autocomplete="off" aria-describedby="layout-code-hint layout-code-problem"></textarea>
+		<p id="layout-code-problem" class="translate-problem" role="alert"></p>
+
+		<label for="layout-name">{{ t.name }}</label>
+		<input id="layout-name" type="text" autocomplete="off" aria-describedby="layout-name-problem">
+		<p id="layout-name-problem" class="translate-problem" role="alert"></p>
+
+		<label for="layout-description">{{ t.description }}</label>
+		<textarea id="layout-description" rows="5" aria-describedby="layout-description-problem"></textarea>
+		<p id="layout-description-problem" class="translate-problem" role="alert"></p>
+
+		<div class="translate-actions">
+			<button type="submit" class="translate-confirm">{{ t.submit }}</button>
+		</div>
+	</form>
+</div>
+<script type="application/json" id="layout-strings">{{ t | jsonify }}</script>
+<script src="{{ '/assets/layout.js' | relative_url }}" defer></script>
