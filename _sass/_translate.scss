@@ -182,7 +182,9 @@
 	gap: 1rem;
 }
 
-.translate-actions button {
+// Also the layout store's copy button (_layout.scss).
+.translate-actions button,
+.layout-store-copy {
 	font: inherit;
 	font-size: 1.5rem;
 	padding: 0.6rem 1.6rem;

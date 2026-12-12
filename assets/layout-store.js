@@ -88,19 +88,23 @@
 	}
 
 	function copyCode(button, strings) {
-		var code = button.dataset.code;
+		var code = button.closest('.layout-store-card').querySelector('.layout-store-code');
 		function done() {
 			button.textContent = strings.copied;
 			setTimeout(function () { button.textContent = strings.copy; }, 2000);
 		}
-		// Clipboard refused (an insecure origin, a denied permission): show the code to copy by hand.
-		function showCode() {
-			window.prompt(strings.copy, code);
+		// Clipboard refused (an insecure origin, a denied permission): select the code to copy by hand.
+		function selectCode() {
+			var range = document.createRange();
+			range.selectNodeContents(code);
+			var selection = window.getSelection();
+			selection.removeAllRanges();
+			selection.addRange(range);
 		}
 		if (navigator.clipboard && navigator.clipboard.writeText) {
-			navigator.clipboard.writeText(code).then(done, showCode);
+			navigator.clipboard.writeText(code.textContent).then(done, selectCode);
 		} else {
-			showCode();
+			selectCode();
 		}
 	}
 
