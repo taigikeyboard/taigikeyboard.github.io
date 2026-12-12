@@ -1,5 +1,7 @@
 ---
 app_name: TaigiKeyboard 台語齒盤
+# Short name on the page itself: the navbar and the hero title.
+brand_name: 台語齒盤
 app_description: 台語輸入法
 nav_labels:
   about: 關於齒盤
@@ -16,7 +18,86 @@ nav_labels:
   layout: 分享佈局
 hero:
   subtitle: 免費、開源、跨裝置 ê 台灣話拍字家私
-  try_web: 台語齒盤網頁版
+  try_web: 免安裝，先試看覓
+  # The hero's download button: its label before the page knows the visitor's
+  # system (it then jumps to the download center), and the labels it swaps in.
+  download: 揀版本下載
+  download_for: 下載 %s 版
+  get_on: 佇 %s 下載
+  other_systems: 其他系統
+  # Kodama's row of links under the download details.
+  links:
+    install: "安裝說明"
+    keys: "快速齒"
+  # Two lines under the download button once it knows the visitor's system:
+  # what the download is, then what it needs.
+  details:
+    macos:
+    - Universal（Apple Silicon 佮 Intel）· PKG 安裝檔
+    - 愛 macOS 14 Sonoma 抑是較新 ê 版本 · 有 Apple 簽章佮公證
+    windows:
+    - x64 佮 Arm64 · EXE 安裝檔
+    - 愛 Windows 10 抑是較新 ê 版本，Arm64 愛 Windows 11
+    ios:
+    - iPhone 佮 iPad · App Store
+    - 愛 iOS 17、iPadOS 17 抑是較新 ê 版本
+    android:
+    - Android 手機仔 · Google Play
+    - 愛 Android 9 抑是較新 ê 版本
+    chromeos:
+    - Chromebook（Arm 佮 x86）· Chrome Web Store
+    - 愛 ChromeOS 116 抑是較新 ê 版本
+  lead: 台羅、白話字、方音符號、漢羅濫、全羅攏會使拍，辭典嘛會使家己整理，電腦、手機仔、網頁免安裝版本攏有做。
+demo:
+  title: 實際操作
+  play: 播放影片
+  pause: 暫停影片
+  fallback: 你 ê 瀏覽器無支援影片，內容請看下跤 ê 說明。
+  videos:
+    web-tl:
+      title: "對台羅到漢字"
+      description: "一面拍台羅一面出現候選詞，揀一个就變做漢字。"
+    android:
+      title: "手機仔嘛仝款好拍"
+      description: "候選詞排佇齒盤頂懸，漢字佮羅馬字做伙看。"
+    web-poj:
+      title: "白話字嘛會通"
+      description: "用白話字拍字，暗色模式嘛看甲真清楚。"
+    web-tps:
+      title: "方音符號直接拍"
+      description: "畫面下跤有小齒盤，鍵位一看就知。"
+    web-look:
+      title: "候選視窗照你 ê 意思"
+      description: "色水佮顯示方式攏會當調，候選詞嘛會當展開來揀。"
+
+# The desktop Shortcuts pane's wording (taigikeyboard strings/generated.rs);
+# the keys themselves are _data/shortcuts.yml.
+keys:
+  title: "快速齒"
+  action: "功能"
+  groups:
+    candidate_selection: "選字"
+    output: "輸出"
+    romanization: "羅馬字"
+    tps: "方音符號"
+    other: "其他"
+  actions:
+    next_candidate: "後一个字"
+    previous_candidate: "頂一个字"
+    page_next: "後一頁"
+    page_previous: "頂一頁"
+    move_caret: "修正拍的字"
+    confirm: "確定齒"
+    commit_literal: "輸出拍的字"
+    commit_alternate: "輸出對換的文字（漢字/羅馬字）"
+    toggle_romanization: "切換台羅/白話字"
+    toggle_translate_swapped: "切換漢字/羅馬字"
+    cycle_display: "切換羅馬字顯示"
+    toggle_tps: "切換方音符號"
+    show_tps_keyboard: "顯示方音符號小齒盤"
+    symbol_picker: "拍開符號選單"
+    telex_guide: "拍開 Telex 說明"
+    open_settings: "拍開設定選單"
 about:
   title: 關於台語齒盤
   paragraphs:

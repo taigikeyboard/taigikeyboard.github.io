@@ -1,5 +1,7 @@
 ---
 app_name: TaigiKeyboard
+# Short name on the page itself: the navbar and the hero title.
+brand_name: TaigiKeyboard
 app_description: A Taiwanese input method
 nav_labels:
   about: About
@@ -17,6 +19,85 @@ nav_labels:
 hero:
   subtitle: A free, open-source, cross-platform Taiwanese input method
   try_web: Try it in your browser
+  # The hero's download button: its label before the page knows the visitor's
+  # system (it then jumps to the download center), and the labels it swaps in.
+  download: Choose a download
+  download_for: Download for %s
+  get_on: Get it on %s
+  other_systems: Other systems
+  # Kodama's row of links under the download details.
+  links:
+    install: "Install guide"
+    keys: "Shortcuts"
+  # Two lines under the download button once it knows the visitor's system:
+  # what the download is, then what it needs.
+  details:
+    macos:
+    - Universal (Apple Silicon & Intel) · PKG installer
+    - Requires macOS 14 Sonoma or later · Signed and notarized by Apple
+    windows:
+    - x64 & Arm64 · EXE installer
+    - Requires Windows 10 or later; Arm64 requires Windows 11
+    ios:
+    - iPhone & iPad · App Store
+    - Requires iOS 17 or iPadOS 17 or later
+    android:
+    - Android phones · Google Play
+    - Requires Android 9 or later
+    chromeos:
+    - Chromebook (Arm & x86) · Chrome Web Store
+    - Requires ChromeOS 116 or later
+  lead: Type in Tâi-lô, Pe̍h-ōe-jī, Phonetic Symbols, mixed or full romanization, and curate your own dictionary, on computers, phones or the no-install web version.
+demo:
+  title: See it in action
+  play: Play video
+  pause: Pause video
+  fallback: Your browser doesn't support video. The description below covers what it shows.
+  videos:
+    web-tl:
+      title: "From Tâi-lô to Han characters"
+      description: "Candidates appear as you type; pick one and it becomes Han characters."
+    android:
+      title: "Just as easy on a phone"
+      description: "Candidates sit above the keyboard, Han characters and romanization side by side."
+    web-poj:
+      title: "Pe̍h-ōe-jī works too"
+      description: "Type in Pe̍h-ōe-jī, easy to read in dark mode as well."
+    web-tps:
+      title: "Phonetic Symbols, typed directly"
+      description: "A small on-screen keyboard shows where every key is."
+    web-look:
+      title: "A candidate window your way"
+      description: "Change its colours and layout, and expand it to pick from more candidates."
+
+# The desktop Shortcuts pane's wording (taigikeyboard strings/generated.rs);
+# the keys themselves are _data/shortcuts.yml.
+keys:
+  title: "Shortcuts"
+  action: "Action"
+  groups:
+    candidate_selection: "Candidate Selection"
+    output: "Output"
+    romanization: "Romanization"
+    tps: "Phonetic Symbols"
+    other: "Other"
+  actions:
+    next_candidate: "Next Candidate"
+    previous_candidate: "Previous Candidate"
+    page_next: "Next Page"
+    page_previous: "Previous Page"
+    move_caret: "Fix What You Are Typing"
+    confirm: "Confirm Key"
+    commit_literal: "Output What You Are Typing"
+    commit_alternate: "Output the Other Script (Hanji / Romanization)"
+    toggle_romanization: "Switch Tâi-lô or Pe̍h-ōe-jī"
+    toggle_translate_swapped: "Switch Hanji or Romanization"
+    cycle_display: "Switch Candidate Display"
+    toggle_tps: "Switch Phonetic Symbols"
+    show_tps_keyboard: "Show Phonetic Symbols Mini Keyboard"
+    symbol_picker: "Open Symbol Menu"
+    telex_guide: "Open Telex Guide"
+    open_settings: "Open Settings Menu"
 about:
   title: About TaigiKeyboard
   paragraphs:

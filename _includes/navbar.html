@@ -1,11 +1,11 @@
 <nav class="navbar">
 	<div class="navbar-container">
-		<a href="{{ home_path | relative_url }}" class="navbar-brand" aria-label="{{ translation.app_name }}">
+		<a href="{{ home_path | relative_url }}" class="navbar-brand" aria-label="{{ translation.brand_name }}">
 			<picture>
 				<source srcset="{{ '/assets/icon/180.webp' | relative_url }}" type="image/webp">
 				<img src="{{ '/assets/icon/180.png' | relative_url }}" alt="" width="180" height="180">
 			</picture>
-			<span>{{ translation.app_name }}</span>
+			<span>{{ translation.brand_name }}</span>
 		</a>
 		<ul class="navbar-menu" id="navbar-links">
 			<li><a href="{{ home_path | relative_url }}#download">{{ translation.nav_labels.download }}</a></li>

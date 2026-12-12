@@ -1,8 +1,10 @@
 ---
 app_name: TaigiKeyboard 台語齒盤
+# Short name on the page itself: the navbar and the hero title.
+brand_name: TaigiKeyboard
 app_description: 台湾語入力メソッド
 nav_labels:
-  about: 台語齒盤について
+  about: TaigiKeyboardについて
   download: ダウンロード
   features: 機能
   how_to_type: 入力ガイド
@@ -17,6 +19,85 @@ nav_labels:
 hero:
   subtitle: 無料・オープンソースで、幅広いOSに対応する台湾語入力ツール
   try_web: ブラウザで試す
+  # The hero's download button: its label before the page knows the visitor's
+  # system (it then jumps to the download center), and the labels it swaps in.
+  download: ダウンロード版を選ぶ
+  download_for: "%s版をダウンロード"
+  get_on: "%sで入手"
+  other_systems: 他のOS
+  # Kodama's row of links under the download details.
+  links:
+    install: "インストール方法"
+    keys: "ショートカット"
+  # Two lines under the download button once it knows the visitor's system:
+  # what the download is, then what it needs.
+  details:
+    macos:
+    - Universal（Apple Silicon・Intel）· PKGインストーラー
+    - macOS 14 Sonoma以降 · Appleによる署名・公証済み
+    windows:
+    - x64・Arm64 · EXEインストーラー
+    - Windows 10以降（Arm64はWindows 11）
+    ios:
+    - iPhone・iPad · App Store
+    - iOS 17・iPadOS 17以降
+    android:
+    - Androidスマートフォン · Google Play
+    - Android 9以降
+    chromeos:
+    - Chromebook（Arm・x86）· Chrome Web Store
+    - ChromeOS 116以降
+  lead: 台羅・白話字・方音符号・漢羅混じり・全ローマ字で入力でき、辞書も自分で整理でき、パソコン・スマートフォン・インストール不要のWeb版があります。
+demo:
+  title: 実際の操作
+  play: 動画を再生
+  pause: 動画を一時停止
+  fallback: お使いのブラウザは動画に対応していません。内容は下の説明をご覧ください。
+  videos:
+    web-tl:
+      title: "台羅から漢字へ"
+      description: "入力途中から候補が表示され、選ぶとそのまま漢字に変わります。"
+    android:
+      title: "スマートフォンでも同じように"
+      description: "キーボードの上に候補が並び、漢字とローマ字を一緒に確認できます。"
+    web-poj:
+      title: "白話字にも対応"
+      description: "白話字で入力でき、ダークモードでも見やすく表示されます。"
+    web-tps:
+      title: "方音符号をそのまま入力"
+      description: "画面下の小さなキーボードで、キーの位置がすぐにわかります。"
+    web-look:
+      title: "候補ウィンドウを自分好みに"
+      description: "色や表示方法を変えられ、候補を展開して選ぶこともできます。"
+
+# The desktop Shortcuts pane's wording (taigikeyboard strings/generated.rs);
+# the keys themselves are _data/shortcuts.yml.
+keys:
+  title: "ショートカット"
+  action: "操作"
+  groups:
+    candidate_selection: "候補選択"
+    output: "出力"
+    romanization: "ローマ字"
+    tps: "方音符号"
+    other: "その他"
+  actions:
+    next_candidate: "次の候補"
+    previous_candidate: "前の候補"
+    page_next: "次のページ"
+    page_previous: "前のページ"
+    move_caret: "入力中の文字を修正"
+    confirm: "確定キー"
+    commit_literal: "入力中の文字を出力"
+    commit_alternate: "もう一方の文字で出力（漢字／ローマ字）"
+    toggle_romanization: "台羅／白話字を切り替える"
+    toggle_translate_swapped: "漢字／ローマ字を切り替える"
+    cycle_display: "候補の表示を切り替え"
+    toggle_tps: "方音符号を切り替える"
+    show_tps_keyboard: "方音符号ミニキーボードを表示"
+    symbol_picker: "記号メニューを開く"
+    telex_guide: "Telex の説明を開く"
+    open_settings: "設定メニューを開く"
 about:
   title: TaigiKeyboardについて
   paragraphs:

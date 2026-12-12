@@ -123,7 +123,7 @@ when their own data file names the same release too (no Arch arm64).
 
 	<main>
 		<section id="hero" class="hero">
-			<!-- Phone demo and logo kept for future use; hidden while the hero is the download center.
+			<!-- Phone demo kept for future use; hidden while the hero is the download center.
 			<div class="phone-preview">
 				<div class="phone-frame">
 					<div class="phone-screen">
@@ -133,12 +133,55 @@ when their own data file names the same release too (no Arch arm64).
 					</div>
 				</div>
 			</div>
-			<img src="{{ '/assets/icon/180.png' | relative_url }}" alt="台語齒盤 Logo" class="hero-logo" width="180" height="180">
 			-->
-			<h1>{{ translation.app_name }}</h1>
-			<p class="hero-subtitle">{{ translation.hero.subtitle }}</p>
-			<a class="hero-action" href="{{ site.web_link }}" target="_blank" rel="noopener noreferrer">{{ translation.hero.try_web }}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+			<div class="hero-copy">
+				<h1>
+					<picture>
+						<source srcset="{{ '/assets/icon/180.webp' | relative_url }}" type="image/webp">
+						<img class="hero-logo" src="{{ '/assets/icon/180.png' | relative_url }}" alt="" width="180" height="180" decoding="async">
+					</picture>
+					{{ translation.brand_name }}
+				</h1>
+				<p class="hero-subtitle">{{ translation.hero.subtitle }}</p>
+				<p class="hero-lead">{{ translation.hero.lead }}</p>
+				{%- comment -%}
+				The download button jumps to the download center until
+				assets/hero-download.js recognizes the visitor's system and points it
+				at that system's installer or store page, with its details and an
+				"other systems" link under it, and hides the web version on phones
+				(it types with a hardware keyboard). A system missing from
+				data-targets keeps the jump.
+				{%- endcomment -%}
+				{%- capture hero_targets -%}
+				{
+				"ios": {"href": {{ site.appstore_link | jsonify }}, "external": true, "label": {{ translation.hero.get_on | replace: '%s', 'App Store' | jsonify }}, "details": {{ translation.hero.details.ios | jsonify }}},
+				"android": {"href": {{ site.playstore_link | jsonify }}, "external": true, "label": {{ translation.hero.get_on | replace: '%s', 'Google Play' | jsonify }}, "details": {{ translation.hero.details.android | jsonify }}}
+				{%- if site.chromeos_link -%},
+				"chromeos": {"href": {{ site.chromeos_link | jsonify }}, "external": true, "label": {{ translation.hero.get_on | replace: '%s', 'Chrome Web Store' | jsonify }}, "details": {{ translation.hero.details.chromeos | jsonify }}}
+				{%- endif -%}
+				{%- if macos_download_url != "" -%},
+				"macos": {"href": {{ macos_download_url | jsonify }}, "label": {{ translation.hero.download_for | replace: '%s', 'macOS' | jsonify }}, "details": {{ translation.hero.details.macos | jsonify }}}
+				{%- endif -%}
+				{%- if windows_download_url != "" -%},
+				"windows": {"href": {{ windows_download_url | jsonify }}, "label": {{ translation.hero.download_for | replace: '%s', 'Windows' | jsonify }}, "details": {{ translation.hero.details.windows | jsonify }}}
+				{%- endif %}
+				}
+				{%- endcapture %}
+				<div class="hero-actions">
+					<a class="hero-download" href="#download" data-hero-download data-targets="{{ hero_targets | strip_newlines | escape }}">
+						<svg class="hero-download-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 18v3h16v-3" /></svg>
+						<span data-label>{{ translation.hero.download }}</span>
+						<svg class="hero-download-external" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><path d="M7 17 17 7M9 7h8v8" /></svg>
+					</a>
+					<a class="hero-try" href="{{ site.web_link }}" target="_blank" rel="noopener noreferrer" data-hero-try>{{ translation.hero.try_web }}<svg class="hero-download-external" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+				</div>
+				<p class="hero-details" data-hero-details hidden><span data-hero-details-text></span> · <a class="hero-other" href="#download">{{ translation.hero.other_systems }}<span aria-hidden="true"> ↓</span></a></p>
+				<p class="hero-links"><a href="#install">{{ translation.hero.links.install }}</a><a href="#keys">{{ translation.hero.links.keys }}</a></p>
+			</div>
+			{% include demo-figure.html video=site.data.demo_videos.first preload="metadata" %}
 		</section>
+
+		{% include demo.html %}
 
 		<section id="download">
 			<h2 class="section-title">{{ translation.nav_labels.download }}</h2>
@@ -316,6 +359,24 @@ when their own data file names the same release too (no Arch arm64).
 			</div>
 
 		</section>
+		<section id="keys" class="keys-section">
+			<h2 class="section-title">{{ translation.keys.title }}</h2>
+			<table class="keys-table">
+				<thead><tr><th scope="col">{{ translation.keys.action }}</th><th scope="col">macOS</th><th scope="col">Windows · Linux</th></tr></thead>
+				{%- for group in site.data.shortcuts %}
+				<tbody>
+					<tr class="keys-group"><th scope="colgroup" colspan="3">{{ translation.keys.groups[group.group] }}</th></tr>
+					{%- for row in group.rows %}
+					<tr>
+						<th scope="row">{{ translation.keys.actions[row.id] }}</th>
+						<td data-platform="macOS">{% for chord in row.mac %}<kbd>{{ chord }}</kbd>{% endfor %}</td>
+						<td data-platform="Windows · Linux">{% for chord in row.pc %}<kbd>{{ chord }}</kbd>{% endfor %}</td>
+					</tr>
+					{%- endfor %}
+				</tbody>
+				{%- endfor %}
+			</table>
+		</section>
 		{% if site.enable_features %}
 		<section id="features" class="features-grid-section">
 			<h2 class="section-title">{{ translation.nav_labels.features }}</h2>
@@ -411,6 +472,8 @@ when their own data file names the same release too (no Arch arm64).
 	{% if site.enable_features %}
 	<script src="{{ '/assets/feature-slideshow.js' | relative_url }}" defer></script>
 	{% endif %}
+	<script src="{{ '/assets/demo-videos.js' | relative_url }}" defer></script>
+	<script src="{{ '/assets/hero-download.js' | relative_url }}" defer></script>
 	<script src="{{ '/assets/install-tabs.js' | relative_url }}" defer></script>
 	<script src="{{ '/assets/language-switcher.js' | relative_url }}" defer></script>
 	<script src="{{ '/assets/navbar.js' | relative_url }}" defer></script>

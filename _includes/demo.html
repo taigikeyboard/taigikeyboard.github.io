@@ -1,0 +1,8 @@
+{% comment %}The first demo video sits in the hero; the rest follow it here.{% endcomment %}
+<section id="demo" aria-label="{{ translation.demo.title | escape }}">
+	<div class="demo-list">
+		{% for video in site.data.demo_videos offset: 1 %}
+		{% include demo-figure.html video=video %}
+		{% endfor %}
+	</div>
+</section>
