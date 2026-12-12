@@ -1,5 +1,6 @@
 {% comment %}
-Layout submission page body. assets/layout.js checks the three fields and opens taigikeyboard's
+Layout page body: the layout store (_includes/layout-store.html), then the submission form.
+assets/layout.js checks the three fields and opens taigikeyboard's
 .github/ISSUE_TEMPLATE/layout.yml with them prefilled; the issue becomes a record in
 docs/community-layouts/ there (.github/workflows/layout-submission.yml).
 {% endcomment %}
@@ -7,6 +8,10 @@ docs/community-layouts/ there (.github/workflows/layout-submission.yml).
 {% assign t = translation.layout %}
 <div class="translate-page layout-page">
 	<h1>{{ t.title }}</h1>
+	<p class="layout-store-intro">{{ translation.layout_store.intro }} <a href="#share">{{ t.share }}</a></p>
+	{% include layout-store.html %}
+
+	<h2 id="share" class="layout-share-heading">{{ t.share }}</h2>
 	<p class="translate-notice" role="note">
 		<svg class="translate-notice-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm.9 12.2H7.1V6.8h1.8v5.4ZM8 5.5a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z" /></svg>
 		<span>{{ t.notice }} <a class="translate-notice-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">{{ translation.translate.notice_link }}<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 2.5h4.5V7M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" /></svg></a></span>

@@ -17,6 +17,12 @@ bundle exec jekyll serve
 
 Visit `http://localhost:4000` to preview the site.
 
+The layout store on the layout page (`/layout/`) reads its layouts and keyboard geometry from a
+taigikeyboard checkout: `make serve` and `make build` generate them into `_data/`
+from `../taigikeyboard` (another path: `TAIGIKEYBOARD=<path>`), and `make test`
+checks the store's keyboard previews against it. Plain `jekyll serve` shows an
+empty store.
+
 ## Configuration
 
 Edit `_config.yml` to customize:
