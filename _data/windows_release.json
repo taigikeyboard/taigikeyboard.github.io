@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.0",
-  "tag": "desktop-2026.12.0",
-  "downloadURL": "https://dl.taigikeyboard.tw/desktop/TaigiKeyboard-2026.12.0.exe",
-  "sha256": "1d631e30c21d6429157ecafac73833c49e3db4402a35532af4d6cf38c32484ba",
-  "releasePageURL": "https://github.com/taigikeyboard/taigikeyboard/releases/tag/desktop-2026.12.0"
+  "version": "2026.12.1",
+  "tag": "desktop-2026.12.1",
+  "downloadURL": "https://dl.taigikeyboard.tw/desktop/TaigiKeyboard-2026.12.1.exe",
+  "sha256": "206953bd0bd7805d48609d1a009c0282e46d0fa1941dea9fdea35df85d3d009f",
+  "releasePageURL": "https://github.com/taigikeyboard/taigikeyboard/releases/tag/desktop-2026.12.1"
 }
