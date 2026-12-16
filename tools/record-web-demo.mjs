@@ -4,6 +4,8 @@
 //
 // Playwright comes from the TaigiKeyboard checkout's web package (set
 // PLAYWRIGHT_FROM to another package.json that depends on @playwright/test).
+// Set BROWSER_CHANNEL=chrome to record with the installed Chrome instead of
+// Playwright's own Chromium.
 // Raw WebM recordings land in tools/.demo-raw/<scene>.webm (git-ignored), then
 // tools/encode-demo.sh turns each into the published assets/demo/ files,
 // trimmed to start where the typing starts.
@@ -30,6 +32,15 @@ const VIEWPORT = { width: 1280, height: 720 };
 const SCALE = 2;
 const TYPING_AREA = { x: 280, y: 40, width: 720, height: 405 };
 
+// The three candidate display modes type one passage, shown side by side on the
+// page, so their crop is narrower and all three share it.
+// 大自然食甲飽: 享受大自然的多姿多彩，欶飽清氣閣新鮮的空氣。
+const MODE_PASSAGE = {
+  title: "大自然食甲飽",
+  area: { x: 280, y: 40, width: 460, height: 450 },
+  lines: [["hiongsiu", "tuatsujian"], ["tshingkhi", "koh", "sinsian", "e", "khongkhi"]],
+};
+
 /**
  * Each scene types a passage from an article in the taigi_typing practice site
  * (github.com/taigikeyboard/taigi_typing, articles.js), under that article's
@@ -38,7 +49,9 @@ const TYPING_AREA = { x: 280, y: 40, width: 720, height: 405 };
  * Each scene: stored settings, a title, lines of words, the paragraphs they must
  * produce, an optional word after which the candidate window unfolds
  * (PageDown) and stays open a moment before the commit, and an optional crop
- * other than TYPING_AREA. A word (one or two
+ * other than TYPING_AREA. Words listed in `romanized` commit the second
+ * candidate (W) instead: the romanization, where the candidate window lists it
+ * as its own entry; " " types a space between words. A word (one or two
  * syllables in every scene, so all videos type at the same pace) is typed key by
  * key and committed with Enter (the first candidate); a ranking change on the
  * live page fails the recording instead of filming the wrong Hanji.
@@ -79,6 +92,26 @@ const SCENES = {
     lines: [["kueni", "si", "a"], ["ebi", "e", "kikhi", "tsin", "boing"]],
     expected: ["過年時仔", "挨米的機器真無閒"],
   },
+  pairing: {
+    ...MODE_PASSAGE,
+    settings: { candidateDisplayMode: "sideBySide" },
+    expected: ["享受大自然", "清氣閣新鮮的空氣"],
+  },
+  mixed: {
+    ...MODE_PASSAGE,
+    settings: { candidateDisplayMode: "combined", autoSpaceEnabled: true },
+    lines: [
+      ["hiongsiu", "tuatsujian"],
+      ["tshingkhi", " ", "koh", "sinsian", " ", "e", "khongkhi"],
+    ],
+    romanized: ["koh", "e"],
+    expected: ["享受大自然", "清氣 koh 新鮮 ê 空氣"],
+  },
+  roman: {
+    ...MODE_PASSAGE,
+    settings: { candidateDisplayMode: "romanOnly", autoSpaceEnabled: true },
+    expected: ["hióng-siū tuā tsū-jiân", "tshing-khì koh sin-sian ê khong-khì"],
+  },
 };
 
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -117,19 +150,27 @@ async function record(browser, name, scene) {
       await editor.press("Enter");
     }
     for (const word of line) {
+      if (word === " ") {
+        await editor.press("Space");
+        continue;
+      }
       await editor.pressSequentially(word, { delay: 140 });
       await pause(700);
       if (word === scene.unfold) {
         await editor.press("PageDown");
         await pause(2000);
       }
-      await editor.press("Enter");
+      await editor.press(scene.romanized?.includes(word) ? "w" : "Enter");
       await pause(350);
     }
   }
   await pause(1500);
   const typed = await editor.evaluate((element) =>
-    element.taigiEditor.markdown().split(/\n+/).filter(Boolean),
+    element.taigiEditor
+      .markdown()
+      .split(/\n+/)
+      .map((line) => line.trim())
+      .filter(Boolean),
   );
   if (typed.join("\n") !== scene.expected.join("\n")) {
     throw new Error(
@@ -162,6 +203,7 @@ if (unknown.length) {
 }
 await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch({
+  channel: process.env.BROWSER_CHANNEL,
   args: [`--force-device-scale-factor=${SCALE}`],
 });
 try {

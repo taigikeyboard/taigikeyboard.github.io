@@ -69,6 +69,18 @@ demo:
     web-look:
       title: "候選視窗照你 ê 意思"
       description: "色水佮顯示方式攏會當調，候選詞嘛會當展開來揀。"
+    web-pairing:
+      title: "漢羅對應"
+      description: "漢字佮羅馬字排做伙，拍出來是漢字。"
+    web-mixed:
+      title: "漢羅濫"
+      description: "漢字佮羅馬字分開揀，漢羅文上利便。"
+    web-roman:
+      title: "全羅"
+      description: "干焦出現羅馬字，規篇攏用羅馬字寫。"
+  modes:
+    title: "仝一段文，三種顯示方式"
+    description: "候選詞欲按怎排、拍出來是漢字抑是羅馬字，攏由你決定。"
 
 # The desktop Shortcuts pane's wording (taigikeyboard strings/generated.rs);
 # the keys themselves are _data/shortcuts.yml.

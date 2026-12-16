@@ -434,6 +434,34 @@ main > section:nth-of-type(even) {
 	order: 1;
 }
 
+// The display modes: one passage in three videos under a shared heading,
+// captions below so the videos line up.
+.demo-modes {
+	margin-top: var(--section-space);
+	text-align: center;
+	text-wrap: balance;
+}
+
+.demo-modes-row {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 2.4rem;
+	margin-top: 4.8rem;
+}
+
+.demo-modes .demo {
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+	gap: 2rem;
+}
+
+.demo-modes .demo figcaption {
+	order: 1;
+	gap: 0.6rem;
+	justify-self: center;
+	max-width: 32rem;
+}
+
 .demo-title {
 	font-size: 3.6rem;
 	font-weight: 500;
@@ -447,7 +475,41 @@ main > section:nth-of-type(even) {
 	color: var(--color-text-secondary);
 }
 
+.demo-modes > .demo-title,
+.demo-modes > .demo-description {
+	margin: 0;
+}
+
+.demo-modes > .demo-description {
+	margin-top: 1.2rem;
+}
+
+.demo-modes .demo .demo-title {
+	font-size: 2rem;
+}
+
+.demo-modes .demo .demo-description {
+	font-size: 1.5rem;
+	line-height: 1.6;
+}
+
 @media (max-width: 768px) {
+	// One column like the rows above: left-aligned, caption first.
+	.demo-modes {
+		text-align: left;
+	}
+
+	.demo-modes-row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 4.8rem;
+	}
+
+	.demo-modes .demo figcaption {
+		order: 0;
+		justify-self: start;
+		max-width: none;
+	}
+
 	.hero,
 	.demo,
 	.demo-list .demo:nth-child(odd) {

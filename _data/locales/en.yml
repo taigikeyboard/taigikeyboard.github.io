@@ -69,6 +69,18 @@ demo:
     web-look:
       title: "A candidate window your way"
       description: "Change its colours and layout, and expand it to pick from more candidates."
+    web-pairing:
+      title: "Hanji–Romanization Pairing"
+      description: "Each candidate shows both scripts; what you type becomes Han characters."
+    web-mixed:
+      title: "Hanji with Romanization"
+      description: "Han characters and romanization are separate candidates, handy for mixed writing."
+    web-roman:
+      title: "Romanization Only"
+      description: "Only romanization is listed, for writing entirely in romanization."
+  modes:
+    title: "One passage, three display modes"
+    description: "Choose how candidates are listed, and whether you write Han characters, romanization, or both."
 
 # The desktop Shortcuts pane's wording (taigikeyboard strings/generated.rs);
 # the keys themselves are _data/shortcuts.yml.

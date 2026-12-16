@@ -1,8 +1,19 @@
-{% comment %}The first demo video sits in the hero; the rest follow it here.{% endcomment %}
+{% comment %}The first demo video sits in the hero; the rest follow it here, the display modes last, side by side.{% endcomment %}
+{% assign demo_rows = site.data.demo_videos | where_exp: "video", "video.group == nil" %}
+{% assign demo_modes = site.data.demo_videos | where: "group", "modes" %}
 <section id="demo" aria-label="{{ translation.demo.title | escape }}">
 	<div class="demo-list">
-		{% for video in site.data.demo_videos offset: 1 %}
+		{% for video in demo_rows offset: 1 %}
 		{% include demo-figure.html video=video %}
 		{% endfor %}
+	</div>
+	<div class="demo-modes">
+		<h2 class="demo-title">{{ translation.demo.modes.title }}</h2>
+		<p class="demo-description">{{ translation.demo.modes.description }}</p>
+		<div class="demo-modes-row">
+			{% for video in demo_modes %}
+			{% include demo-figure.html video=video %}
+			{% endfor %}
+		</div>
 	</div>
 </section>
