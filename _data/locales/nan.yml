@@ -21,42 +21,40 @@ hero:
   try_web: 免安裝，先試看覓
   # The hero's download button: its label before the page knows the visitor's
   # system (it then jumps to the download center), and the labels it swaps in.
-  download: 揀版本下載
-  download_for: 下載 %s 版
-  get_on: 佇 %s 下載
+  download: 揀版本 táng-lóo
+  download_for: Táng-lóo %s 版
+  get_on: 佇 %s táng-lóo
   other_systems: 其他系統
   # Kodama's row of links under the download details.
   links:
     install: "安裝說明"
     keys: "快速齒"
-  # Two lines under the download button once it knows the visitor's system:
-  # what the download is, then what it needs.
+  # The line under the download button once it knows the visitor's system: what
+  # the download needs.
   details:
-    macos:
-    - Universal（Apple Silicon 佮 Intel）· PKG 安裝檔
-    - 愛 macOS 14 Sonoma 抑是較新 ê 版本 · 有 Apple 簽章佮公證
-    windows:
-    - x64 佮 Arm64 · EXE 安裝檔
-    - 愛 Windows 10 抑是較新 ê 版本，Arm64 愛 Windows 11
-    ios:
-    - iPhone 佮 iPad · App Store
-    - 愛 iOS 17、iPadOS 17 抑是較新 ê 版本
-    android:
-    - Android 手機仔 · Google Play
-    - 愛 Android 9 抑是較新 ê 版本
-    chromeos:
-    - Chromebook（Arm 佮 x86）· Chrome Web Store
-    - 愛 ChromeOS 116 抑是較新 ê 版本
-  lead: 台羅、白話字、方音符號、漢羅濫、全羅攏會使拍，辭典嘛會使家己整理，電腦、手機仔、網頁免安裝版本攏有做。
+    macos: "macOS 14 以上 · Apple Silicon 佮 Intel"
+    windows: "Windows 10 以上 · Arm64 愛 Windows 11"
+    ios: "iOS 17、iPadOS 17 以上"
+    android: "Android 9 以上"
+    chromeos: "ChromeOS 116 以上"
+  lead: 台語齒盤是一个開源 ê 台語輸入法，依照台語 ê 拍字習慣設計，支援台羅、白話字佮方音符號，予逐家攏會當照家己的習慣拍台語、教台語。
 demo:
   title: 實際操作
-  play: 播放影片
-  pause: 暫停影片
   fallback: 你 ê 瀏覽器無支援影片，內容請看下跤 ê 說明。
   videos:
     web-tl:
-      title: "對台羅到漢字"
-      description: "一面拍台羅一面出現候選詞，揀一个就變做漢字。"
+      title: "專為台語特別設計 ê 拍字 ia̋n-jín，速度緊、巧、自然平順 ê 拍字體驗。"
+    macos-settings:
+      title: "家己 ê 拍法，家己設定"
+      description: "欲用台羅抑是白話字、聲調按怎拍、輸出漢字抑是羅馬字，攏佇設定頁調。"
+      alt: "macOS 版設定 ê「%s」頁。"
+      choose: "揀設定分頁"
+      panes:
+        general: "一般"
+        appearance: "外觀"
+        shortcuts: "快速齒"
+        dictionaries: "辭典管理"
+        fonts: "字型管理"
     android:
       title: "手機仔嘛仝款好拍"
       description: "候選詞排佇齒盤頂懸，漢字佮羅馬字做伙看。"
@@ -172,7 +170,7 @@ install:
     - description: Táng-lóo 頂頭符合發行版的套件，佇終端機安裝。了後重新啟動輸入法，抑是登出閣登入。
       screenshots: linux-install
       commands_label: 安裝指令
-      commands_note: VERSION 換做下載的版本。
+      commands_note: VERSION 換做 táng-lóo 的版本。
     - description: Fcitx5 用 fcitx5-configtool，取消語言篩選，揣 taigi；IBus 佇系統輸入來源加入「台語齒盤」。
       screenshots: linux-find
     - description: 揀「台語齒盤」，揤向左箭頭加入閣揤 Apply。Control + Alt + S 拍開齒盤設定。

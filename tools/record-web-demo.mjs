@@ -49,17 +49,31 @@ const MODE_PASSAGE = {
  * Each scene: stored settings, a title, lines of words, the paragraphs they must
  * produce, an optional word after which the candidate window unfolds
  * (PageDown) and stays open a moment before the commit, and an optional crop
- * other than TYPING_AREA. Words listed in `romanized` commit the second
- * candidate (W) instead: the romanization, where the candidate window lists it
- * as its own entry; " " types a space between words. A word (one or two
+ * other than TYPING_AREA. `picks` maps a word to the key of the candidate to
+ * commit when it isn't the first; a lone " ", "," or "." types as is. Every
+ * scene is recorded in dark mode. A word (one or two
  * syllables in every scene, so all videos type at the same pace) is typed key by
  * key and committed with Enter (the first candidate); a ranking change on the
  * live page fails the recording instead of filming the wrong Hanji.
  */
 const SCENES = {
+  tl: {
+    // The Hanji and the romanization are both listed, so ê comes first.
+    settings: { inputMode: "tl", hanLoMixedEnabled: true },
+    // 浪鳥集 001: 熱天的鳥仔流浪，來阮窗前唸歌，隨飛去他方。
+    title: "浪鳥集 001",
+    lines: [
+      [
+        "juah8thinn", "e5", "tsiau2a2", "liu5long7", ",",
+        "lai5", "gun2", "thang", "tsing5", "liam7kua", ",",
+        "sui5", "pue", "khi3", "thann", "hong", ".",
+      ],
+    ],
+    picks: { thang: "f", tsing5: "w", hong: "z" },
+    expected: ["熱天ê鳥仔流浪，來阮窗前唸歌，隨飛去他方。"],
+  },
   poj: {
-    settings: { inputMode: "poj", candidateAppearanceMode: "dark" },
-    dark: true,
+    settings: { inputMode: "poj" },
     // 心窗開開: 只要心窗開開，四界攏是驚喜，攏是幸福。
     title: "心窗開開",
     lines: [["sikoe", "long", "si", "kiannhi"], ["long", "si", "henghok"]],
@@ -81,11 +95,9 @@ const SCENES = {
   look: {
     // Colour and candidate display only; font and size stay the defaults.
     settings: {
-      candidateAppearanceMode: "dark",
       candidateLayout: "expandable",
       candidateDisplayMode: "combined",
     },
-    dark: true,
     unfold: "si",
     // 阿媽兜的好食物 - 甜粿: 過年時仔，挨米的機器真無閒。
     title: "阿媽兜的好食物 - 甜粿",
@@ -104,7 +116,7 @@ const SCENES = {
       ["hiongsiu", "tuatsujian"],
       ["tshingkhi", " ", "koh", "sinsian", " ", "e", "khongkhi"],
     ],
-    romanized: ["koh", "e"],
+    picks: { koh: "w", e: "w" },
     expected: ["享受大自然", "清氣 koh 新鮮 ê 空氣"],
   },
   roman: {
@@ -119,7 +131,7 @@ const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 async function record(browser, name, scene) {
   const context = await browser.newContext({
     viewport: VIEWPORT,
-    colorScheme: scene.dark ? "dark" : "light",
+    colorScheme: "dark",
     recordVideo: {
       dir: OUT,
       size: { width: VIEWPORT.width * SCALE, height: VIEWPORT.height * SCALE },
@@ -128,7 +140,7 @@ async function record(browser, name, scene) {
   await context.addInitScript((values) => {
     localStorage.setItem("taigi.settings", JSON.stringify({ values }));
     localStorage.setItem("taigi.sidebar", "closed");
-  }, scene.settings);
+  }, { candidateAppearanceMode: "dark", ...scene.settings });
   const page = await context.newPage();
   // The video starts with the page, a moment before this: the trim lands just
   // before the typing, which the pause below absorbs.
@@ -150,8 +162,8 @@ async function record(browser, name, scene) {
       await editor.press("Enter");
     }
     for (const word of line) {
-      if (word === " ") {
-        await editor.press("Space");
+      if (/^[ ,.]$/.test(word)) {
+        await editor.pressSequentially(word);
         continue;
       }
       await editor.pressSequentially(word, { delay: 140 });
@@ -160,7 +172,7 @@ async function record(browser, name, scene) {
         await editor.press("PageDown");
         await pause(2000);
       }
-      await editor.press(scene.romanized?.includes(word) ? "w" : "Enter");
+      await editor.press(scene.picks?.[word] ?? "Enter");
       await pause(350);
     }
   }

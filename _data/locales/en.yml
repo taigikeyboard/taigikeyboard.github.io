@@ -29,34 +29,32 @@ hero:
   links:
     install: "Install guide"
     keys: "Shortcuts"
-  # Two lines under the download button once it knows the visitor's system:
-  # what the download is, then what it needs.
+  # The line under the download button once it knows the visitor's system: what
+  # the download needs.
   details:
-    macos:
-    - Universal (Apple Silicon & Intel) · PKG installer
-    - Requires macOS 14 Sonoma or later · Signed and notarized by Apple
-    windows:
-    - x64 & Arm64 · EXE installer
-    - Requires Windows 10 or later; Arm64 requires Windows 11
-    ios:
-    - iPhone & iPad · App Store
-    - Requires iOS 17 or iPadOS 17 or later
-    android:
-    - Android phones · Google Play
-    - Requires Android 9 or later
-    chromeos:
-    - Chromebook (Arm & x86) · Chrome Web Store
-    - Requires ChromeOS 116 or later
-  lead: Type in Tâi-lô, Pe̍h-ōe-jī, Phonetic Symbols, mixed or full romanization, and curate your own dictionary, on computers, phones or the no-install web version.
+    macos: "macOS 14 or later · Apple Silicon & Intel"
+    windows: "Windows 10 or later · Windows 11 on Arm64"
+    ios: "iOS 17, iPadOS 17 or later"
+    android: "Android 9 or later"
+    chromeos: "ChromeOS 116 or later"
+  lead: TaigiKeyboard is an open-source input method designed around how people type Taiwanese. It supports Tâi-lô, Pe̍h-ōe-jī and Phonetic Symbols, so everyone can type and teach Taiwanese their own way.
 demo:
   title: See it in action
-  play: Play video
-  pause: Pause video
   fallback: Your browser doesn't support video. The description below covers what it shows.
   videos:
     web-tl:
-      title: "From Tâi-lô to Han characters"
-      description: "Candidates appear as you type; pick one and it becomes Han characters."
+      title: "A typing engine designed for Taiwanese: fast, smart, smooth and natural."
+    macos-settings:
+      title: "Set it up your way"
+      description: "Choose Tâi-lô or Pe̍h-ōe-jī, how you type tones, and whether you write Han characters or romanization."
+      alt: "The %s tab of the macOS settings window."
+      choose: "Choose a settings tab"
+      panes:
+        general: "General"
+        appearance: "Appearance"
+        shortcuts: "Shortcuts"
+        dictionaries: "Dictionaries"
+        fonts: "Fonts"
     android:
       title: "Just as easy on a phone"
       description: "Candidates sit above the keyboard, Han characters and romanization side by side."

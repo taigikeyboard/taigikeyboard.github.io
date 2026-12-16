@@ -1,25 +1,23 @@
-// Demo videos play while on screen and pause off screen; the corner button
-// pauses one for good, or plays one even with reduced motion (until it leaves
-// the screen). With reduced motion nothing starts by itself. Without this
-// script each video keeps its native controls.
+// Demo videos play while on screen and pause off screen. They keep the
+// browser's own controls: a video the visitor pauses stays paused, and playing
+// it again hands it back to the page. With reduced motion nothing starts by
+// itself.
 (() => {
 	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-	const sync = (video) => {
-		const button = video.nextElementSibling;
-		const playing = !video.paused;
-		button.classList.toggle("is-playing", playing);
-		button.setAttribute("aria-label", playing ? button.dataset.pause : button.dataset.play);
+	// Marks the page's own pause, so its event isn't taken for the visitor's.
+	const pause = (video) => {
+		if (video.paused) return;
+		video.dataset.pausedByPage = "true";
+		video.pause();
 	};
 
-	// dataset.intent: the button's last choice, "play" or "pause"; unset follows the page.
 	const update = (video) => {
-		const { visible, intent } = video.dataset;
-		const autoplay = visible && !intent && !reducedMotion.matches && !document.hidden;
-		if (intent === "play" || autoplay) {
+		const { visible, pausedByVisitor } = video.dataset;
+		if (!visible || document.hidden) {
+			pause(video);
+		} else if (!pausedByVisitor && !reducedMotion.matches) {
 			video.play().catch(() => {});
-		} else if (!video.paused) {
-			video.pause();
 		}
 	};
 
@@ -32,7 +30,6 @@
 					target.dataset.visible = "true";
 				} else {
 					delete target.dataset.visible;
-					if (target.dataset.intent === "play") delete target.dataset.intent;
 				}
 				update(target);
 			});
@@ -41,19 +38,21 @@
 	);
 
 	videos.forEach((video) => {
-		const button = video.nextElementSibling;
-		video.controls = false;
-		button.hidden = false;
-		button.addEventListener("click", () => {
-			video.dataset.intent = video.paused ? "play" : "pause";
-			update(video);
+		video.addEventListener("pause", () => {
+			if (video.dataset.pausedByPage) {
+				delete video.dataset.pausedByPage;
+			} else {
+				video.dataset.pausedByVisitor = "true";
+			}
 		});
-		video.addEventListener("play", () => sync(video));
-		video.addEventListener("pause", () => sync(video));
+		video.addEventListener("play", () => {
+			delete video.dataset.pausedByVisitor;
+		});
 		observer.observe(video);
 	});
 
-	const updateAll = () => videos.forEach(update);
-	reducedMotion.addEventListener("change", updateAll);
-	document.addEventListener("visibilitychange", updateAll);
+	reducedMotion.addEventListener("change", () => {
+		videos.forEach(reducedMotion.matches ? pause : update);
+	});
+	document.addEventListener("visibilitychange", () => videos.forEach(update));
 })();

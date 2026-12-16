@@ -37,11 +37,7 @@
 		button.querySelector(".hero-download-external").hidden = false;
 	}
 	button.querySelector("[data-label]").textContent = target.label;
-	detailsText.replaceChildren(
-		...target.details.flatMap((line, index) =>
-			index ? [document.createElement("br"), line] : [line],
-		),
-	);
+	detailsText.textContent = target.details;
 	details.hidden = false;
 	// The web version types with a hardware keyboard: no use on a phone.
 	tryWeb.hidden = system === "ios" || system === "android";
