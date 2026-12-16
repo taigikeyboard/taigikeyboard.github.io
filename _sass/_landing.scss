@@ -413,6 +413,11 @@ main > section:nth-of-type(even) {
 	fill: currentColor;
 }
 
+// Without JS the button does nothing: the video keeps its native controls.
+.demo-toggle[hidden] {
+	display: none;
+}
+
 .demo-toggle.is-playing .demo-play-icon,
 .demo-toggle:not(.is-playing) .demo-pause-icon {
 	display: none;

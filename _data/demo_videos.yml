@@ -5,7 +5,7 @@
 #
 # web-poj, web-tps, web-look: node tools/record-web-demo.mjs
 # web-tl:  tools/encode-demo.sh web.mp4 web-tl 0 720 720:405:280:40
-# android: tools/encode-demo.sh android.mp4 android 0 600
+# android: tools/encode-demo.sh android.mp4 android 0.2 600
 - id: web-tl
   width: 720
   height: 404
