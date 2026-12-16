@@ -346,11 +346,8 @@ main > section:nth-of-type(even) {
 // (video first on odd rows), the video column slightly wider; one column with
 // the caption first on narrow screens. The phone recording carries its own
 // device frame, so it gets no box of its own.
-// Each demo is ruled off from the one before.
 .demo-list .demo + .demo {
 	margin-top: var(--section-space);
-	padding-top: var(--section-space);
-	border-top: 1px solid var(--color-border);
 }
 
 .demo {
@@ -388,6 +385,12 @@ main > section:nth-of-type(even) {
 	height: auto;
 }
 
+// The recording's background is white: cut it along the phone's outline (78px
+// corners in the 600 x 1270 video), trimming the side buttons that stick out.
+.demo-frame-phone .demo-video {
+	clip-path: inset(0 1% 0.1% 0 round 13% / 6.14%);
+}
+
 // The circle, colours and focus ring come from the install viewer's buttons
 // (Apple's media control).
 .demo-toggle {
@@ -396,11 +399,10 @@ main > section:nth-of-type(even) {
 	bottom: 1.2rem;
 }
 
-// Over the status bar, clear of the keyboard's Enter key.
+// Below the phone, so it covers neither the status bar nor the keyboard.
 .demo-frame-phone .demo-toggle {
-	top: 1.6rem;
-	right: 2rem;
-	bottom: auto;
+	position: static;
+	margin: 1.2rem auto 0;
 }
 
 .demo-toggle svg {
