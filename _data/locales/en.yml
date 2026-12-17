@@ -243,16 +243,16 @@ install:
     steps:
     - description: Download and run the Windows installer above. If a warning appears,
         choose More info → Run anyway, then confirm installation.
-      screenshots: windows-run
+      figure: windows-run
     - description: Open Settings → Time & language → Language & region. Choose Language
         options beside Chinese (Traditional, Taiwan).
-      screenshots: windows-language-options
+      figure: windows-language-options
     - description: Look for TaigiKeyboard under Installed keyboards. If missing, choose
         Add a keyboard.
-      screenshots: windows-keyboard
+      figure: windows-keyboard
     - description: Press Windows + Space to select TaigiKeyboard. If missing, log out
         and back in. Control + Alt + S opens keyboard settings.
-      screenshots: windows-switch
+      figure: windows-switch
   - id: linux
     label: Linux
     requires: linux
@@ -268,10 +268,6 @@ install:
     - description: Select TaigiKeyboard, click the left arrow, then Apply. Control + Alt
         + S opens keyboard settings.
       screenshots: linux-add
-  signing_note_html: >-
-    Windows releases are currently unsigned. <a href="/codesigning.html">Code signing policy</a>
-    <br>Signing: <a href="https://about.signpath.io" rel="noopener">SignPath.io</a> ·
-    Certificate: <a href="https://signpath.org" rel="noopener">SignPath Foundation</a>
 sponsor:
   action: Support the project
   choose_method: Choose how to support

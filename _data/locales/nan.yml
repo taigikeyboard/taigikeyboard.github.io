@@ -231,13 +231,13 @@ install:
     requires: windows
     steps:
     - description: Táng-lóo 頂頭的 Windows 安裝檔。若出現警告，揤「其他資訊」→「仍要執行」，確認了後安裝。
-      screenshots: windows-run
+      figure: windows-run
     - description: 拍開「設定」→「時間與語言」→「語言與地區」，揀「繁體中文（台灣）」的「語言選項」。
-      screenshots: windows-language-options
+      figure: windows-language-options
     - description: 確認「已安裝的鍵盤」有「台語齒盤」；若無，揤「新增鍵盤」加入。
-      screenshots: windows-keyboard
+      figure: windows-keyboard
     - description: 揤 Windows + 空白鍵切換「台語齒盤」。若無出現，登出閣登入；Control + Alt + S 拍開齒盤設定。
-      screenshots: windows-switch
+      figure: windows-switch
   - id: linux
     label: Linux
     requires: linux
@@ -250,10 +250,6 @@ install:
       screenshots: linux-find
     - description: 揀「台語齒盤」，揤向左箭頭加入閣揤 Apply。Control + Alt + S 拍開齒盤設定。
       screenshots: linux-add
-  signing_note_html: >-
-    Windows 版本目前猶未簽章。<a href="/codesigning.html">程式碼簽章政策</a>
-    <br>簽章服務：<a href="https://about.signpath.io" rel="noopener">SignPath.io</a> ·
-    憑證：<a href="https://signpath.org" rel="noopener">SignPath Foundation</a>
 sponsor:
   action: 贊助支持
   choose_method: 揀贊助方式

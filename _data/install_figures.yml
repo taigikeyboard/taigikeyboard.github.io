@@ -1,0 +1,140 @@
+---
+# Labels for the drawn installation steps (_includes/install-figure.html). They
+# quote what the user sees: Windows' own wording in that language, and the
+# installer's (windows/installer in the TaigiKeyboard repository).
+# `target` marks the row the step is about; a menu's first item is its target.
+windows-run:
+  zh-TW:
+    alt: 在安裝程式按「安裝」。
+    title: TaigiKeyboard 安裝程式
+    heading: 準備安裝
+    text: 安裝程式將開始安裝 TaigiKeyboard 到您的電腦中。
+    action: 安裝(I)
+    cancel: 取消
+  en:
+    alt: Click Install in the installer.
+    title: Setup - TaigiKeyboard
+    heading: Ready to Install
+    text: Setup is now ready to begin installing TaigiKeyboard on your computer.
+    action: Install
+    cancel: Cancel
+  ja:
+    alt: インストーラーで「インストール」をクリックします。
+    title: TaigiKeyboard セットアップ
+    heading: インストール準備完了
+    text: ご使用のコンピュータへ TaigiKeyboard をインストールする準備ができました。
+    action: インストール(I)
+    cancel: キャンセル
+windows-language-options:
+  zh-TW:
+    alt: 按「繁體中文（台灣）」旁的選單，選擇「語言選項」。
+    title: 設定
+    crumbs: [時間與語言]
+    heading: 語言與地區
+    rows:
+    - label: 繁體中文 (台灣)
+      note: 語言套件
+    menu: [語言選項, 上移, 下移, 移除]
+  en:
+    alt: Open the menu beside Chinese (Traditional, Taiwan), then choose Language
+      options.
+    title: Settings
+    crumbs: [Time & language]
+    heading: Language & region
+    rows:
+    - label: Chinese (Traditional, Taiwan)
+      note: language pack
+    menu: [Language options, Move up, Move down, Remove]
+  ja:
+    alt: "「繁体中国語 (台湾)」のメニューから「言語のオプション」を開きます。"
+    title: 設定
+    crumbs: [時刻と言語]
+    heading: 言語と地域
+    rows:
+    - label: 繁体中国語 (台湾)
+      note: 言語パック
+    menu: [言語のオプション, 上へ, 下に移動, 削除]
+windows-keyboard:
+  zh-TW:
+    alt: 確認「已安裝的鍵盤」中有「台語齒盤」。若沒有，按「新增鍵盤」加入。
+    title: 設定
+    crumbs: [時間與語言, 語言與地區]
+    heading: 選項
+    rows:
+    - label: 已安裝的鍵盤
+      button: 新增鍵盤
+    - label: 台語齒盤
+      note: 輸入法
+      target: true
+    - label: 微軟注音
+      note: 輸入法
+  en:
+    alt: Confirm TaigiKeyboard appears under Installed keyboards. If it is missing,
+      click Add a keyboard.
+    title: Settings
+    crumbs: [Time & language, Language & region]
+    heading: Options
+    rows:
+    - label: Installed keyboards
+      button: Add a keyboard
+    - label: TaigiKeyboard
+      note: Input method editor
+      target: true
+    - label: Microsoft Bopomofo
+      note: Input method editor
+  ja:
+    alt: "「インストールされているキーボード」に「台湾語キーボード」があることを確認します。なければ「キーボードの追加」から追加します。"
+    title: 設定
+    crumbs: [時刻と言語, 言語と地域]
+    heading: オプション
+    rows:
+    - label: インストールされているキーボード
+      button: キーボードの追加
+    - label: 台湾語キーボード
+      note: 入力方式エディター
+      target: true
+    - label: Microsoft Bopomofo
+      note: 入力方式エディター
+windows-switch:
+  zh-TW:
+    alt: 在 Windows 輸入法選單選擇「台語齒盤」。
+    heading: 鍵盤配置
+    space_key: 空格鍵
+    rows:
+    - icon: 台
+      label: 繁體中文 (台灣)
+      note: 台語齒盤
+      target: true
+    - icon: ㄅ
+      label: 繁體中文 (台灣)
+      note: 微軟注音
+  en:
+    alt: Choose TaigiKeyboard in the Windows input menu.
+    heading: Keyboard layout
+    space_key: Spacebar
+    rows:
+    - icon: ENG
+      label: English (United States)
+      note: US
+    - icon: 台
+      label: Chinese (Traditional, Taiwan)
+      note: TaigiKeyboard
+      target: true
+    - icon: ㄅ
+      label: Chinese (Traditional, Taiwan)
+      note: Microsoft Bopomofo
+  ja:
+    alt: Windowsの入力メニューで「台湾語キーボード」を選びます。
+    heading: キーボード レイアウト
+    space_key: Space キー
+    rows:
+    - icon: J
+      label: 日本語
+      note: Microsoft IME
+    - icon: 台
+      label: 繁体中国語 (台湾)
+      note: 台湾語キーボード
+      target: true
+    - icon: ㄅ
+      label: 繁体中国語 (台湾)
+      note: Microsoft Bopomofo

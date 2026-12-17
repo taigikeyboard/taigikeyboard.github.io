@@ -230,13 +230,13 @@ install:
     requires: windows
     steps:
     - description: 上のWindows用インストーラーを開きます。警告が出たら「詳細情報」→「実行」を選び、確認してインストールします。
-      screenshots: windows-run
+      figure: windows-run
     - description: "「設定」→「時刻と言語」→「言語と地域」で、「繁体中国語 (台湾)」の「言語のオプション」を開きます。"
-      screenshots: windows-language-options
+      figure: windows-language-options
     - description: キーボード一覧を確認し、なければ「キーボードの追加」から追加します。
-      screenshots: windows-keyboard
+      figure: windows-keyboard
     - description: Windows + Spaceで切り替えます。表示されなければ再ログインします。Control + Alt + Sで設定を開きます。
-      screenshots: windows-switch
+      figure: windows-switch
   - id: linux
     label: Linux
     requires: linux
@@ -249,10 +249,6 @@ install:
       screenshots: linux-find
     - description: キーボードを選び、左矢印→「適用」を押します。Control + Alt + Sで設定を開きます。
       screenshots: linux-add
-  signing_note_html: >-
-    現在のWindows版は未署名です。<a href="/codesigning.html">コード署名ポリシー</a>
-    <br>署名サービス：<a href="https://about.signpath.io" rel="noopener">SignPath.io</a> ·
-    証明書：<a href="https://signpath.org" rel="noopener">SignPath Foundation</a>
 sponsor:
   action: 開発を支援
   choose_method: 支援方法を選ぶ
