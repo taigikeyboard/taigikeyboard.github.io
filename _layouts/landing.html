@@ -290,19 +290,17 @@ when their own data file names the same release too (no Arch arm64).
 						<li class="install-step">
 							<span class="step-number" aria-hidden="true">{{ forloop.index }}</span>
 							<p class="step-description">{{ step.description }}</p>
+							{% if step.screenshots %}
 							{% assign screenshot_locale = page.language | replace: 'nan', 'zh-TW' %}
-							{% if step.figure %}
-							{% include install-figure.html id=step.figure locale=screenshot_locale %}
-							{% elsif step.screenshots %}
 							<div class="install-screenshots">
 								{% for screenshot in site.data.install_screenshots[step.screenshots][screenshot_locale] %}
 								<a class="install-screenshot" href="{{ '/assets/' | append: screenshot.path | relative_url }}">
-									{% if screenshot.crop %}<span class="install-image-crop" style="--crop-x: {{ screenshot.crop.x }}; --crop-y: {{ screenshot.crop.y }}; --crop-width: {{ screenshot.crop.width }}; --crop-height: {{ screenshot.crop.height }}; --image-width: {{ screenshot.width }}">{% endif %}
+									<span class="install-frame{% if screenshot.crop %} is-cropped{% endif %}"{% if screenshot.crop %} style="--crop-x: {{ screenshot.crop.x }}; --crop-y: {{ screenshot.crop.y }}; --crop-width: {{ screenshot.crop.width }}; --crop-height: {{ screenshot.crop.height }}; --image-width: {{ screenshot.width }}"{% endif %}>
 									<picture>
 										<source srcset="{{ '/assets/' | append: screenshot.path | replace: '.png', '.webp' | relative_url }}" type="image/webp">
 										<img src="{{ '/assets/' | append: screenshot.path | relative_url }}" alt="{{ screenshot.alt | escape }}" width="{{ screenshot.width }}" height="{{ screenshot.height }}" loading="lazy" decoding="async">
 									</picture>
-									{% if screenshot.crop %}</span>{% endif %}
+									</span>
 								</a>
 								{% endfor %}
 							</div>

@@ -243,16 +243,16 @@ install:
     steps:
     - description: Download and run the Windows installer above. If a warning appears,
         choose More info → Run anyway, then confirm installation.
-      figure: windows-run
+      screenshots: windows-run
     - description: Open Settings → Time & language → Language & region. Choose Language
         options beside Chinese (Traditional, Taiwan).
-      figure: windows-language-options
+      screenshots: windows-language-options
     - description: Look for TaigiKeyboard under Installed keyboards. If missing, choose
         Add a keyboard.
-      figure: windows-keyboard
+      screenshots: windows-keyboard
     - description: Press Windows + Space to select TaigiKeyboard. If missing, log out
         and back in. Control + Alt + S opens keyboard settings.
-      figure: windows-switch
+      screenshots: windows-switch
   - id: linux
     label: Linux
     requires: linux

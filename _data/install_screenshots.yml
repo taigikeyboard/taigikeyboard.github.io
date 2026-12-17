@@ -15,23 +15,103 @@ macos-install:
     width: 620
     height: 448
     alt: "「インストール」をクリックしてホームフォルダにインストールします。"
+windows-language-options:
+  zh-TW:
+  - path: install/windows/zh-TW/05-language-options-menu.png
+    width: 982
+    height: 933
+    alt: 按「繁體中文（台灣）」旁的選單，選擇「語言選項」。
+    crop:
+      x: 40
+      "y": 130
+      width: 905
+      height: 679
+  en:
+  - path: install/windows/en/05-language-options-menu.png
+    width: 982
+    height: 933
+    alt: Open the menu beside Chinese (Traditional, Taiwan), then choose Language
+      options.
+    crop:
+      x: 40
+      "y": 120
+      width: 905
+      height: 679
+  ja:
+  - path: install/windows/ja/05-language-options-menu.png
+    width: 982
+    height: 933
+    alt: "「繁体中国語 (台湾)」のメニューから「言語のオプション」を開きます。"
+    crop:
+      x: 40
+      "y": 120
+      width: 905
+      height: 679
+windows-keyboard:
+  zh-TW:
+  - path: install/windows/zh-TW/06-keyboard-installed.png
+    width: 982
+    height: 933
+    alt: 確認「已安裝的鍵盤」中有「台語齒盤」。若沒有，按「新增鍵盤」加入。按 Windows + 空白鍵切換輸入法。
+    crop:
+      x: 40
+      "y": 235
+      width: 905
+      height: 679
+  en:
+  - path: install/windows/en/06-keyboard-installed.png
+    width: 982
+    height: 933
+    alt: Confirm TaigiKeyboard appears under Installed keyboards. If it is missing,
+      click Add a keyboard. Press Windows + Space to switch to it.
+    crop:
+      x: 40
+      "y": 235
+      width: 905
+      height: 679
+  ja:
+  - path: install/windows/ja/06-keyboard-installed.png
+    width: 982
+    height: 933
+    alt: "「インストールされているキーボード」に「台湾語キーボード」があることを確認します。なければ「キーボードの追加」から追加します。Windows +
+      Space キーで切り替えます。"
+    crop:
+      x: 40
+      "y": 235
+      width: 905
+      height: 679
 linux-install:
   zh-TW:
   - path: install/linux/zh-TW/01-install-command.png
     width: 1000
     height: 640
     alt: 在 Ubuntu／Debian 安裝套件所在目錄開啟終端機，執行安裝指令。
+    crop:
+      x: 0
+      "y": 0
+      width: 853
+      height: 640
   en:
   - path: install/linux/en/01-install-command.png
     width: 1000
     height: 640
     alt: Open a terminal in the Ubuntu/Debian package directory and run the installation
       command.
+    crop:
+      x: 0
+      "y": 0
+      width: 853
+      height: 640
   ja:
   - path: install/linux/ja/01-install-command.png
     width: 1000
     height: 640
     alt: Ubuntu／Debian 用パッケージの保存先で端末を開き、インストールコマンドを実行します。
+    crop:
+      x: 0
+      "y": 0
+      width: 853
+      height: 640
 macos-settings:
   zh-TW:
   - path: install/macos/zh-TW/07-keyboard-settings.png
@@ -40,9 +120,9 @@ macos-settings:
     alt: 開啟「系統設定」→「鍵盤」，按「輸入方式」旁的「編輯⋯」。
     crop:
       x: 0
-      "y": 425
+      "y": 315
       width: 507
-      height: 160
+      height: 380
   en:
   - path: install/macos/en/07-keyboard-settings.png
     width: 507
@@ -50,9 +130,9 @@ macos-settings:
     alt: Open System Settings → Keyboard, then Edit beside Input Sources.
     crop:
       x: 0
-      "y": 425
+      "y": 315
       width: 507
-      height: 160
+      height: 380
   ja:
   - path: install/macos/ja/07-keyboard-settings.png
     width: 507
@@ -60,9 +140,9 @@ macos-settings:
     alt: "「システム設定」→「キーボード」を開き、「入力ソース」の「編集…」をクリックします。"
     crop:
       x: 0
-      "y": 440
+      "y": 315
       width: 507
-      height: 160
+      height: 380
 macos-add:
   zh-TW:
   - path: install/macos/zh-TW/09-find-source.png
@@ -79,6 +159,23 @@ macos-add:
     width: 547
     height: 392
     alt: "「台湾語」を検索し、「Multiple languages」から「台湾語キーボード」を選んで「追加」をクリックします。"
+windows-run:
+  zh-TW:
+  - path: install/windows/zh-TW/smartscreen-more-info.png
+    width: 665
+    height: 622
+    alt: 確認應用程式是剛下載的 TaigiKeyboard 安裝檔，按「仍要執行」，接著在電腦上確認 UAC 提示。
+  en:
+  - path: install/windows/en/smartscreen-more-info.png
+    width: 665
+    height: 622
+    alt: Confirm the application is the downloaded TaigiKeyboard installer, then click
+      Run anyway. Approve the following UAC prompt on the computer.
+  ja:
+  - path: install/windows/ja/smartscreen-more-info.png
+    width: 665
+    height: 622
+    alt: ダウンロードした TaigiKeyboard インストーラーであることを確認し、「実行」をクリックします。続いてパソコン上で UAC の確認に応答します。
 linux-find:
   zh-TW:
   - path: install/linux/zh-TW/04-find-input-method.png
@@ -128,3 +225,19 @@ macos-done:
     width: 640
     height: 596
     alt: 入力ソース一覧の台湾語キーボード。
+windows-switch:
+  zh-TW:
+  - path: install/windows/zh-TW/07-switch-input-method.png
+    width: 449
+    height: 378
+    alt: Windows 輸入法選單內的台語齒盤。
+  en:
+  - path: install/windows/en/07-switch-input-method.png
+    width: 449
+    height: 386
+    alt: TaigiKeyboard in the Windows input menu.
+  ja:
+  - path: install/windows/ja/07-switch-input-method.png
+    width: 449
+    height: 378
+    alt: Windowsの入力メニューにある台湾語キーボード。

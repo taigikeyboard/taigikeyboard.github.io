@@ -231,13 +231,13 @@ install:
     requires: windows
     steps:
     - description: Táng-lóo 頂頭的 Windows 安裝檔。若出現警告，揤「其他資訊」→「仍要執行」，確認了後安裝。
-      figure: windows-run
+      screenshots: windows-run
     - description: 拍開「設定」→「時間與語言」→「語言與地區」，揀「繁體中文（台灣）」的「語言選項」。
-      figure: windows-language-options
+      screenshots: windows-language-options
     - description: 確認「已安裝的鍵盤」有「台語齒盤」；若無，揤「新增鍵盤」加入。
-      figure: windows-keyboard
+      screenshots: windows-keyboard
     - description: 揤 Windows + 空白鍵切換「台語齒盤」。若無出現，登出閣登入；Control + Alt + S 拍開齒盤設定。
-      figure: windows-switch
+      screenshots: windows-switch
   - id: linux
     label: Linux
     requires: linux

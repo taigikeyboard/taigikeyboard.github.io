@@ -801,12 +801,9 @@ main > section:nth-of-type(even) {
 }
 
 .install-screenshot {
-	--stage-height: 360px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 100%;
-	height: var(--stage-height);
+	display: block;
+	width: min(100%, 56rem);
+	margin: 0 auto;
 	border-radius: 8px;
 }
 
@@ -814,28 +811,32 @@ main > section:nth-of-type(even) {
 	display: contents;
 }
 
-.install-screenshot img {
+// Every capture sits in the same 4:3 card, whatever its own size or platform.
+.install-frame {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.install-frame img {
 	display: block;
 	max-width: 100%;
 	max-height: 100%;
 	width: auto;
 	height: auto;
-	border-radius: 8px;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+	// Hides the dark corners a window capture keeps.
+	border-radius: 18px;
 }
 
-// Focus the preview on the relevant controls; the link retains the complete capture.
-.install-image-crop {
-	position: relative;
-	display: block;
-	width: min(100%, calc(var(--crop-width) * 1.4px), calc(var(--stage-height) * var(--crop-width) / var(--crop-height)));
-	aspect-ratio: var(--crop-width) / var(--crop-height);
-	overflow: hidden;
-	border-radius: 8px;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-}
-
-.install-image-crop img {
+// Focus the preview on the relevant controls; the link retains the complete
+// capture. Crops are 4:3, like the card.
+.install-frame.is-cropped img {
 	position: absolute;
 	left: calc(-100% * var(--crop-x) / var(--crop-width));
 	top: calc(-100% * var(--crop-y) / var(--crop-height));
@@ -843,179 +844,11 @@ main > section:nth-of-type(even) {
 	max-width: none;
 	max-height: none;
 	border-radius: 0;
-	box-shadow: none;
 }
 
 .install-screenshot:focus-visible {
 	outline: 2px solid var(--color-text-primary);
 	outline-offset: 5px;
-}
-
-// Simplified system screens drawn in HTML (_includes/install-figure.html): one
-// stage, one window style, and one blue mark on the control the step is about.
-// Sizes are in em so a figure scales from its own font size.
-.install-figure {
-	display: grid;
-	place-items: center;
-	min-height: 36rem;
-	font-size: 1.5rem;
-	line-height: 1.4;
-	color: var(--color-text-primary);
-	text-align: left;
-}
-
-.figure-window,
-.figure-flyout {
-	width: 100%;
-	border: 1px solid var(--color-border);
-	border-radius: 0.8em;
-	background: #fff;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-}
-
-.figure-window {
-	display: flex;
-	flex-direction: column;
-	max-width: 38em;
-	min-height: 22em;
-}
-
-.figure-flyout {
-	max-width: 24em;
-	padding: 1em 0.6em;
-}
-
-.figure-titlebar {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 0.7em 1.2em;
-	border-bottom: 1px solid var(--color-border);
-	font-size: 0.9em;
-	color: var(--color-text-secondary);
-}
-
-.figure-titlebar svg {
-	width: 5.6em;
-	height: 0.9em;
-	fill: none;
-	stroke: currentcolor;
-}
-
-.figure-body {
-	flex: 1;
-	padding: 1.2em 1.4em;
-}
-
-.figure-heading {
-	margin-bottom: 0.8em;
-	font-size: 1.15em;
-	font-weight: 600;
-}
-
-.figure-crumb,
-.figure-note {
-	color: var(--color-text-secondary);
-}
-
-.figure-crumb {
-	font-weight: 400;
-}
-
-.figure-note {
-	display: block;
-	font-size: 0.85em;
-}
-
-.figure-row {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1em;
-	padding: 0.7em 1em;
-	border: 1px solid var(--color-border);
-	border-radius: 0.5em;
-}
-
-.figure-row + .figure-row {
-	margin-top: 0.5em;
-}
-
-.figure-flyout .figure-row {
-	justify-content: flex-start;
-	border-color: transparent;
-}
-
-.figure-button,
-.figure-keycap {
-	flex: none;
-	border: 1px solid rgba(0, 0, 0, 0.16);
-	border-radius: 0.4em;
-}
-
-.figure-button {
-	padding: 0.35em 1.1em;
-}
-
-.figure-keycap {
-	padding: 0.1em 0.5em;
-	font-size: 0.85em;
-	font-weight: 400;
-}
-
-.figure-more {
-	flex: none;
-	padding: 0 0.5em;
-	border-radius: 0.4em;
-	background: var(--color-band);
-	font-weight: 700;
-}
-
-.figure-actions {
-	display: flex;
-	justify-content: flex-end;
-	gap: 0.8em;
-	padding: 1em 1.4em;
-	border-top: 1px solid var(--color-border);
-}
-
-.figure-menu {
-	width: fit-content;
-	min-width: 11em;
-	margin: 0.3em 0 0 auto;
-	padding: 0.4em;
-	border: 1px solid var(--color-border);
-	border-radius: 0.6em;
-	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-	color: var(--color-text-secondary);
-}
-
-.figure-menu span {
-	display: block;
-	padding: 0.35em 0.8em;
-	border-radius: 0.4em;
-}
-
-.figure-flyout .figure-heading {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.4em;
-	padding: 0 0.8em;
-}
-
-.figure-input-icon {
-	flex: none;
-	width: 2.2em;
-	font-weight: 700;
-	text-align: center;
-}
-
-.install-figure .is-target {
-	border-color: transparent;
-	outline: 2px solid var(--color-accent);
-	background: #eaf3fe;
-	color: var(--color-text-primary);
 }
 
 // Reserve the tallest step so the arrow targets stay in place while navigating.
@@ -1158,15 +991,6 @@ main > section:nth-of-type(even) {
 	.install-screenshots {
 		grid-column: 1 / -1;
 		padding: 1.6rem;
-	}
-
-	.install-screenshot {
-		--stage-height: 240px;
-	}
-
-	.install-figure {
-		min-height: 28rem;
-		font-size: 1.3rem;
 	}
 }
 

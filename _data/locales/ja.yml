@@ -230,13 +230,13 @@ install:
     requires: windows
     steps:
     - description: 上のWindows用インストーラーを開きます。警告が出たら「詳細情報」→「実行」を選び、確認してインストールします。
-      figure: windows-run
+      screenshots: windows-run
     - description: "「設定」→「時刻と言語」→「言語と地域」で、「繁体中国語 (台湾)」の「言語のオプション」を開きます。"
-      figure: windows-language-options
+      screenshots: windows-language-options
     - description: キーボード一覧を確認し、なければ「キーボードの追加」から追加します。
-      figure: windows-keyboard
+      screenshots: windows-keyboard
     - description: Windows + Spaceで切り替えます。表示されなければ再ログインします。Control + Alt + Sで設定を開きます。
-      figure: windows-switch
+      screenshots: windows-switch
   - id: linux
     label: Linux
     requires: linux
