@@ -1192,6 +1192,10 @@ main > section:nth-of-type(even) .keys-table kbd {
 		color: var(--color-text-secondary);
 	}
 
+	.settings-table tbody td {
+		color: var(--color-text-secondary);
+	}
+
 	.settings-table td::before {
 		content: none;
 	}

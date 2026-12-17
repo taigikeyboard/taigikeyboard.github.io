@@ -98,36 +98,82 @@ keys:
     symbol_picker: "記号メニューを開く"
     telex_guide: "Telex の説明を開く"
     open_settings: "設定メニューを開く"
-# The desktop Settings window's choices people change most, under the app's own
-# names (taigikeyboard i18n/settings.json, i18n/desktop.json). Not every switch:
-# a platform is named where an option is missing on another.
+# Every setting in the desktop Settings window, by its pages, under the app's own
+# names (taigikeyboard i18n/settings.json, desktop.json, dictionary.json,
+# common.json). A platform is named where a setting is not on all three.
 settings:
   title: "キーボード設定"
-  note: "パソコン版の設定です。モバイル版は項目が少し異なります。"
+  note: "パソコン版の設定を、アプリのページ順に並べています。モバイル版は項目が少し異なります。"
   name: "設定"
-  options: "選べる内容"
+  options: "選択肢と説明"
   groups:
-    - title: "入力"
+    - title: "一般"
       rows:
-        - {name: "入力文字", options: "台羅、白話字"}
-        - {name: "声調の入力方式", options: "数字で声調、Telex"}
-        - {name: "c で ts／ch を入力", options: "オン、オフ"}
-        - {name: "キーボード配列", options: "QWERTY、Dvorak、Colemak（Linuxはシステムの設定に従います）"}
-    - title: "出力"
-      rows:
+        - {name: "入力文字", options: "台羅、白話字、方音符号"}
+        - {name: "キーボード配列", options: "QWERTY、Dvorak、Colemak（macOS、Windows）"}
+        - {name: "声調の入力方式", options: "数字で声調 (tai5 → tâi)、Telex（文字で声調を入力）"}
+        - {name: "ローマ字語も候補に", options: "各語にローマ字の候補も加え、漢羅混じり文を書きやすくします"}
+        - {name: "c で ts／ch を入力", options: "c を打つと ts または ch になります"}
+        - {name: "f で - を入力", options: "f を打つとハイフンになります"}
+        - {name: "方音符号の自動補正", options: "方音符号の入力を自動で補正します"}
+        - {name: "候補ウィンドウを表示", options: "オフにすると、候補ウィンドウなしで入力できます"}
+        - {name: "入力中の文字を先頭に表示", options: "入力中の文字を候補の先頭に表示します"}
         - {name: "出力文字", options: "漢字、ローマ字"}
         - {name: "括弧で併記", options: "漢字とローマ字を一緒に出力。例：台語 (Tâi-gí)"}
+        - {name: "漢字に軽声（--）を表示", options: "漢字に軽声記号を付けます。例：會記--得"}
         - {name: "音節の区切り", options: "ハイフン (tâi-uân)、スペース (tâi uân)、なし (tâiuân)"}
+        - {name: "白話字の大文字での鼻音記号", options: "ᴺ (SIÂᴺ)、ⁿ (SIÂⁿ)"}
+        - {name: "自動スペース", options: "ローマ字の確定後に自動でスペースを入れます"}
+        - {name: "表示言語", options: "自動、漢字、English、日本語、Tâi-lô、Pe̍h-ōe-jī"}
+        - {name: "バージョンと更新", options: "現在のバージョンを確認し、新しい版があれば更新できます"}
     - title: "外観"
       rows:
-        - {name: "候補ウィンドウの配置", options: "水平、垂直。どちらも展開式にできます"}
+        - {name: "候補ウィンドウの配置", options: "水平、垂直、水平展開式、垂直展開式"}
         - {name: "候補の表示", options: "漢字とローマ字の対応、漢字＋ローマ字、ローマ字のみ"}
-        - {name: "文字の大きさ", options: "大きくも小さくもできます"}
-        - {name: "色の設定", options: "文字と背景の色を自由に変更（macOS、Linux）"}
-    - title: "辞書とフォント"
+        - {name: "主文字の大きさ", options: "先に表示する文字の大きさ（macOS、Linux）"}
+        - {name: "副文字の大きさ", options: "もう一方の文字の大きさ（macOS、Linux）"}
+        - {name: "候補ウィンドウの大きさ", options: "macOS と Linux は数値、Windows は5段階で調整"}
+        - {name: "角の丸み", options: "ウィンドウの角の丸さ（macOS、Linux）"}
+        - {name: "選択中の背景の大きさ", options: "選択中の候補の背景の大きさ（macOS、Linux）"}
+        - {name: "色の設定", options: "文字・背景・選択中の候補の色を変更。Linux には配色テーマもあります（macOS、Linux）"}
+        - {name: "半透明の背景", options: "ウィンドウの背景を半透明にします（macOS）"}
+        - {name: "ライトとダーク", options: "自動、ライト、ダーク（Windows）"}
+    - title: "ショートカット"
       rows:
-        - {name: "辞書の管理", options: "使う辞書と地域の発音を選択"}
-        - {name: "フォント管理", options: "Open Huninn、Iansui、GenYoMin、GenYoGothic、またはシステムのフォント"}
+        - {name: "ショートカットの変更", options: "使いやすいキーに変更できます。初期設定は上の表のとおりです"}
+    - title: "辞書の管理"
+      rows:
+        - {name: "教育部 台湾語常用語辞典", options: "別の読み方、姓名付録、10地域の発音（鹿港、三峡、台北、宜蘭、台南、高雄、金門、馬公、新竹、台中）も個別に選べます"}
+        - {name: "公視台語台 台湾語新語辞書", options: "新語の台湾語での言い方"}
+        - {name: "工芸センター 台湾語工芸用語辞書", options: "陶磁、木工、金工などの工芸用語"}
+        - {name: "教育部 学術用語 台湾語対訳", options: "国語、数学、理科などの教科の用語"}
+        - {name: "iTaigi", options: "みんなで編集するオープンな辞典"}
+        - {name: "台日大辞典 台湾語訳", options: "日本統治時代に小川尚義が編纂した辞典"}
+        - {name: "台湾語・華語オンライン対照辞典", options: "鄭良偉が資料を提供し、楊允言が編集"}
+        - {name: "台湾植物名彙", options: "台湾の植物の台湾語名"}
+        - {name: "異体字", options: "教育部辞典に基づく異体字"}
+        - {name: "在来字", options: "「水台文」と「台字田」で使われる在来字"}
+        - {name: "アクセント差", options: "各地の発音の違いを補足"}
+        - {name: "漢羅併用 推奨用字", options: "李江却台語文教基金会の推奨用字"}
+        - {name: "補足単語リスト", options: "人名、行政区、数字、時刻などの補足語"}
+    - title: "カスタム辞書"
+      rows:
+        - {name: "カスタム辞書を有効にする", options: "追加した単語が候補に表示されます"}
+        - {name: "単語の管理", options: "追加、編集、検索、削除"}
+        - {name: "インポート / エクスポート", options: "CSV ファイルで読み書き"}
+    - title: "学習記録"
+      rows:
+        - {name: "単語頻度", options: "よく使う単語。回数の編集や削除ができます"}
+        - {name: "フレーズ", options: "学習したフレーズ。カスタム辞書に追加できます"}
+        - {name: "並び順", options: "よく使う順、最近使った順"}
+        - {name: "バックアップと復元", options: "カスタム辞書と学習記録を一括で書き出し・読み込み"}
+        - {name: "学習記録を削除", options: "学習した内容をすべて消去します"}
+    - title: "フォント管理"
+      rows:
+        - {name: "漢字のフォント", options: "システム、Open Huninn、Iansui、GenYoMin、GenYoGothic、またはパソコン内のフォント"}
+        - {name: "ローマ字のフォント", options: "漢字と同じ、または別のフォント"}
+        - {name: "フォントを追加", options: "フォントファイルを追加（macOS、Windows）"}
+        - {name: "ウェイト", options: "フォントの太さを選択（macOS、Windows）"}
 about:
   title: TaigiKeyboardについて
   paragraphs:

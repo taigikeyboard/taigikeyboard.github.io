@@ -98,36 +98,82 @@ keys:
     symbol_picker: "Open Symbol Menu"
     telex_guide: "Open Telex Guide"
     open_settings: "Open Settings Menu"
-# The desktop Settings window's choices people change most, under the app's own
-# names (taigikeyboard i18n/settings.json, i18n/desktop.json). Not every switch:
-# a platform is named where an option is missing on another.
+# Every setting in the desktop Settings window, by its pages, under the app's own
+# names (taigikeyboard i18n/settings.json, desktop.json, dictionary.json,
+# common.json). A platform is named where a setting is not on all three.
 settings:
   title: "Keyboard settings"
-  note: "These are the desktop settings; the mobile apps differ slightly."
+  note: "The desktop settings, page by page as in the app. The mobile apps differ slightly."
   name: "Setting"
-  options: "What you can choose"
+  options: "Options and what it does"
   groups:
-    - title: "Typing"
+    - title: "General"
       rows:
-        - {name: "Input Script", options: "Tâi-lô, Pe̍h-ōe-jī"}
-        - {name: "Tone Keys", options: "Numeric Tones, Telex"}
-        - {name: "Type ts / ch with c", options: "On, off"}
-        - {name: "Keyboard Layout", options: "QWERTY, Dvorak, Colemak (Linux follows the system)"}
-    - title: "Output"
-      rows:
+        - {name: "Input Script", options: "Tâi-lô, Pe̍h-ōe-jī, Phonetic Symbols"}
+        - {name: "Keyboard Layout", options: "QWERTY, Dvorak, Colemak (macOS, Windows)"}
+        - {name: "Tone Keys", options: "Numeric Tones (tai5 → tâi), or Telex (letters for tones)"}
+        - {name: "Romanized Words as Candidates", options: "Adds each word's romanization as its own candidate, for mixed writing"}
+        - {name: "Type ts / ch with c", options: "Press c for ts or ch"}
+        - {name: "Type - with f", options: "Press f for a hyphen"}
+        - {name: "Phonetic Symbol Correction", options: "Corrects Phonetic Symbols as you type"}
+        - {name: "Show Candidate Window", options: "Turn it off to type with no candidate window"}
+        - {name: "Show Typed Text First", options: "Puts what you typed in the first slot of the window"}
         - {name: "Output Script", options: "Hanji, Romanization"}
-        - {name: "Annotate in Brackets", options: "Hanji together with its romanization, as in 台語 (Tâi-gí)"}
-        - {name: "Syllable Separator", options: "Hyphen (tâi-uân), space (tâi uân), none (tâiuân)"}
+        - {name: "Annotate in Brackets", options: "Enters Hanji and romanization together, as in 台語 (Tâi-gí)"}
+        - {name: "Neutral Tone in Hanji (--)", options: "Adds the neutral-tone mark to Hanji, as in 會記--得"}
+        - {name: "Syllable Separator", options: "Hyphen (tâi-uân), Space (tâi uân), None (tâiuân)"}
+        - {name: "Nasal mark in POJ capitals", options: "ᴺ (SIÂᴺ), ⁿ (SIÂⁿ)"}
+        - {name: "Auto-Space", options: "Adds a space after romanization"}
+        - {name: "Display Language", options: "Automatic, 漢字, English, 日本語, Tâi-lô, Pe̍h-ōe-jī"}
+        - {name: "Version and updates", options: "Shows your version, and updates it when a new one is out"}
     - title: "Appearance"
       rows:
-        - {name: "Candidate Window Layout", options: "Horizontal or vertical, either one expandable"}
+        - {name: "Candidate Window Layout", options: "Horizontal, Vertical, Horizontal Expandable, Vertical Expandable"}
         - {name: "Candidate Display", options: "Hanji–Romanization Pairing, Hanji with Romanization, Romanization Only"}
-        - {name: "Text Size", options: "Larger or smaller"}
-        - {name: "Colors", options: "Your own text and background colours (macOS, Linux)"}
-    - title: "Dictionaries and fonts"
+        - {name: "Primary Text Size", options: "Size of the leading script (macOS, Linux)"}
+        - {name: "Secondary Text Size", options: "Size of the second script (macOS, Linux)"}
+        - {name: "Candidate Window Size", options: "A number on macOS and Linux; five sizes on Windows"}
+        - {name: "Corner Radius", options: "How round the window's corners are (macOS, Linux)"}
+        - {name: "Highlight Fill", options: "How much of the cell the highlight fills (macOS, Linux)"}
+        - {name: "Colors", options: "Your own text, background and highlight colours; Linux also has ready-made themes (macOS, Linux)"}
+        - {name: "Translucent Background", options: "Makes the window's background translucent (macOS)"}
+        - {name: "Light and dark", options: "Automatic, Light, Dark (Windows)"}
+    - title: "Shortcuts"
       rows:
-        - {name: "Manage Dictionaries", options: "Which dictionaries and regional accents to use"}
-        - {name: "Fonts", options: "Open Huninn, Iansui, GenYoMin, GenYoGothic, or a system font"}
+        - {name: "Change shortcuts", options: "Change the keys to ones you like; the defaults are in the table above"}
+    - title: "Manage Dictionaries"
+      rows:
+        - {name: "MOE Dictionary of Common Taiwanese Words", options: "Alternative readings, the surname appendix and ten regional accents can each be switched: Lukang, Sansia, Taipei, Yilan, Tainan, Kaohsiung, Kinmen, Makung, Hsinchu, Taichung"}
+        - {name: "PTS Taigi New-Word Lexicon", options: "Taigi terms for new words"}
+        - {name: "NTCRI Taiwanese Craft Glossary", options: "Craft terms: ceramics, woodwork, metalwork and more"}
+        - {name: "MOE Academic Subject Terminology (Taigi)", options: "School-subject terms: language, mathematics, science and more"}
+        - {name: "iTaigi", options: "An open, crowd-edited dictionary"}
+        - {name: "Taiwanese-Japanese Dictionary (Taigi Edition)", options: "Compiled by Ogawa Naoyoshi in the Japanese era"}
+        - {name: "Taigi-Mandarin Online Cross-Reference", options: "Data from Tīng Liông-uí, edited by Iûnn Ín-giân"}
+        - {name: "Taiwan Plant Name Glossary", options: "Taigi names of Taiwanese plants"}
+        - {name: "Variant Characters", options: "Variant characters from the MOE dictionary"}
+        - {name: "Conventional Characters", options: "Characters used by Tsuí Tâi-bûn and Tâi-jī-tshân"}
+        - {name: "Accent Variations", options: "More regional accent differences"}
+        - {name: "Han-Lo Recommended Characters", options: "Suggested by the Lí Kang-Khioh Taigi foundation"}
+        - {name: "Supplementary Word List", options: "Extra words: names, places, numbers, times and more"}
+    - title: "Custom Dictionary"
+      rows:
+        - {name: "Enable Custom Dictionary", options: "Words you add appear among the candidates"}
+        - {name: "Your words", options: "Add, edit, search and delete"}
+        - {name: "Import / Export", options: "As a CSV file"}
+    - title: "Learning Records"
+      rows:
+        - {name: "Word Frequency", options: "Words you type often; edit their counts or delete them"}
+        - {name: "Phrases", options: "Phrases it has learned; add them to your Custom Dictionary"}
+        - {name: "Sort By", options: "Most Used, Most Recent"}
+        - {name: "Backup and Restore", options: "Export or import your words and records all at once"}
+        - {name: "Delete Learning Records", options: "Clears everything learned so far"}
+    - title: "Manage Fonts"
+      rows:
+        - {name: "Hanji Font", options: "System, Open Huninn, Iansui, GenYoMin, GenYoGothic, or any font on your computer"}
+        - {name: "Romanization Font", options: "Same as Hanji, or one of its own"}
+        - {name: "Add a Font", options: "Add your own font files (macOS, Windows)"}
+        - {name: "Weight", options: "Choose how bold the font is (macOS, Windows)"}
 about:
   title: About TaigiKeyboard
   paragraphs:

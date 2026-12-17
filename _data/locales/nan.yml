@@ -98,36 +98,82 @@ keys:
     symbol_picker: "拍開符號選單"
     telex_guide: "拍開 Telex 說明"
     open_settings: "拍開設定選單"
-# The desktop Settings window's choices people change most, under the app's own
-# names (taigikeyboard i18n/settings.json, i18n/desktop.json). Not every switch:
-# a platform is named where an option is missing on another.
+# Every setting in the desktop Settings window, by its pages, under the app's own
+# names (taigikeyboard i18n/settings.json, desktop.json, dictionary.json,
+# common.json). A platform is named where a setting is not on all three.
 settings:
   title: "齒盤設定"
-  note: "遮是電腦版 ê 設定，手機版 ê 項目小可無仝。"
+  note: "遮是電腦版 ê 設定，照 App 內底 ê 頁面排。手機版 ê 項目小可無仝。"
   name: "設定"
-  options: "會當揀啥物"
+  options: "選項佮用途"
   groups:
-    - title: "拍字"
+    - title: "一般"
       rows:
-        - {name: "輸入文字", options: "台羅、白話字"}
-        - {name: "聲調拍法", options: "數字調、Telex"}
-        - {name: "用 c 拍 ts／ch", options: "開、關"}
-        - {name: "齒盤佈局", options: "QWERTY、Dvorak、Colemak（Linux 照系統設定）"}
-    - title: "輸出"
-      rows:
+        - {name: "輸入文字", options: "台羅、白話字、方音符號"}
+        - {name: "齒盤佈局", options: "QWERTY、Dvorak、Colemak（macOS、Windows）"}
+        - {name: "聲調拍法", options: "數字調 (tai5 → tâi)、Telex（用字母拍聲調）"}
+        - {name: "羅馬字候選項", options: "逐个詞攏加羅馬字候選詞，方便漢羅濫寫"}
+        - {name: "用 c 拍 ts／ch", options: "拍 c 就會出 ts 抑是 ch"}
+        - {name: "用 f 拍 -", options: "拍 f 就會出連字符"}
+        - {name: "方音符號自動校正", options: "拍方音符號 ê 時自動校正"}
+        - {name: "顯示選字窗", options: "關起來就無選字窗，直接送出拍 ê 字"}
+        - {name: "選字窗顯示原本拍的字", options: "選字窗頭一格顯示你拍 ê 字"}
         - {name: "輸出文字", options: "漢字、羅馬字"}
         - {name: "括號標註", options: "漢字佮羅馬字做伙送出，像台語 (Tâi-gí)"}
-        - {name: "音節分隔", options: "連字符 (tâi-uân)、空白 (tâi uân)、無分隔 (tâiuân)"}
+        - {name: "漢字顯示輕聲（--）", options: "漢字加輕聲符號，像會記--得"}
+        - {name: "音節分隔", options: "連字符 (tâi-uân)、空白 (tâi uân)、無 (tâiuân)"}
+        - {name: "白話字大本字的鼻音符號輸出", options: "ᴺ (SIÂᴺ)、ⁿ (SIÂⁿ)"}
+        - {name: "自動插入空白", options: "送出羅馬字了後自動加空白"}
+        - {name: "介面語言", options: "自動、漢字、English、日本語、Tâi-lô、Pe̍h-ōe-jī"}
+        - {name: "版本佮更新", options: "看這馬 ê 版本，有新版就更新"}
     - title: "外觀"
       rows:
-        - {name: "選字窗排列", options: "水平、徛直，攏會當展開"}
+        - {name: "選字窗排列", options: "水平、徛直、水平展開、徛直展開"}
         - {name: "候選詞顯示", options: "漢羅對應、漢羅濫、全羅馬字"}
-        - {name: "文字寸尺", options: "會當放大、縮小"}
-        - {name: "色水", options: "家己調文字佮底色（macOS、Linux）"}
-    - title: "辭典佮字型"
+        - {name: "主文字寸尺", options: "頭一種文字 ê 大細（macOS、Linux）"}
+        - {name: "副文字寸尺", options: "第二種文字 ê 大細（macOS、Linux）"}
+        - {name: "選字窗寸尺", options: "macOS、Linux 用數字調；Windows 有上細到上大 5 種"}
+        - {name: "圓角", options: "選字窗 ê 角欲偌圓（macOS、Linux）"}
+        - {name: "候選底色寸尺", options: "選著彼个詞 ê 底色欲偌大（macOS、Linux）"}
+        - {name: "色水設定", options: "文字、底色佮候選詞 ê 色水家己調；Linux 閣有現成 ê 色彩主題（macOS、Linux）"}
+        - {name: "半透明底色", options: "選字窗 ê 底色半透明（macOS）"}
+        - {name: "淺色佮深色", options: "自動、淺色、深色（Windows）"}
+    - title: "快速齒"
       rows:
-        - {name: "辭典管理", options: "揀欲用佗幾本辭典、佗位 ê 腔口"}
-        - {name: "字型管理", options: "粉圓、芫荽、源樣明體、源樣烏體，抑是系統 ê 字型"}
+        - {name: "改快速齒", options: "會當換做家己慣勢 ê 齒，預設值佇頂懸 ê 快速齒表"}
+    - title: "辭典管理"
+      rows:
+        - {name: "教育部臺灣台語常用詞辭典", options: "閣會當分開揀又唸作、姓名附錄，佮鹿港、三峽、臺北、宜蘭、臺南、高雄、金門、馬公、新竹、臺中 10 个所在 ê 腔口"}
+        - {name: "公視台語台台語新詞辭庫", options: "新詞 ê 台語講法"}
+        - {name: "工藝中心臺灣台語工藝詞庫", options: "陶瓷、木藝、金工等工藝用詞"}
+        - {name: "教育部學科術語臺灣台語對譯", options: "語文、數學、自然科學等學科用詞"}
+        - {name: "iTaigi愛台語", options: "逐家做伙編 ê 開放辭典"}
+        - {name: "臺日大辭典台語譯本", options: "日本時代小川尚義編 ê 辭典"}
+        - {name: "台華線頂對照典", options: "鄭良偉提供資料、楊允言編修"}
+        - {name: "台灣植物名彙", options: "台灣植物 ê 台語名"}
+        - {name: "異用字", options: "照教典標示異用字"}
+        - {name: "在來字", options: "加入「水台文」佮「台字田」用 ê 在來字"}
+        - {name: "腔口差", options: "補充各地 ê 腔口差"}
+        - {name: "漢羅合用建議用字", options: "李江却台語文教基金會 ê 建議用字"}
+        - {name: "詞庫增補檔案", options: "人名、行政區、數字、時間等補充詞"}
+    - title: "自訂詞庫"
+      rows:
+        - {name: "啟用自訂詞庫", options: "家己加 ê 詞會出現佇候選詞內底"}
+        - {name: "管理自訂詞", options: "加入、編輯、揣字、刪除"}
+        - {name: "匯入佮匯出", options: "用 CSV 檔案"}
+    - title: "學習紀錄"
+      rows:
+        - {name: "詞頻紀錄", options: "看你定定拍 ê 詞，會當改數量、刪除"}
+        - {name: "詞句紀錄", options: "看學著 ê 詞句，會當加入自訂詞庫"}
+        - {name: "排序", options: "上捷用、最近用"}
+        - {name: "備份復原", options: "自訂詞庫佮學習紀錄做一擺匯出、匯入"}
+        - {name: "刪除學習紀錄", options: "全部清掉，重新學"}
+    - title: "字型管理"
+      rows:
+        - {name: "漢字字型", options: "系統、粉圓、芫荽、源樣明體、源樣烏體，抑是電腦內底 ê 字型"}
+        - {name: "羅馬字字型", options: "會當佮漢字仝款，抑是另外揀"}
+        - {name: "加入字型", options: "家己加字型檔案（macOS、Windows）"}
+        - {name: "字重", options: "揀字型 ê 粗幼（macOS、Windows）"}
 about:
   title: 關於台語齒盤
   paragraphs:
