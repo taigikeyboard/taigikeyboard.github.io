@@ -167,14 +167,14 @@ windows-run:
     alt: 確認應用程式是剛下載的 TaigiKeyboard 安裝檔，按「仍要執行」，接著在電腦上確認 UAC 提示。
   en:
   - path: install/windows/en/smartscreen-more-info.png
-    width: 665
-    height: 622
+    width: 667
+    height: 624
     alt: Confirm the application is the downloaded TaigiKeyboard installer, then click
       Run anyway. Approve the following UAC prompt on the computer.
   ja:
   - path: install/windows/ja/smartscreen-more-info.png
-    width: 665
-    height: 622
+    width: 667
+    height: 624
     alt: ダウンロードした TaigiKeyboard インストーラーであることを確認し、「実行」をクリックします。続いてパソコン上で UAC の確認に応答します。
 linux-find:
   zh-TW:
