@@ -60,7 +60,7 @@ demo:
       description: "Candidates sit above the keyboard, Han characters and romanization side by side."
     web-poj:
       title: "Pe̍h-ōe-jī works too"
-      description: "Type in Pe̍h-ōe-jī, easy to read in dark mode as well."
+      description: "Switch between Tâi-lô and Pe̍h-ōe-jī at any time; both are easy to type."
     web-tps:
       title: "Phonetic Symbols, typed directly"
       description: "A small on-screen keyboard shows where every key is."

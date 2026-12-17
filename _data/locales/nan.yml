@@ -60,7 +60,7 @@ demo:
       description: "候選詞排佇齒盤頂懸，漢字佮羅馬字做伙看。"
     web-poj:
       title: "白話字嘛會通"
-      description: "用白話字拍字，暗色模式嘛看甲真清楚。"
+      description: "台羅、白話字隨時切換，2 種系統攏方便拍。"
     web-tps:
       title: "方音符號直接拍"
       description: "畫面下跤有小齒盤，鍵位一看就知。"
