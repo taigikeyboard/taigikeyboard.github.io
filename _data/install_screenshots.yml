@@ -162,8 +162,8 @@ macos-add:
 windows-run:
   zh-TW:
   - path: install/windows/zh-TW/smartscreen-more-info.png
-    width: 665
-    height: 622
+    width: 667
+    height: 624
     alt: 確認應用程式是剛下載的 TaigiKeyboard 安裝檔，按「仍要執行」，接著在電腦上確認 UAC 提示。
   en:
   - path: install/windows/en/smartscreen-more-info.png
