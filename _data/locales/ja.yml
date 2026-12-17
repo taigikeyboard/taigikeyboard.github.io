@@ -74,6 +74,7 @@ demo:
 # the keys themselves are _data/shortcuts.yml.
 keys:
   title: "ショートカット"
+  note: "初期設定のキーです。多くは設定の「ショートカット」ページで変更できます。"
   action: "操作"
   groups:
     candidate_selection: "候補選択"
@@ -100,9 +101,9 @@ keys:
     open_settings: "設定メニューを開く"
 # Every setting in the desktop Settings window, by its pages, under the app's own
 # names (taigikeyboard i18n/settings.json, desktop.json, dictionary.json,
-# common.json). A platform is named where a setting is not on all three.
+# common.json); the Shortcuts page is `keys` above. A platform is named
+# where a setting is not on all three.
 settings:
-  title: "キーボード設定"
   note: "パソコン版の設定を、アプリのページ順に並べています。モバイル版は項目が少し異なります。"
   name: "設定"
   options: "選択肢と説明"
@@ -138,9 +139,6 @@ settings:
         - {name: "色の設定", options: "文字・背景・選択中の候補の色を変更。Linux には配色テーマもあります（macOS、Linux）"}
         - {name: "半透明の背景", options: "ウィンドウの背景を半透明にします（macOS）"}
         - {name: "ライトとダーク", options: "自動、ライト、ダーク（Windows）"}
-    - title: "ショートカット"
-      rows:
-        - {name: "ショートカットの変更", options: "使いやすいキーに変更できます。初期設定は上の表のとおりです"}
     - title: "辞書の管理"
       rows:
         - {name: "教育部 台湾語常用語辞典", options: "別の読み方、姓名付録、10地域の発音（鹿港、三峡、台北、宜蘭、台南、高雄、金門、馬公、新竹、台中）も個別に選べます"}

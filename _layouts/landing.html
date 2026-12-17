@@ -361,6 +361,7 @@ when their own data file names the same release too (no Arch arm64).
 		</section>
 		<section id="keys" class="keys-section">
 			<h2 class="section-title">{{ translation.keys.title }}</h2>
+			<p class="table-note">{{ translation.keys.note }}</p>
 			<table class="keys-table">
 				<thead><tr><th scope="col">{{ translation.keys.action }}</th><th scope="col">macOS</th><th scope="col">Windows · Linux</th></tr></thead>
 				{%- for group in site.data.shortcuts %}
@@ -377,14 +378,16 @@ when their own data file names the same release too (no Arch arm64).
 				{%- endfor %}
 			</table>
 		</section>
-		<section id="settings">
-			<h2 class="section-title">{{ translation.settings.title }}</h2>
-			<p class="settings-note">{{ translation.settings.note }}</p>
+		{%- comment %} One section per page of the app's settings window. {% endcomment %}
+		{%- for group in translation.settings.groups %}
+		<section{% if forloop.first %} id="settings"{% endif %}>
+			<h2 class="section-title">{{ group.title }}</h2>
+			{%- if forloop.first %}
+			<p class="table-note">{{ translation.settings.note }}</p>
+			{%- endif %}
 			<table class="keys-table settings-table">
 				<thead><tr><th scope="col">{{ translation.settings.name }}</th><th scope="col">{{ translation.settings.options }}</th></tr></thead>
-				{%- for group in translation.settings.groups %}
 				<tbody>
-					<tr class="keys-group"><th scope="colgroup" colspan="2">{{ group.title }}</th></tr>
 					{%- for row in group.rows %}
 					<tr>
 						<th scope="row">{{ row.name }}</th>
@@ -392,9 +395,9 @@ when their own data file names the same release too (no Arch arm64).
 					</tr>
 					{%- endfor %}
 				</tbody>
-				{%- endfor %}
 			</table>
 		</section>
+		{%- endfor %}
 		{% if site.enable_features %}
 		<section id="features" class="features-grid-section">
 			<h2 class="section-title">{{ translation.nav_labels.features }}</h2>

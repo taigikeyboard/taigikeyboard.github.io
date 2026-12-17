@@ -74,6 +74,7 @@ demo:
 # the keys themselves are _data/shortcuts.yml.
 keys:
   title: "快速齒"
+  note: "遮 ê 齒攏是預設值，大部份會當佇設定 ê「快速齒」頁改。"
   action: "功能"
   groups:
     candidate_selection: "選字"
@@ -100,9 +101,9 @@ keys:
     open_settings: "拍開設定選單"
 # Every setting in the desktop Settings window, by its pages, under the app's own
 # names (taigikeyboard i18n/settings.json, desktop.json, dictionary.json,
-# common.json). A platform is named where a setting is not on all three.
+# common.json); the Shortcuts page is `keys` above. A platform is named
+# where a setting is not on all three.
 settings:
-  title: "齒盤設定"
   note: "遮是電腦版 ê 設定，照 App 內底 ê 頁面排。手機版 ê 項目小可無仝。"
   name: "設定"
   options: "選項佮用途"
@@ -138,9 +139,6 @@ settings:
         - {name: "色水設定", options: "文字、底色佮候選詞 ê 色水家己調；Linux 閣有現成 ê 色彩主題（macOS、Linux）"}
         - {name: "半透明底色", options: "選字窗 ê 底色半透明（macOS）"}
         - {name: "淺色佮深色", options: "自動、淺色、深色（Windows）"}
-    - title: "快速齒"
-      rows:
-        - {name: "改快速齒", options: "會當換做家己慣勢 ê 齒，預設值佇頂懸 ê 快速齒表"}
     - title: "辭典管理"
       rows:
         - {name: "教育部臺灣台語常用詞辭典", options: "閣會當分開揀又唸作、姓名附錄，佮鹿港、三峽、臺北、宜蘭、臺南、高雄、金門、馬公、新竹、臺中 10 个所在 ê 腔口"}

@@ -74,6 +74,7 @@ demo:
 # the keys themselves are _data/shortcuts.yml.
 keys:
   title: "Shortcuts"
+  note: "These are the defaults; most can be changed on the Shortcuts page of the settings."
   action: "Action"
   groups:
     candidate_selection: "Candidate Selection"
@@ -100,9 +101,9 @@ keys:
     open_settings: "Open Settings Menu"
 # Every setting in the desktop Settings window, by its pages, under the app's own
 # names (taigikeyboard i18n/settings.json, desktop.json, dictionary.json,
-# common.json). A platform is named where a setting is not on all three.
+# common.json); the Shortcuts page is `keys` above. A platform is named
+# where a setting is not on all three.
 settings:
-  title: "Keyboard settings"
   note: "The desktop settings, page by page as in the app. The mobile apps differ slightly."
   name: "Setting"
   options: "Options and what it does"
@@ -138,9 +139,6 @@ settings:
         - {name: "Colors", options: "Your own text, background and highlight colours; Linux also has ready-made themes (macOS, Linux)"}
         - {name: "Translucent Background", options: "Makes the window's background translucent (macOS)"}
         - {name: "Light and dark", options: "Automatic, Light, Dark (Windows)"}
-    - title: "Shortcuts"
-      rows:
-        - {name: "Change shortcuts", options: "Change the keys to ones you like; the defaults are in the table above"}
     - title: "Manage Dictionaries"
       rows:
         - {name: "MOE Dictionary of Common Taiwanese Words", options: "Alternative readings, the surname appendix and ten regional accents can each be switched: Lukang, Sansia, Taipei, Yilan, Tainan, Kaohsiung, Kinmen, Makung, Hsinchu, Taichung"}
