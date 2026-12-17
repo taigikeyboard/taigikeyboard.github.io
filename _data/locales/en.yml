@@ -63,7 +63,7 @@ demo:
       description: "Switch between Tâi-lô and Pe̍h-ōe-jī at any time; both are easy to type."
     web-tps:
       title: "Full support for Phonetic Symbols"
-      description: "A small on-screen keyboard shows where every key is."
+      description: "Don't know romanization? You can type with Phonetic Symbols instead."
     web-look:
       title: "A candidate window your way"
       description: "Change its colours and layout, and expand it to pick from more candidates."
