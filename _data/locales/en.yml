@@ -16,6 +16,7 @@ nav_labels:
   code_signing: Code signing policy
   translate: Help translate
   layout: Share a layout
+  settings: Settings
 hero:
   subtitle: A free, open-source, cross-platform Taiwanese input method
   try_web: Try it in your browser
@@ -27,7 +28,6 @@ hero:
   other_systems: Other systems
   # Kodama's row of links under the download details.
   links:
-    install: "Install guide"
     keys: "Shortcuts"
     settings: "Keyboard settings"
     appearance: "Appearance settings"
@@ -111,7 +111,7 @@ keys:
 settings:
   note: "The desktop settings, page by page as in the app. The mobile apps differ slightly."
   name: "Setting"
-  options: "Options and what it does"
+  options: "Description"
   groups:
     - id: settings
       title: "Keyboard settings"

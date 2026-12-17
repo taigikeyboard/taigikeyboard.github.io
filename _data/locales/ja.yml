@@ -16,6 +16,7 @@ nav_labels:
   code_signing: コード署名ポリシー
   translate: 翻訳に協力
   layout: 配列を共有
+  settings: 設定
 hero:
   subtitle: 無料・オープンソースで、幅広いOSに対応する台湾語入力ツール
   try_web: ブラウザで試す
@@ -27,7 +28,6 @@ hero:
   other_systems: 他のOS
   # Kodama's row of links under the download details.
   links:
-    install: "インストール方法"
     keys: "ショートカット"
     settings: "キーボード設定"
     appearance: "外観設定"
@@ -111,7 +111,7 @@ keys:
 settings:
   note: "パソコン版の設定を、アプリのページ順に並べています。モバイル版は項目が少し異なります。"
   name: "設定"
-  options: "選択肢と説明"
+  options: "説明"
   groups:
     - id: settings
       title: "キーボード設定"

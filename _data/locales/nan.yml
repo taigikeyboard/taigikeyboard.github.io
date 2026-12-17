@@ -16,6 +16,7 @@ nav_labels:
   code_signing: 程式碼簽章政策
   translate: 翻譯校對
   layout: 分享齒盤
+  settings: 齒盤設定
 hero:
   subtitle: 免費、開源、跨裝置 ê 台灣話拍字家私
   try_web: 免安裝，先試拍看覓
@@ -27,7 +28,6 @@ hero:
   other_systems: 其他系統
   # Kodama's row of links under the download details.
   links:
-    install: "安裝說明"
     keys: "快速齒"
     settings: "齒盤設定"
     appearance: "外觀設定"
@@ -111,7 +111,7 @@ keys:
 settings:
   note: "遮是電腦版 ê 設定，照 App 內底 ê 頁面排。手機版 ê 項目小可無仝。"
   name: "設定"
-  options: "選項佮用途"
+  options: "說明"
   groups:
     - id: settings
       title: "齒盤設定"

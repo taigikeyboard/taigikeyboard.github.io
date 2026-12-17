@@ -190,7 +190,8 @@ html {
 	outline-offset: 2px;
 }
 
-@media (max-width: 1100px) {
+// Where the longest menus (English, Japanese) stop fitting beside the brand.
+@media (max-width: 1180px) {
 	// :root, not html: the landing sheet sets --navbar-height on :root, which
 	// would otherwise outrank this.
 	:root {

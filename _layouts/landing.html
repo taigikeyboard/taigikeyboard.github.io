@@ -176,7 +176,7 @@ when their own data file names the same release too (no Arch arm64).
 					<a class="hero-try" href="{{ site.web_link }}" target="_blank" rel="noopener noreferrer" data-hero-try>{{ translation.hero.try_web }}<svg class="hero-download-external" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
 				</div>
 				<p class="hero-details" data-hero-details hidden><span data-hero-details-text></span> · <a class="hero-other" href="#download">{{ translation.hero.other_systems }}<span aria-hidden="true"> ↓</span></a></p>
-				<p class="hero-links"><a href="#install">{{ translation.hero.links.install }}</a><a href="#keys">{{ translation.hero.links.keys }}</a><a href="#settings">{{ translation.hero.links.settings }}</a><a href="#appearance">{{ translation.hero.links.appearance }}</a><a href="#dictionaries">{{ translation.hero.links.dictionaries }}</a><a href="#custom-dictionary">{{ translation.hero.links.custom_dictionary }}</a><a href="#learning-records">{{ translation.hero.links.learning_records }}</a></p>
+				<p class="hero-links"><a href="#install">{{ translation.nav_labels.install }}</a><a href="#keys">{{ translation.hero.links.keys }}</a><a href="#settings">{{ translation.hero.links.settings }}</a><a href="#appearance">{{ translation.hero.links.appearance }}</a><a href="#dictionaries">{{ translation.hero.links.dictionaries }}</a><a href="#custom-dictionary">{{ translation.hero.links.custom_dictionary }}</a><a href="#learning-records">{{ translation.hero.links.learning_records }}</a></p>
 			</div>
 			{% include demo-figure.html video=site.data.demo_videos.first preload="metadata" %}
 		</section>
@@ -262,25 +262,6 @@ when their own data file names the same release too (no Arch arm64).
 						{% include download-row.html href="https://nightly.taigikeyboard.tw/TaigiKeyboard-nightly-extension.zip" icon="extension-logo.svg" name=translation.ui.browser_extension meta="Chrome 120+" version="latest" %}
 					</ul>
 				</div>
-
-				<div id="projects" class="download-group">
-					<h3 class="download-group-title">{{ translation.nav_labels.projects }}</h3>
-					<ul class="download-list">
-						{% for project in site.side_projects %}
-						{% assign item = translation.projects[project.id] %}
-						{% include download-row.html href=project.link icon=project.icon name=item.name meta=item.note external=true %}
-						{% endfor %}
-					</ul>
-				</div>
-			</div>
-		</section>
-
-		<section id="about">
-			<h2 class="section-title">{{ translation.about.title }}</h2>
-			<div class="prose">
-				{% for paragraph in translation.about.paragraphs %}
-				<p>{{ paragraph }}</p>
-				{% endfor %}
 			</div>
 		</section>
 
@@ -455,6 +436,15 @@ when their own data file names the same release too (no Arch arm64).
 			</div>
 		</section>
 		{% endif %}
+		<section id="about">
+			<h2 class="section-title">{{ translation.about.title }}</h2>
+			<div class="prose">
+				{% for paragraph in translation.about.paragraphs %}
+				<p>{{ paragraph }}</p>
+				{% endfor %}
+			</div>
+		</section>
+
 		<section id="sponsor" class="sponsor-section">
 			<h2 class="section-title">{{ translation.nav_labels.sponsor }}</h2>
 			<div class="prose">
@@ -480,6 +470,18 @@ when their own data file names the same release too (no Arch arm64).
 					</div>
 				</div>
 			</details>
+		</section>
+
+		<section id="projects">
+			<h2 class="section-title">{{ translation.nav_labels.projects }}</h2>
+			<div class="download-center">
+				<ul class="download-list">
+					{% for project in site.side_projects %}
+					{% assign item = translation.projects[project.id] %}
+					{% include download-row.html href=project.link icon=project.icon name=item.name meta=item.note external=true %}
+					{% endfor %}
+				</ul>
+			</div>
 		</section>
 
 		<section id="issues" class="issues-section">
