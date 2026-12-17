@@ -65,7 +65,7 @@ demo:
       title: "完整支援方音符號"
       description: "袂曉羅馬字嘛無要緊，閣有方音符號會使拍。"
     web-look:
-      title: "候選視窗照你 ê 意思"
+      title: "自由調整色水、選字窗"
       description: "色水佮顯示方式攏會當調，候選詞嘛會當展開來揀。"
     web-pairing:
       title: "漢羅對應"

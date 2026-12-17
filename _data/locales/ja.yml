@@ -65,7 +65,7 @@ demo:
       title: "方音符号を完全サポート"
       description: "ローマ字がわからなくても、方音符号で入力できます。"
     web-look:
-      title: "候補ウィンドウを自分好みに"
+      title: "色も候補ウィンドウも自由に調整"
       description: "色や表示方法を変えられ、候補を展開して選ぶこともできます。"
     web-pairing:
       title: "漢字とローマ字の対応"
