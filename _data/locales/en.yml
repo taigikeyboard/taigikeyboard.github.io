@@ -66,7 +66,7 @@ demo:
       description: "Don't know romanization? You can type with Phonetic Symbols instead."
     web-look:
       title: "Customize the colours and candidate window"
-      description: "List candidates horizontally or vertically, and expand the window to see more."
+      description: "Plenty of keyboard settings let you create the look you like."
     web-pairing:
       title: "Hanji–Romanization Pairing"
       description: "Each candidate shows both scripts; what you type becomes Han characters."
