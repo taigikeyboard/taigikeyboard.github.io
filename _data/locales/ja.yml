@@ -78,7 +78,7 @@ demo:
       description: "候補はローマ字だけ。全文をローマ字で書けます。"
   modes:
     title: "3つの表示方法"
-    description: "候補の並べ方も、漢字で書くかローマ字で書くかも、自由に選べます。"
+    description: "3つの表示方法から、自分の入力スタイルに合わせて選べます。"
 
 # The desktop Shortcuts pane's wording (taigikeyboard strings/generated.rs);
 # the keys themselves are _data/shortcuts.yml.

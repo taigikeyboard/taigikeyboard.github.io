@@ -78,7 +78,7 @@ demo:
       description: "Only romanization is listed, for writing entirely in romanization."
   modes:
     title: "Three display modes"
-    description: "Choose how candidates are listed, and whether you write Han characters, romanization, or both."
+    description: "The keyboard offers three display modes; pick the one that suits how you type."
 
 # The desktop Shortcuts pane's wording (taigikeyboard strings/generated.rs);
 # the keys themselves are _data/shortcuts.yml.
