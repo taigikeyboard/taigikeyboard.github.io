@@ -1,0 +1,32 @@
+# The desktop Shortcuts pane's rows and shipped keys, in its order: taigikeyboard
+# windows/crates/taigi-windows-settings/src/winui/pages/shortcuts.rs (blocks),
+# desktop/crates/taigi-desktop-core/src/keys/action.rs (composing defaults),
+# keys/shortcut_actions.rs and macOS ShortcutActions.swift (global defaults),
+# keys/shortcut_labels.rs (fixed rows). ↩ carries U+FE0E so it draws as text,
+# not an emoji. Labels live in the locales' keys.actions.
+- group: candidate_selection
+  rows:
+  - {id: next_candidate, mac: ["⇥"], pc: ["Tab"]}
+  - {id: previous_candidate, mac: ["⇧⇥"], pc: ["Shift+Tab"]}
+  - {id: page_next, mac: ["]"], pc: ["]"]}
+  - {id: page_previous, mac: ["["], pc: ["["]}
+  - {id: move_caret, mac: ["⌥←", "⌥→", "⌥↑", "⌥↓", "↖", "↘"], pc: ["Ctrl+←", "Ctrl+→", "Ctrl+↑", "Ctrl+↓", "Home", "End"]}
+- group: output
+  rows:
+  - {id: confirm, mac: ["↩︎", "Space"], pc: ["Enter", "Space"]}
+  - {id: commit_literal, mac: ["⇧↩︎"], pc: ["Shift+Enter"]}
+  - {id: commit_alternate, mac: ["⇧ + q w d f z x v y ;"], pc: ["Shift + q w d f z x v y ;"]}
+- group: romanization
+  rows:
+  - {id: toggle_romanization, mac: ["⌃⌘C"], pc: ["Ctrl+Alt+C"]}
+  - {id: toggle_translate_swapped, mac: ["`"], pc: ["`"]}
+  - {id: cycle_display, mac: ["⌃⌘H"], pc: ["Ctrl+Alt+H"]}
+- group: tps
+  rows:
+  - {id: toggle_tps, mac: ["⌃⌘P"], pc: ["Ctrl+Alt+P"]}
+  - {id: show_tps_keyboard, mac: ["⌃⌘J"], pc: ["Ctrl+Alt+J"]}
+- group: other
+  rows:
+  - {id: symbol_picker, mac: ["⌃⌘,"], pc: ["Ctrl+Alt+,"]}
+  - {id: telex_guide, mac: ["⌃⌘/"], pc: ["Ctrl+Alt+/"]}
+  - {id: open_settings, mac: ["⌃⌘S"], pc: ["Ctrl+Alt+S"]}

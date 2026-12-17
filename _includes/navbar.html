@@ -1,19 +1,20 @@
 <nav class="navbar">
 	<div class="navbar-container">
-		<a href="{{ home_path | relative_url }}" class="navbar-brand" aria-label="{{ translation.app_name }}">
+		<a href="{{ home_path | relative_url }}" class="navbar-brand" aria-label="{{ translation.brand_name }}">
 			<picture>
 				<source srcset="{{ '/assets/icon/180.webp' | relative_url }}" type="image/webp">
 				<img src="{{ '/assets/icon/180.png' | relative_url }}" alt="" width="180" height="180">
 			</picture>
-			<span>{{ translation.app_name }}</span>
+			<span>{{ translation.brand_name }}</span>
 		</a>
 		<ul class="navbar-menu" id="navbar-links">
 			<li><a href="{{ home_path | relative_url }}#download">{{ translation.nav_labels.download }}</a></li>
-			<li><a href="{{ home_path | relative_url }}#about">{{ translation.nav_labels.about }}</a></li>
 			<li><a href="{{ home_path | relative_url }}#install">{{ translation.nav_labels.install }}</a></li>
+			<li><a href="{{ home_path | relative_url }}#settings">{{ translation.nav_labels.settings }}</a></li>
 			{% if site.enable_features %}
 			<li><a href="{{ home_path | relative_url }}#features">{{ translation.nav_labels.features }}</a></li>
 			{% endif %}
+			<li><a href="{{ home_path | relative_url }}#about">{{ translation.nav_labels.about }}</a></li>
 			<li><a href="{{ home_path | relative_url }}#sponsor">{{ translation.nav_labels.sponsor }}</a></li>
 			<li><a href="{{ home_path | relative_url }}#issues">{{ translation.nav_labels.issues }}</a></li>
 			<li><a href="{{ home_path | append: 'translate/' | relative_url }}">{{ translation.nav_labels.translate }}</a></li>

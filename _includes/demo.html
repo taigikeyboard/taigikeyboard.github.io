@@ -1,0 +1,21 @@
+{% comment %}The first demo video sits in the hero; the rest follow it here in _data/demo_videos.yml order, the display modes sharing one row.{% endcomment %}
+{% assign demo_modes = site.data.demo_videos | where: "group", "modes" %}
+<section id="demo" aria-label="{{ translation.demo.title | escape }}">
+	<div class="demo-list">
+		{% for video in site.data.demo_videos offset: 1 %}
+		{% if video.group != "modes" %}
+		{% include demo-figure.html video=video %}
+		{% elsif video.id == demo_modes.first.id %}
+		<div class="demo-modes">
+			<h2 class="demo-title">{{ translation.demo.modes.title }}</h2>
+			<p class="demo-description">{{ translation.demo.modes.description }}</p>
+			<div class="demo-modes-row">
+				{% for mode in demo_modes %}
+				{% include demo-figure.html video=mode %}
+				{% endfor %}
+			</div>
+		</div>
+		{% endif %}
+		{% endfor %}
+	</div>
+</section>

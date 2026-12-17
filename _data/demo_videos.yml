@@ -1,0 +1,35 @@
+# Demo videos in page order; each id names assets/demo/<id>.mp4 and its poster
+# (<id>.jpg, served as the generated .webp), with the video's pixel size. A
+# portrait video is shown as a phone recording. Captions live in each locale's
+# demo.videos.<id>. Entries with `group: modes` share one row: the three
+# candidate display modes typing the same passage.
+#
+# web-tl, web-poj, web-tps, web-look, web-pairing, web-mixed, web-roman: node tools/record-web-demo.mjs
+# android: tools/encode-demo.sh android.mp4 android 0.2 600
+- id: web-tl
+  width: 1440
+  height: 810
+- id: web-poj
+  width: 1440
+  height: 810
+- id: web-tps
+  width: 1440
+  height: 1320
+- id: web-look
+  width: 1440
+  height: 810
+- id: web-pairing
+  width: 920
+  height: 900
+  group: modes
+- id: web-mixed
+  width: 920
+  height: 900
+  group: modes
+- id: web-roman
+  width: 920
+  height: 900
+  group: modes
+- id: android
+  width: 600
+  height: 1270
