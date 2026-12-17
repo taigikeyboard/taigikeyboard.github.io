@@ -30,6 +30,7 @@ hero:
     install: "安裝說明"
     keys: "快速齒"
     settings: "齒盤設定"
+    appearance: "外觀設定"
   # The line under the download button once it knows the visitor's system: what
   # the download needs.
   details:
@@ -101,14 +102,16 @@ keys:
     open_settings: "拍開設定選單"
 # Every setting in the desktop Settings window, by its pages, under the app's own
 # names (taigikeyboard i18n/settings.json, desktop.json, dictionary.json,
-# common.json); the Shortcuts page is `keys` above. A platform is named
-# where a setting is not on all three.
+# common.json); the Shortcuts page is `keys` above. The
+# General and Appearance pages carry fuller titles, to stand alone here. A
+# platform is named where a setting is not on all three.
 settings:
   note: "遮是電腦版 ê 設定，照 App 內底 ê 頁面排。手機版 ê 項目小可無仝。"
   name: "設定"
   options: "選項佮用途"
   groups:
-    - title: "一般"
+    - id: settings
+      title: "齒盤設定"
       rows:
         - {name: "輸入文字", options: "台羅、白話字、方音符號"}
         - {name: "齒盤佈局", options: "QWERTY、Dvorak、Colemak（macOS、Windows）"}
@@ -127,7 +130,8 @@ settings:
         - {name: "自動插入空白", options: "送出羅馬字了後自動加空白"}
         - {name: "介面語言", options: "自動、漢字、English、日本語、Tâi-lô、Pe̍h-ōe-jī"}
         - {name: "版本佮更新", options: "看這馬 ê 版本，有新版就更新"}
-    - title: "外觀"
+    - id: appearance
+      title: "外觀設定"
       rows:
         - {name: "選字窗排列", options: "水平、徛直、水平展開、徛直展開"}
         - {name: "候選詞顯示", options: "漢羅對應、漢羅濫、全羅馬字"}
@@ -139,7 +143,8 @@ settings:
         - {name: "色水設定", options: "文字、底色佮候選詞 ê 色水家己調；Linux 閣有現成 ê 色彩主題（macOS、Linux）"}
         - {name: "半透明底色", options: "選字窗 ê 底色半透明（macOS）"}
         - {name: "淺色佮深色", options: "自動、淺色、深色（Windows）"}
-    - title: "辭典管理"
+    - id: dictionaries
+      title: "辭典管理"
       rows:
         - {name: "教育部臺灣台語常用詞辭典", options: "閣會當分開揀又唸作、姓名附錄，佮鹿港、三峽、臺北、宜蘭、臺南、高雄、金門、馬公、新竹、臺中 10 个所在 ê 腔口"}
         - {name: "公視台語台台語新詞辭庫", options: "新詞 ê 台語講法"}
@@ -154,19 +159,22 @@ settings:
         - {name: "腔口差", options: "補充各地 ê 腔口差"}
         - {name: "漢羅合用建議用字", options: "李江却台語文教基金會 ê 建議用字"}
         - {name: "詞庫增補檔案", options: "人名、行政區、數字、時間等補充詞"}
-    - title: "自訂詞庫"
+    - id: custom-dictionary
+      title: "自訂詞庫"
       rows:
         - {name: "啟用自訂詞庫", options: "家己加 ê 詞會出現佇候選詞內底"}
         - {name: "管理自訂詞", options: "加入、編輯、揣字、刪除"}
         - {name: "匯入佮匯出", options: "用 CSV 檔案"}
-    - title: "學習紀錄"
+    - id: learning-records
+      title: "學習紀錄"
       rows:
         - {name: "詞頻紀錄", options: "看你定定拍 ê 詞，會當改數量、刪除"}
         - {name: "詞句紀錄", options: "看學著 ê 詞句，會當加入自訂詞庫"}
         - {name: "排序", options: "上捷用、最近用"}
         - {name: "備份復原", options: "自訂詞庫佮學習紀錄做一擺匯出、匯入"}
         - {name: "刪除學習紀錄", options: "全部清掉，重新學"}
-    - title: "字型管理"
+    - id: fonts
+      title: "字型管理"
       rows:
         - {name: "漢字字型", options: "系統、粉圓、芫荽、源樣明體、源樣烏體，抑是電腦內底 ê 字型"}
         - {name: "羅馬字字型", options: "會當佮漢字仝款，抑是另外揀"}

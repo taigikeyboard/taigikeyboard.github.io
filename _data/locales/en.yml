@@ -29,7 +29,8 @@ hero:
   links:
     install: "Install guide"
     keys: "Shortcuts"
-    settings: "Settings"
+    settings: "Keyboard settings"
+    appearance: "Appearance settings"
   # The line under the download button once it knows the visitor's system: what
   # the download needs.
   details:
@@ -101,14 +102,16 @@ keys:
     open_settings: "Open Settings Menu"
 # Every setting in the desktop Settings window, by its pages, under the app's own
 # names (taigikeyboard i18n/settings.json, desktop.json, dictionary.json,
-# common.json); the Shortcuts page is `keys` above. A platform is named
-# where a setting is not on all three.
+# common.json); the Shortcuts page is `keys` above. The
+# General and Appearance pages carry fuller titles, to stand alone here. A
+# platform is named where a setting is not on all three.
 settings:
   note: "The desktop settings, page by page as in the app. The mobile apps differ slightly."
   name: "Setting"
   options: "Options and what it does"
   groups:
-    - title: "General"
+    - id: settings
+      title: "Keyboard settings"
       rows:
         - {name: "Input Script", options: "Tâi-lô, Pe̍h-ōe-jī, Phonetic Symbols"}
         - {name: "Keyboard Layout", options: "QWERTY, Dvorak, Colemak (macOS, Windows)"}
@@ -127,7 +130,8 @@ settings:
         - {name: "Auto-Space", options: "Adds a space after romanization"}
         - {name: "Display Language", options: "Automatic, 漢字, English, 日本語, Tâi-lô, Pe̍h-ōe-jī"}
         - {name: "Version and updates", options: "Shows your version, and updates it when a new one is out"}
-    - title: "Appearance"
+    - id: appearance
+      title: "Appearance settings"
       rows:
         - {name: "Candidate Window Layout", options: "Horizontal, Vertical, Horizontal Expandable, Vertical Expandable"}
         - {name: "Candidate Display", options: "Hanji–Romanization Pairing, Hanji with Romanization, Romanization Only"}
@@ -139,7 +143,8 @@ settings:
         - {name: "Colors", options: "Your own text, background and highlight colours; Linux also has ready-made themes (macOS, Linux)"}
         - {name: "Translucent Background", options: "Makes the window's background translucent (macOS)"}
         - {name: "Light and dark", options: "Automatic, Light, Dark (Windows)"}
-    - title: "Manage Dictionaries"
+    - id: dictionaries
+      title: "Manage Dictionaries"
       rows:
         - {name: "MOE Dictionary of Common Taiwanese Words", options: "Alternative readings, the surname appendix and ten regional accents can each be switched: Lukang, Sansia, Taipei, Yilan, Tainan, Kaohsiung, Kinmen, Makung, Hsinchu, Taichung"}
         - {name: "PTS Taigi New-Word Lexicon", options: "Taigi terms for new words"}
@@ -154,19 +159,22 @@ settings:
         - {name: "Accent Variations", options: "More regional accent differences"}
         - {name: "Han-Lo Recommended Characters", options: "Suggested by the Lí Kang-Khioh Taigi foundation"}
         - {name: "Supplementary Word List", options: "Extra words: names, places, numbers, times and more"}
-    - title: "Custom Dictionary"
+    - id: custom-dictionary
+      title: "Custom Dictionary"
       rows:
         - {name: "Enable Custom Dictionary", options: "Words you add appear among the candidates"}
         - {name: "Your words", options: "Add, edit, search and delete"}
         - {name: "Import / Export", options: "As a CSV file"}
-    - title: "Learning Records"
+    - id: learning-records
+      title: "Learning Records"
       rows:
         - {name: "Word Frequency", options: "Words you type often; edit their counts or delete them"}
         - {name: "Phrases", options: "Phrases it has learned; add them to your Custom Dictionary"}
         - {name: "Sort By", options: "Most Used, Most Recent"}
         - {name: "Backup and Restore", options: "Export or import your words and records all at once"}
         - {name: "Delete Learning Records", options: "Clears everything learned so far"}
-    - title: "Manage Fonts"
+    - id: fonts
+      title: "Manage Fonts"
       rows:
         - {name: "Hanji Font", options: "System, Open Huninn, Iansui, GenYoMin, GenYoGothic, or any font on your computer"}
         - {name: "Romanization Font", options: "Same as Hanji, or one of its own"}

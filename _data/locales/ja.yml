@@ -30,6 +30,7 @@ hero:
     install: "インストール方法"
     keys: "ショートカット"
     settings: "キーボード設定"
+    appearance: "外観設定"
   # The line under the download button once it knows the visitor's system: what
   # the download needs.
   details:
@@ -101,14 +102,16 @@ keys:
     open_settings: "設定メニューを開く"
 # Every setting in the desktop Settings window, by its pages, under the app's own
 # names (taigikeyboard i18n/settings.json, desktop.json, dictionary.json,
-# common.json); the Shortcuts page is `keys` above. A platform is named
-# where a setting is not on all three.
+# common.json); the Shortcuts page is `keys` above. The
+# General and Appearance pages carry fuller titles, to stand alone here. A
+# platform is named where a setting is not on all three.
 settings:
   note: "パソコン版の設定を、アプリのページ順に並べています。モバイル版は項目が少し異なります。"
   name: "設定"
   options: "選択肢と説明"
   groups:
-    - title: "一般"
+    - id: settings
+      title: "キーボード設定"
       rows:
         - {name: "入力文字", options: "台羅、白話字、方音符号"}
         - {name: "キーボード配列", options: "QWERTY、Dvorak、Colemak（macOS、Windows）"}
@@ -127,7 +130,8 @@ settings:
         - {name: "自動スペース", options: "ローマ字の確定後に自動でスペースを入れます"}
         - {name: "表示言語", options: "自動、漢字、English、日本語、Tâi-lô、Pe̍h-ōe-jī"}
         - {name: "バージョンと更新", options: "現在のバージョンを確認し、新しい版があれば更新できます"}
-    - title: "外観"
+    - id: appearance
+      title: "外観設定"
       rows:
         - {name: "候補ウィンドウの配置", options: "水平、垂直、水平展開式、垂直展開式"}
         - {name: "候補の表示", options: "漢字とローマ字の対応、漢字＋ローマ字、ローマ字のみ"}
@@ -139,7 +143,8 @@ settings:
         - {name: "色の設定", options: "文字・背景・選択中の候補の色を変更。Linux には配色テーマもあります（macOS、Linux）"}
         - {name: "半透明の背景", options: "ウィンドウの背景を半透明にします（macOS）"}
         - {name: "ライトとダーク", options: "自動、ライト、ダーク（Windows）"}
-    - title: "辞書の管理"
+    - id: dictionaries
+      title: "辞書の管理"
       rows:
         - {name: "教育部 台湾語常用語辞典", options: "別の読み方、姓名付録、10地域の発音（鹿港、三峡、台北、宜蘭、台南、高雄、金門、馬公、新竹、台中）も個別に選べます"}
         - {name: "公視台語台 台湾語新語辞書", options: "新語の台湾語での言い方"}
@@ -154,19 +159,22 @@ settings:
         - {name: "アクセント差", options: "各地の発音の違いを補足"}
         - {name: "漢羅併用 推奨用字", options: "李江却台語文教基金会の推奨用字"}
         - {name: "補足単語リスト", options: "人名、行政区、数字、時刻などの補足語"}
-    - title: "カスタム辞書"
+    - id: custom-dictionary
+      title: "カスタム辞書"
       rows:
         - {name: "カスタム辞書を有効にする", options: "追加した単語が候補に表示されます"}
         - {name: "単語の管理", options: "追加、編集、検索、削除"}
         - {name: "インポート / エクスポート", options: "CSV ファイルで読み書き"}
-    - title: "学習記録"
+    - id: learning-records
+      title: "学習記録"
       rows:
         - {name: "単語頻度", options: "よく使う単語。回数の編集や削除ができます"}
         - {name: "フレーズ", options: "学習したフレーズ。カスタム辞書に追加できます"}
         - {name: "並び順", options: "よく使う順、最近使った順"}
         - {name: "バックアップと復元", options: "カスタム辞書と学習記録を一括で書き出し・読み込み"}
         - {name: "学習記録を削除", options: "学習した内容をすべて消去します"}
-    - title: "フォント管理"
+    - id: fonts
+      title: "フォント管理"
       rows:
         - {name: "漢字のフォント", options: "システム、Open Huninn、Iansui、GenYoMin、GenYoGothic、またはパソコン内のフォント"}
         - {name: "ローマ字のフォント", options: "漢字と同じ、または別のフォント"}
