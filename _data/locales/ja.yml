@@ -69,7 +69,7 @@ demo:
       description: "豊富なキーボード設定で、好みの外観に調整できます。"
     web-pairing:
       title: "漢字とローマ字の対応"
-      description: "漢字とローマ字を並べて表示し、漢字で入力します。"
+      description: "漢字とローマ字が並び、見比べやすい表示です。"
     web-mixed:
       title: "漢字＋ローマ字"
       description: "漢字とローマ字を別々の候補から選べ、漢羅混じり文に便利です。"
