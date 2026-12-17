@@ -31,6 +31,9 @@ hero:
     keys: "ショートカット"
     settings: "キーボード設定"
     appearance: "外観設定"
+    dictionaries: "辞書の管理"
+    custom_dictionary: "カスタム辞書"
+    learning_records: "学習記録"
   # The line under the download button once it knows the visitor's system: what
   # the download needs.
   details:

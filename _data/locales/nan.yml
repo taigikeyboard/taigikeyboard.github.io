@@ -31,6 +31,9 @@ hero:
     keys: "快速齒"
     settings: "齒盤設定"
     appearance: "外觀設定"
+    dictionaries: "辭典管理"
+    custom_dictionary: "自訂詞庫"
+    learning_records: "學習紀錄"
   # The line under the download button once it knows the visitor's system: what
   # the download needs.
   details:

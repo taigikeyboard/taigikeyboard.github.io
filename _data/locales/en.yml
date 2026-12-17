@@ -31,6 +31,9 @@ hero:
     keys: "Shortcuts"
     settings: "Keyboard settings"
     appearance: "Appearance settings"
+    dictionaries: "Manage Dictionaries"
+    custom_dictionary: "Custom Dictionary"
+    learning_records: "Learning Records"
   # The line under the download button once it knows the visitor's system: what
   # the download needs.
   details:
