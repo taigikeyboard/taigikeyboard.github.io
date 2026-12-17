@@ -72,7 +72,7 @@ demo:
       description: "漢字とローマ字が並び、見比べやすい表示です。"
     web-mixed:
       title: "漢字＋ローマ字"
-      description: "漢字とローマ字を別々の候補から選べ、漢羅混じり文に便利です。"
+      description: "漢字とローマ字の候補が一緒に並び、漢羅混じり文に慣れた人に向いています。"
     web-roman:
       title: "ローマ字のみ"
       description: "候補はローマ字だけ。全文をローマ字で書けます。"

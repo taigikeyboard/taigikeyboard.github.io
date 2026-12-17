@@ -72,7 +72,7 @@ demo:
       description: "Han characters and romanization sit side by side, easy to compare."
     web-mixed:
       title: "Hanji with Romanization"
-      description: "Han characters and romanization are separate candidates, handy for mixed writing."
+      description: "Han characters and romanization share one list, for experienced writers who mix the two."
     web-roman:
       title: "Romanization Only"
       description: "Only romanization is listed, for writing entirely in romanization."
