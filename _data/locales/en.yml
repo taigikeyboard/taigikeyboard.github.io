@@ -69,7 +69,7 @@ demo:
       description: "Plenty of keyboard settings let you create the look you like."
     web-pairing:
       title: "Hanji–Romanization Pairing"
-      description: "Han characters and romanization sit side by side, easy to read together."
+      description: "Han characters and romanization sit side by side, easy to compare."
     web-mixed:
       title: "Hanji with Romanization"
       description: "Han characters and romanization are separate candidates, handy for mixed writing."
