@@ -77,7 +77,7 @@ demo:
       title: "ローマ字のみ"
       description: "候補はローマ字だけ。全文をローマ字で書けます。"
   modes:
-    title: "同じ文章を、3つの表示方法で"
+    title: "3つの表示方法"
     description: "候補の並べ方も、漢字で書くかローマ字で書くかも、自由に選べます。"
 
 # The desktop Shortcuts pane's wording (taigikeyboard strings/generated.rs);

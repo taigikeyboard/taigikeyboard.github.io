@@ -77,7 +77,7 @@ demo:
       title: "Romanization Only"
       description: "Only romanization is listed, for writing entirely in romanization."
   modes:
-    title: "One passage, three display modes"
+    title: "Three display modes"
     description: "Choose how candidates are listed, and whether you write Han characters, romanization, or both."
 
 # The desktop Shortcuts pane's wording (taigikeyboard strings/generated.rs);

@@ -77,7 +77,7 @@ demo:
       title: "全羅"
       description: "干焦出現羅馬字，規篇攏用羅馬字寫。"
   modes:
-    title: "仝一段文，三種顯示方式"
+    title: "三種顯示方式"
     description: "候選詞欲按怎排、拍出來是漢字抑是羅馬字，攏由你決定。"
 
 # The desktop Shortcuts pane's wording (taigikeyboard strings/generated.rs);
