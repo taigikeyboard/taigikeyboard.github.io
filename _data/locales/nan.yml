@@ -69,7 +69,7 @@ demo:
       description: "齒盤設定濟，自由調整你佮意 ê 外觀。"
     web-pairing:
       title: "漢羅對應"
-      description: "漢字、羅馬字並排，方便對照看。"
+      description: "漢字、羅馬字並排，方便做伙看。"
     web-mixed:
       title: "漢羅濫"
       description: "漢字佮羅馬字分開揀，漢羅文上利便。"
