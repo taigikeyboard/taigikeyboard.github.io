@@ -75,7 +75,7 @@ demo:
       description: "漢字、羅馬字做伙排，適合拍漢羅濫 ê 熟手。"
     web-roman:
       title: "全羅馬字"
-      description: "干焦出現羅馬字，規篇攏用羅馬字寫。"
+      description: "干焦出現羅馬字，無任何漢字，適合全羅使用者。"
   modes:
     title: "三種顯示方式"
     description: "齒盤提供三種顯示方式，依照你 ê 拍字習慣揀。"

@@ -75,7 +75,7 @@ demo:
       description: "Han characters and romanization share one list, for experienced writers who mix the two."
     web-roman:
       title: "Romanization Only"
-      description: "Only romanization is listed, for writing entirely in romanization."
+      description: "Only romanization is listed, with no Han characters, for those who write entirely in romanization."
   modes:
     title: "Three display modes"
     description: "The keyboard offers three display modes; pick the one that suits how you type."
