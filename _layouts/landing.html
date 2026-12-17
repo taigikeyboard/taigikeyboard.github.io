@@ -1,5 +1,4 @@
 {%- include locale.html -%}
-{%- assign signing_policy_url = '/codesigning.html' | relative_url -%}
 {%- comment -%}
 The release flow writes _data/macos_release.json the moment a package is
 published — a throwaway test publish included — so that file cannot be what
@@ -296,12 +295,12 @@ when their own data file names the same release too (no Arch arm64).
 							<div class="install-screenshots">
 								{% for screenshot in site.data.install_screenshots[step.screenshots][screenshot_locale] %}
 								<a class="install-screenshot" href="{{ '/assets/' | append: screenshot.path | relative_url }}">
-									{% if screenshot.crop %}<span class="install-image-crop" style="--crop-x: {{ screenshot.crop.x }}; --crop-y: {{ screenshot.crop.y }}; --crop-width: {{ screenshot.crop.width }}; --crop-height: {{ screenshot.crop.height }}; --image-width: {{ screenshot.width }}">{% endif %}
+									<span class="install-frame{% if screenshot.crop %} is-cropped{% endif %}" style="--image-width: {{ screenshot.width }}; --image-height: {{ screenshot.height }}{% if screenshot.crop %}; --crop-x: {{ screenshot.crop.x }}; --crop-y: {{ screenshot.crop.y }}; --crop-width: {{ screenshot.crop.width }}{% endif %}">
 									<picture>
 										<source srcset="{{ '/assets/' | append: screenshot.path | replace: '.png', '.webp' | relative_url }}" type="image/webp">
 										<img src="{{ '/assets/' | append: screenshot.path | relative_url }}" alt="{{ screenshot.alt | escape }}" width="{{ screenshot.width }}" height="{{ screenshot.height }}" loading="lazy" decoding="async">
 									</picture>
-									{% if screenshot.crop %}</span>{% endif %}
+									</span>
 								</a>
 								{% endfor %}
 							</div>
@@ -330,9 +329,6 @@ when their own data file names the same release too (no Arch arm64).
 							<button type="button" data-install-next aria-label="{{ translation.install.next }}" title="{{ translation.install.next }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6" /></svg></button>
 						</div>
 					</div>
-					{% endif %}
-					{% if platform.id == 'windows' and translation.install.signing_note_html %}
-					<p class="install-signing-note">{{ translation.install.signing_note_html | replace: '/codesigning.html', signing_policy_url }}</p>
 					{% endif %}
 				</div>
 				{% endif %}

@@ -268,10 +268,6 @@ install:
     - description: Select TaigiKeyboard, click the left arrow, then Apply. Control + Alt
         + S opens keyboard settings.
       screenshots: linux-add
-  signing_note_html: >-
-    Windows releases are currently unsigned. <a href="/codesigning.html">Code signing policy</a>
-    <br>Signing: <a href="https://about.signpath.io" rel="noopener">SignPath.io</a> ·
-    Certificate: <a href="https://signpath.org" rel="noopener">SignPath Foundation</a>
 sponsor:
   action: Support the project
   choose_method: Choose how to support

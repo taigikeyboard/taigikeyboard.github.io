@@ -94,7 +94,7 @@ body {
 	white-space: pre-wrap;
 }
 
-:is(.policy-content, .prose, .install-steps, .install-signing-note,
+:is(.policy-content, .prose, .install-steps,
 	.feature-card-content, .issues-section) a[href]:not(.social-links a) {
 	color: var(--color-secondary);
 	font-weight: 500;
@@ -801,12 +801,9 @@ main > section:nth-of-type(even) {
 }
 
 .install-screenshot {
-	--stage-height: 360px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 100%;
-	height: var(--stage-height);
+	display: block;
+	width: min(100%, 56rem);
+	margin: 0 auto;
 	border-radius: 8px;
 }
 
@@ -814,36 +811,47 @@ main > section:nth-of-type(even) {
 	display: contents;
 }
 
-.install-screenshot img {
-	display: block;
+// Every capture sits in the same 4:3 card, whatever its own size or platform.
+.install-frame {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: 8px;
+	background: var(--color-bg);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.install-frame img {
 	max-width: 100%;
 	max-height: 100%;
 	width: auto;
 	height: auto;
-	border-radius: 8px;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+	// Hides the dark corners a window capture keeps; percentages scale with the
+	// preview.
+	border-radius: calc(100% * var(--corner, 0) / var(--image-width)) / calc(100% * var(--corner, 0) / var(--image-height));
 }
 
-// Focus the preview on the relevant controls; the link retains the complete capture.
-.install-image-crop {
-	position: relative;
-	display: block;
-	width: min(100%, calc(var(--crop-width) * 1.4px), calc(var(--stage-height) * var(--crop-width) / var(--crop-height)));
-	aspect-ratio: var(--crop-width) / var(--crop-height);
-	overflow: hidden;
-	border-radius: 8px;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+// The system's own window corner radius, in capture pixels.
+#install-macos {
+	--corner: 18;
 }
 
-.install-image-crop img {
+#install-windows {
+	--corner: 8;
+}
+
+// Focus the preview on the relevant controls; the link retains the complete
+// capture. A crop gives x, y and width; its height follows from the 4:3 card.
+.install-frame.is-cropped img {
 	position: absolute;
 	left: calc(-100% * var(--crop-x) / var(--crop-width));
-	top: calc(-100% * var(--crop-y) / var(--crop-height));
+	top: calc(-100% * var(--crop-y) / (var(--crop-width) * 3 / 4));
 	width: calc(100% * var(--image-width) / var(--crop-width));
 	max-width: none;
 	max-height: none;
-	border-radius: 0;
-	box-shadow: none;
 }
 
 .install-screenshot:focus-visible {
@@ -992,10 +1000,6 @@ main > section:nth-of-type(even) {
 		grid-column: 1 / -1;
 		padding: 1.6rem;
 	}
-
-	.install-screenshot {
-		--stage-height: 240px;
-	}
 }
 
 @media print {
@@ -1024,14 +1028,6 @@ main > section:nth-of-type(even) {
 	.install-controls:not([hidden]) {
 		display: none;
 	}
-}
-
-.install-signing-note {
-	margin: 2.4rem 0 0;
-	font-size: 1.5rem;
-	line-height: 1.7;
-	opacity: 0.75;
-	text-align: center;
 }
 
 .install-step .step-number {

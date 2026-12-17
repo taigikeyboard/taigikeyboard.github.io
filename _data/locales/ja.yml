@@ -249,10 +249,6 @@ install:
       screenshots: linux-find
     - description: キーボードを選び、左矢印→「適用」を押します。Control + Alt + Sで設定を開きます。
       screenshots: linux-add
-  signing_note_html: >-
-    現在のWindows版は未署名です。<a href="/codesigning.html">コード署名ポリシー</a>
-    <br>署名サービス：<a href="https://about.signpath.io" rel="noopener">SignPath.io</a> ·
-    証明書：<a href="https://signpath.org" rel="noopener">SignPath Foundation</a>
 sponsor:
   action: 開発を支援
   choose_method: 支援方法を選ぶ
