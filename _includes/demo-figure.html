@@ -1,4 +1,4 @@
-{% comment %}One demo video with its caption: include.video is a _data/demo_videos.yml entry; include.preload defaults to none. A caption may be its title alone. An entry with panes is a settings window whose tabs can be browsed.{% endcomment %}
+{% comment %}One demo video with its caption: include.video is a _data/demo_videos.yml entry; include.preload defaults to none. A caption may be its title alone.{% endcomment %}
 {% assign demo_video = include.video %}
 {% assign demo_copy = translation.demo.videos[demo_video.id] %}
 {% assign demo_source = '/assets/demo/' | append: demo_video.id %}
@@ -9,29 +9,6 @@
 		<span class="demo-description" id="demo-{{ demo_video.id }}-description">{{ demo_copy.description }}</span>
 		{% endif %}
 	</figcaption>
-	{% if demo_video.panes %}
-	<div class="demo-panes">
-		<fieldset class="demo-pane-tabs">
-			<legend class="visually-hidden">{{ demo_copy.choose }}</legend>
-			{% for pane in demo_video.panes %}
-			<input type="radio" name="{{ demo_video.id }}" id="{{ demo_video.id }}-{{ pane }}" class="install-tab-input" {% if forloop.first %}checked{% endif %}>
-			<label for="{{ demo_video.id }}-{{ pane }}" class="install-tab">{{ demo_copy.panes[pane] }}</label>
-			{% endfor %}
-		</fieldset>
-		<div class="demo-pane-window">
-			{% for pane in demo_video.panes %}
-			<picture class="demo-pane">
-				<source srcset="{{ demo_source | append: '-' | append: pane | append: '.webp' | relative_url }}" type="image/webp">
-				<img src="{{ demo_source | append: '-' | append: pane | append: '.png' | relative_url }}" width="{{ demo_video.width }}" height="{{ demo_video.height }}" alt="{{ demo_copy.alt | replace: '%s', demo_copy.panes[pane] | escape }}" loading="lazy" decoding="async">
-			</picture>
-			{% endfor %}
-			{% comment %}The window's own sidebar works too: unnamed labels over its rows, which the tabs above already name.{% endcomment %}
-			{% for pane in demo_video.panes %}
-			<label for="{{ demo_video.id }}-{{ pane }}" class="demo-pane-hotspot demo-pane-hotspot-{{ pane }}"></label>
-			{% endfor %}
-		</div>
-	</div>
-	{% else %}
 	<div class="demo-frame {% if demo_video.height > demo_video.width %}demo-frame-phone{% else %}demo-frame-desktop{% endif %}">
 		<video class="demo-video" controls muted loop playsinline preload="{{ include.preload | default: 'none' }}"
 			width="{{ demo_video.width }}" height="{{ demo_video.height }}"
@@ -41,5 +18,4 @@
 			{{ translation.demo.fallback }}
 		</video>
 	</div>
-	{% endif %}
 </figure>

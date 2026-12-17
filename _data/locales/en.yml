@@ -29,6 +29,7 @@ hero:
   links:
     install: "Install guide"
     keys: "Shortcuts"
+    settings: "Settings"
   # The line under the download button once it knows the visitor's system: what
   # the download needs.
   details:
@@ -44,17 +45,6 @@ demo:
   videos:
     web-tl:
       title: "A typing engine designed for Taiwanese: fast, smart, smooth and natural."
-    macos-settings:
-      title: "Set it up your way"
-      description: "Choose Tâi-lô or Pe̍h-ōe-jī, how you type tones, and whether you write Han characters or romanization."
-      alt: "The %s tab of the macOS settings window."
-      choose: "Choose a settings tab"
-      panes:
-        general: "General"
-        appearance: "Appearance"
-        shortcuts: "Shortcuts"
-        dictionaries: "Dictionaries"
-        fonts: "Fonts"
     android:
       title: "Just as easy on a phone"
       description: "Candidates sit above the keyboard, Han characters and romanization side by side."
@@ -108,6 +98,36 @@ keys:
     symbol_picker: "Open Symbol Menu"
     telex_guide: "Open Telex Guide"
     open_settings: "Open Settings Menu"
+# The desktop Settings window's choices people change most, under the app's own
+# names (taigikeyboard i18n/settings.json, i18n/desktop.json). Not every switch:
+# a platform is named where an option is missing on another.
+settings:
+  title: "Keyboard settings"
+  note: "These are the desktop settings; the mobile apps differ slightly."
+  name: "Setting"
+  options: "What you can choose"
+  groups:
+    - title: "Typing"
+      rows:
+        - {name: "Input Script", options: "Tâi-lô, Pe̍h-ōe-jī"}
+        - {name: "Tone Keys", options: "Numeric Tones, Telex"}
+        - {name: "Type ts / ch with c", options: "On, off"}
+        - {name: "Keyboard Layout", options: "QWERTY, Dvorak, Colemak (Linux follows the system)"}
+    - title: "Output"
+      rows:
+        - {name: "Output Script", options: "Hanji, Romanization"}
+        - {name: "Annotate in Brackets", options: "Hanji together with its romanization, as in 台語 (Tâi-gí)"}
+        - {name: "Syllable Separator", options: "Hyphen (tâi-uân), space (tâi uân), none (tâiuân)"}
+    - title: "Appearance"
+      rows:
+        - {name: "Candidate Window Layout", options: "Horizontal or vertical, either one expandable"}
+        - {name: "Candidate Display", options: "Hanji–Romanization Pairing, Hanji with Romanization, Romanization Only"}
+        - {name: "Text Size", options: "Larger or smaller"}
+        - {name: "Colors", options: "Your own text and background colours (macOS, Linux)"}
+    - title: "Dictionaries and fonts"
+      rows:
+        - {name: "Manage Dictionaries", options: "Which dictionaries and regional accents to use"}
+        - {name: "Fonts", options: "Open Huninn, Iansui, GenYoMin, GenYoGothic, or a system font"}
 about:
   title: About TaigiKeyboard
   paragraphs:

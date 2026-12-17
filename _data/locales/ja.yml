@@ -29,6 +29,7 @@ hero:
   links:
     install: "インストール方法"
     keys: "ショートカット"
+    settings: "キーボード設定"
   # The line under the download button once it knows the visitor's system: what
   # the download needs.
   details:
@@ -44,17 +45,6 @@ demo:
   videos:
     web-tl:
       title: "台湾語のために設計した、速く賢く、自然でなめらかな入力エンジン。"
-    macos-settings:
-      title: "入力方法を自分好みに設定"
-      description: "台羅か白話字か、声調の入力方法、漢字とローマ字のどちらで書くかを、設定画面で選べます。"
-      alt: "macOS版設定画面の「%s」タブ。"
-      choose: "設定のタブを選ぶ"
-      panes:
-        general: "一般"
-        appearance: "外観"
-        shortcuts: "ショートカット"
-        dictionaries: "辞書の管理"
-        fonts: "フォント管理"
     android:
       title: "スマートフォンでも同じように"
       description: "キーボードの上に候補が並び、漢字とローマ字を一緒に確認できます。"
@@ -108,6 +98,36 @@ keys:
     symbol_picker: "記号メニューを開く"
     telex_guide: "Telex の説明を開く"
     open_settings: "設定メニューを開く"
+# The desktop Settings window's choices people change most, under the app's own
+# names (taigikeyboard i18n/settings.json, i18n/desktop.json). Not every switch:
+# a platform is named where an option is missing on another.
+settings:
+  title: "キーボード設定"
+  note: "パソコン版の設定です。モバイル版は項目が少し異なります。"
+  name: "設定"
+  options: "選べる内容"
+  groups:
+    - title: "入力"
+      rows:
+        - {name: "入力文字", options: "台羅、白話字"}
+        - {name: "声調の入力方式", options: "数字で声調、Telex"}
+        - {name: "c で ts／ch を入力", options: "オン、オフ"}
+        - {name: "キーボード配列", options: "QWERTY、Dvorak、Colemak（Linuxはシステムの設定に従います）"}
+    - title: "出力"
+      rows:
+        - {name: "出力文字", options: "漢字、ローマ字"}
+        - {name: "括弧で併記", options: "漢字とローマ字を一緒に出力。例：台語 (Tâi-gí)"}
+        - {name: "音節の区切り", options: "ハイフン (tâi-uân)、スペース (tâi uân)、なし (tâiuân)"}
+    - title: "外観"
+      rows:
+        - {name: "候補ウィンドウの配置", options: "水平、垂直。どちらも展開式にできます"}
+        - {name: "候補の表示", options: "漢字とローマ字の対応、漢字＋ローマ字、ローマ字のみ"}
+        - {name: "文字の大きさ", options: "大きくも小さくもできます"}
+        - {name: "色の設定", options: "文字と背景の色を自由に変更（macOS、Linux）"}
+    - title: "辞書とフォント"
+      rows:
+        - {name: "辞書の管理", options: "使う辞書と地域の発音を選択"}
+        - {name: "フォント管理", options: "Open Huninn、Iansui、GenYoMin、GenYoGothic、またはシステムのフォント"}
 about:
   title: TaigiKeyboardについて
   paragraphs:

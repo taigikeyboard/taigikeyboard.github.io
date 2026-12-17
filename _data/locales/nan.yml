@@ -29,6 +29,7 @@ hero:
   links:
     install: "安裝說明"
     keys: "快速齒"
+    settings: "齒盤設定"
   # The line under the download button once it knows the visitor's system: what
   # the download needs.
   details:
@@ -44,17 +45,6 @@ demo:
   videos:
     web-tl:
       title: "專為台語特別設計 ê 拍字 ia̋n-jín，速度緊、巧、自然平順 ê 拍字體驗。"
-    macos-settings:
-      title: "家己 ê 拍法，家己設定"
-      description: "欲用台羅抑是白話字、聲調按怎拍、輸出漢字抑是羅馬字，攏佇設定頁調。"
-      alt: "macOS 版設定 ê「%s」頁。"
-      choose: "揀設定分頁"
-      panes:
-        general: "一般"
-        appearance: "外觀"
-        shortcuts: "快速齒"
-        dictionaries: "辭典管理"
-        fonts: "字型管理"
     android:
       title: "手機仔嘛仝款好拍"
       description: "候選詞排佇齒盤頂懸，漢字佮羅馬字做伙看。"
@@ -108,6 +98,36 @@ keys:
     symbol_picker: "拍開符號選單"
     telex_guide: "拍開 Telex 說明"
     open_settings: "拍開設定選單"
+# The desktop Settings window's choices people change most, under the app's own
+# names (taigikeyboard i18n/settings.json, i18n/desktop.json). Not every switch:
+# a platform is named where an option is missing on another.
+settings:
+  title: "齒盤設定"
+  note: "遮是電腦版 ê 設定，手機版 ê 項目小可無仝。"
+  name: "設定"
+  options: "會當揀啥物"
+  groups:
+    - title: "拍字"
+      rows:
+        - {name: "輸入文字", options: "台羅、白話字"}
+        - {name: "聲調拍法", options: "數字調、Telex"}
+        - {name: "用 c 拍 ts／ch", options: "開、關"}
+        - {name: "齒盤佈局", options: "QWERTY、Dvorak、Colemak（Linux 照系統設定）"}
+    - title: "輸出"
+      rows:
+        - {name: "輸出文字", options: "漢字、羅馬字"}
+        - {name: "括號標註", options: "漢字佮羅馬字做伙送出，像台語 (Tâi-gí)"}
+        - {name: "音節分隔", options: "連字符 (tâi-uân)、空白 (tâi uân)、無分隔 (tâiuân)"}
+    - title: "外觀"
+      rows:
+        - {name: "選字窗排列", options: "水平、徛直，攏會當展開"}
+        - {name: "候選詞顯示", options: "漢羅對應、漢羅濫、全羅馬字"}
+        - {name: "文字寸尺", options: "會當放大、縮小"}
+        - {name: "色水", options: "家己調文字佮底色（macOS、Linux）"}
+    - title: "辭典佮字型"
+      rows:
+        - {name: "辭典管理", options: "揀欲用佗幾本辭典、佗位 ê 腔口"}
+        - {name: "字型管理", options: "粉圓、芫荽、源樣明體、源樣烏體，抑是系統 ê 字型"}
 about:
   title: 關於台語齒盤
   paragraphs:

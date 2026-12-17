@@ -176,7 +176,7 @@ when their own data file names the same release too (no Arch arm64).
 					<a class="hero-try" href="{{ site.web_link }}" target="_blank" rel="noopener noreferrer" data-hero-try>{{ translation.hero.try_web }}<svg class="hero-download-external" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
 				</div>
 				<p class="hero-details" data-hero-details hidden><span data-hero-details-text></span> · <a class="hero-other" href="#download">{{ translation.hero.other_systems }}<span aria-hidden="true"> ↓</span></a></p>
-				<p class="hero-links"><a href="#install">{{ translation.hero.links.install }}</a><a href="#keys">{{ translation.hero.links.keys }}</a></p>
+				<p class="hero-links"><a href="#install">{{ translation.hero.links.install }}</a><a href="#keys">{{ translation.hero.links.keys }}</a><a href="#settings">{{ translation.hero.links.settings }}</a></p>
 			</div>
 			{% include demo-figure.html video=site.data.demo_videos.first preload="metadata" %}
 		</section>
@@ -371,6 +371,24 @@ when their own data file names the same release too (no Arch arm64).
 						<th scope="row">{{ translation.keys.actions[row.id] }}</th>
 						<td data-platform="macOS">{% for chord in row.mac %}<kbd>{{ chord }}</kbd>{% endfor %}</td>
 						<td data-platform="Windows · Linux">{% for chord in row.pc %}<kbd>{{ chord }}</kbd>{% endfor %}</td>
+					</tr>
+					{%- endfor %}
+				</tbody>
+				{%- endfor %}
+			</table>
+		</section>
+		<section id="settings">
+			<h2 class="section-title">{{ translation.settings.title }}</h2>
+			<p class="settings-note">{{ translation.settings.note }}</p>
+			<table class="keys-table settings-table">
+				<thead><tr><th scope="col">{{ translation.settings.name }}</th><th scope="col">{{ translation.settings.options }}</th></tr></thead>
+				{%- for group in translation.settings.groups %}
+				<tbody>
+					<tr class="keys-group"><th scope="colgroup" colspan="2">{{ group.title }}</th></tr>
+					{%- for row in group.rows %}
+					<tr>
+						<th scope="row">{{ row.name }}</th>
+						<td>{{ row.options }}</td>
 					</tr>
 					{%- endfor %}
 				</tbody>

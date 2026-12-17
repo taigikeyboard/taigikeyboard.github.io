@@ -21,15 +21,11 @@ def shape(value)
 end
 
 reference = shape(locales.fetch('nan'))
-demos = YAML.safe_load_file("#{root}/_data/demo_videos.yml")
-demo_ids = demos.map { |demo| demo['id'] }
+demo_ids = YAML.safe_load_file("#{root}/_data/demo_videos.yml").map { |video| video['id'] }
 # Other locales share nan's shape (checked below), so nan's captions cover every language.
 uncaptioned = demo_ids - locales.fetch('nan')['demo']['videos'].keys
 raise "Demo videos without captions: #{uncaptioned.join(', ')}" unless uncaptioned.empty?
-demo_files = demos.flat_map do |demo|
-  demo['panes'] ? demo['panes'].map { |pane| "#{demo['id']}-#{pane}.png" } : %w[mp4 jpg].map { |ext| "#{demo['id']}.#{ext}" }
-end
-unencoded = demo_files.reject { |file| File.file?("#{root}/assets/demo/#{file}") }
+unencoded = demo_ids.reject { |id| %w[mp4 jpg].all? { |ext| File.file?("#{root}/assets/demo/#{id}.#{ext}") } }
 raise "Demo videos missing assets/demo files: #{unencoded.join(', ')}" unless unencoded.empty?
 downloads = nil
 languages.each do |language|
@@ -44,8 +40,7 @@ languages.each do |language|
   canonical = "https://taigikeyboard.tw#{baseurl}#{path}"
   raise "Wrong canonical: #{id}" unless html.include?(%(<link rel="canonical" href="#{canonical}"))
   raise "Unrendered Liquid: #{id}" if html.include?('{{') || html.include?('{%')
-  # The settings window's hotspots are second labels, unnamed on purpose.
-  raise "Empty rendered label: #{id}" if html.match?(/<(h[1-3]|a|label|legend)\b(?![^>]*demo-pane-hotspot)[^>]*>\s*<\/\1>/)
+  raise "Empty rendered label: #{id}" if html.match?(/<(h[1-3]|a|label|legend)\b[^>]*>\s*<\/\1>/)
   languages.each do |alternate|
     url = "https://taigikeyboard.tw#{baseurl}#{alternate['path']}"
     raise "Missing language alternate: #{id}" unless html.include?(%(<link rel="alternate" hreflang="#{alternate['tag']}" href="#{url}">))
