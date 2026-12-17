@@ -62,7 +62,7 @@ demo:
       title: "Pe̍h-ōe-jī works too"
       description: "Switch between Tâi-lô and Pe̍h-ōe-jī at any time; both are easy to type."
     web-tps:
-      title: "Phonetic Symbols, typed directly"
+      title: "Full support for Phonetic Symbols"
       description: "A small on-screen keyboard shows where every key is."
     web-look:
       title: "A candidate window your way"
