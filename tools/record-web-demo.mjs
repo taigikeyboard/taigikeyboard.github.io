@@ -34,17 +34,17 @@ const TYPING_AREA = { x: 280, y: 40, width: 720, height: 405 };
 
 // The three candidate display modes type one passage, shown side by side on the
 // page, so their crop is narrower and all three share it.
-// 大自然食甲飽: 享受大自然的多姿多彩，欶飽清氣閣新鮮的空氣。
+// 自在: 人生所追求的就是幸福自在的生活。
 const MODE_PASSAGE = {
-  title: "大自然食甲飽",
+  title: "自在",
   area: { x: 280, y: 40, width: 460, height: 450 },
-  lines: [["hiongsiu", "tuatsujian"], ["tshingkhi", "koh", "sinsian", "e", "khongkhi"]],
+  lines: [["jinsing", "soo", "tuikiu", "e", "tosi"], ["hinghok", "tsutsai", "e", "singuah"]],
 };
 
 /**
- * Each scene types a passage from an article in the taigi_typing practice site
- * (github.com/taigikeyboard/taigi_typing, articles.js), under that article's
- * title; pick upbeat or neutral ones.
+ * Each scene types one whole example sentence (例句) from the Ministry of
+ * Education's 臺灣台語常用詞辭典 (sutian.moe.edu.tw), under the headword it
+ * illustrates; pick upbeat ones of about this length.
  *
  * Each scene: stored settings, a title, lines of words, the paragraphs they must
  * produce, an optional word after which the candidate window unfolds
@@ -58,39 +58,39 @@ const MODE_PASSAGE = {
  */
 const SCENES = {
   tl: {
-    // The Hanji and the romanization are both listed, so ê comes first.
+    // The Hanji and the romanization are both listed, so tī comes before 佇.
     settings: { inputMode: "tl", hanLoMixedEnabled: true },
-    // 浪鳥集 001: 熱天的鳥仔流浪，來阮窗前唸歌，隨飛去他方。
-    title: "浪鳥集 001",
+    // 會合: 我約伊今仔日中晝佇公園會合，做伙去看櫻花。
+    title: "會合",
     lines: [
       [
-        "juah8thinn", "e5", "tsiau2a2", "liu5long7", ",",
-        "lai5", "gun2", "thang", "tsing5", "liam7kua", ",",
-        "sui5", "pue", "khi3", "thann", "hong", ".",
+        "gua2", "iok", "i", "kinajit", "tiongtau", "ti7", "konghng", "huehap", ",",
+        "tsohue", "khi3", "khuann", "inghue", ".",
       ],
     ],
-    picks: { thang: "f", tsing5: "w", hong: "z" },
-    expected: ["熱天ê鳥仔流浪，來阮窗前唸歌，隨飛去他方。"],
+    picks: { ti7: "w" },
+    expected: ["我約伊今仔日中晝佇公園會合，做伙去看櫻花。"],
   },
   poj: {
     settings: { inputMode: "poj" },
-    // 心窗開開: 只要心窗開開，四界攏是驚喜，攏是幸福。
-    title: "心窗開開",
-    lines: [["sikoe", "long", "si", "kiannhi"], ["long", "si", "henghok"]],
-    expected: ["四界攏是驚喜", "攏是幸福"],
+    // 清彩: 天氣清彩，兩人相招去行春。
+    title: "清彩",
+    lines: [["thinnkhi", "chhengchhai"], ["nng", "lang", "siochio", "khi", "kiannchhun"]],
+    expected: ["天氣清彩", "兩人相招去行春"],
   },
   tps: {
     settings: { inputMode: "tps", tpsKeyboardShown: true },
-    // 人生日記: 閣咧面對面金金相，變小鬼仔面比輸贏。
-    title: "人生日記",
+    // 奮鬥: 若是肯奮鬥，一定會出頭。
+    title: "奮鬥",
     // Tall enough for the mini keyboard at the bottom of the page.
     area: { ...TYPING_AREA, height: 660 },
-    // trace: tps_layout.rs !→ㆠ u→ㄧ p→ㄣ 2→ㄉ j→ㄨ 1→ㄅ 0→ㄢ v→ㄒ k→ㄜ
-    // e→ㄍ 8→ㄚ n→ㄙ *→ㆩ; tones 4→ˋ (2nd) 3→˪ (3rd) 5→˫ (7th) 6→ˊ (5th). A syllable without a tone mark at the end of a
-    // word stays as glyphs (涼風 does), and Shift+letter keys don't reach the
-    // page, so the passage skips both. Checked against the live page.
-    lines: [["!up5", "2ju3", "!up5"], ["1u03vuk4", "eju484", "!up5", "1u4", "nju*6"]],
-    expected: ["面對面", "變小鬼仔面比輸贏"],
+    // trace: tps_layout.rs s→ㄋ 8→ㄚ v→ㄒ u→ㄧ d→ㄎ ?→ㄥ c→ㄏ j→ㄨ p→ㄣ 2→ㄉ
+    // l→ㄠ g→ㆵ o→ㆤ h→ㄘ w→ㄊ; tones 4→ˋ (2nd) 3→˪ (3rd) 5→˫ (7th) 6→ˊ (5th).
+    // A syllable without a tone mark at the end of a word stays as glyphs, and
+    // Shift+letter keys don't reach the page, so the sentence needs neither.
+    // Checked against the live page.
+    lines: [["s85vu5", "du?4", "cjp32l3"], ["ug2u?5", "o5", "hjgwl6"]],
+    expected: ["若是肯奮鬥", "一定會出頭"],
   },
   look: {
     // Colour and candidate display only; font and size stay the defaults.
@@ -98,31 +98,31 @@ const SCENES = {
       candidateLayout: "expandable",
       candidateDisplayMode: "combined",
     },
-    unfold: "si",
-    // 阿媽兜的好食物 - 甜粿: 過年時仔，挨米的機器真無閒。
-    title: "阿媽兜的好食物 - 甜粿",
-    lines: [["kueni", "si", "a"], ["ebi", "e", "kikhi", "tsin", "boing"]],
-    expected: ["過年時仔", "挨米的機器真無閒"],
+    unfold: "tsiah",
+    // 食好料: 禮拜時仔，朋友相招出去食好料。
+    title: "食好料",
+    lines: [["lepai", "si5a2"], ["pingiu", "siotsio", "tshutkhi", "tsiah", "holiau7"]],
+    expected: ["禮拜時仔", "朋友相招出去食好料"],
   },
   pairing: {
     ...MODE_PASSAGE,
     settings: { candidateDisplayMode: "sideBySide" },
-    expected: ["享受大自然", "清氣閣新鮮的空氣"],
+    expected: ["人生所追求的就是", "幸福自在的生活"],
   },
   mixed: {
     ...MODE_PASSAGE,
     settings: { candidateDisplayMode: "combined", autoSpaceEnabled: true },
     lines: [
-      ["hiongsiu", "tuatsujian"],
-      ["tshingkhi", " ", "koh", "sinsian", " ", "e", "khongkhi"],
+      ["jinsing", "soo", "tuikiu", " ", "e", "tosi"],
+      ["hinghok", "tsutsai", " ", "e", "singuah"],
     ],
-    picks: { koh: "w", e: "w" },
-    expected: ["享受大自然", "清氣 koh 新鮮 ê 空氣"],
+    picks: { e: "w" },
+    expected: ["人生所追求 ê 就是", "幸福自在 ê 生活"],
   },
   roman: {
     ...MODE_PASSAGE,
     settings: { candidateDisplayMode: "romanOnly", autoSpaceEnabled: true },
-    expected: ["hióng-siū tuā tsū-jiân", "tshing-khì koh sin-sian ê khong-khì"],
+    expected: ["jîn-sing sóo tui-kiû ê tō sī", "hīng-hok tsū-tsāi ê sing-ua̍h"],
   },
 };
 
