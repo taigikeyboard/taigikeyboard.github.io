@@ -114,4 +114,4 @@ Based on [Automatic App Landing Page](https://github.com/emilbaehr/automatic-app
 
 ## License
 
-[MIT License](LICENSE)
+[Apache License 2.0](LICENSE)
