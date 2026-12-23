@@ -39,3 +39,171 @@
 	color: var(--color-text-secondary);
 	margin-bottom: 0.6rem;
 }
+
+// Layout page (_includes/layout.html): the store's gallery (_includes/layout-store.html) above the
+// submission form in a narrower column.
+.layout-page {
+	.translate-notice,
+	.layout-form,
+	.layout-share-heading {
+		max-width: 60rem;
+		margin-left: auto;
+		margin-right: auto;
+	}
+}
+
+// Three pictures to a row, two and one on narrower screens; a row with fewer is centred.
+.layout-store-grid {
+	--columns: 3;
+	--gap: 2.4rem;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4rem var(--gap);
+
+	article {
+		flex: none;
+		width: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
+	}
+
+	@media (max-width: 1100px) {
+		--columns: 2;
+	}
+
+	@media (max-width: 740px) {
+		--columns: 1;
+	}
+}
+
+.layout-store-caption {
+	display: flex;
+	align-items: center;
+	gap: 0.8rem;
+	margin-top: 0.8rem;
+	line-height: 1.5;
+
+	h2 {
+		font-size: 1.7rem;
+		font-weight: 600;
+	}
+}
+
+.layout-store-by {
+	font-size: 1.4rem;
+	color: var(--color-text-secondary);
+}
+
+.layout-store-copy {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 4.4rem;
+	height: 4.4rem;
+	// The icon, not its 44px target, ends at the picture's edge.
+	margin: 0 -1.2rem 0 auto;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--color-text-secondary);
+	cursor: pointer;
+
+	&:hover {
+		color: var(--color-text-primary);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--color-secondary);
+	}
+
+	svg {
+		width: 2rem;
+		height: 2rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.75;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	&.is-copied .layout-store-copy-icon,
+	&:not(.is-copied) .layout-store-copied-icon {
+		display: none;
+	}
+}
+
+// A keyboard drawn like the app's: rows of keys, function keys wider and tinted. Every picture has
+// one shape, and its measures follow its own width (cqw).
+.layout-store-preview {
+	container-type: inline-size;
+	aspect-ratio: 5 / 3;
+	display: flex;
+	flex-direction: column;
+	border-radius: 8px;
+	background: #d1d4da;
+	overflow: hidden;
+}
+
+.layout-store-row {
+	flex: 1 1 0;
+	min-height: 0;
+	display: flex;
+	gap: 1.2cqw;
+	padding: 0.8cqw 1.6cqw;
+
+	&:first-child {
+		padding-top: 1.6cqw;
+	}
+
+	&:last-child {
+		padding-bottom: 1.6cqw;
+	}
+}
+
+.layout-store-key {
+	flex: 1 1 0;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 1.2cqw;
+	background: #ffffff;
+	box-shadow: 0 0.3cqw 0 rgba(0, 0, 0, 0.3);
+	font-size: 4.2cqw;
+	line-height: 1;
+	color: #000000;
+	overflow: hidden;
+	white-space: nowrap;
+
+	&[data-function] {
+		background: #abb0ba;
+		font-size: 3.4cqw;
+	}
+
+	&[data-function="shift"],
+	&[data-function="backspace"] {
+		flex-grow: 1.5;
+	}
+
+	&[data-function="return"] {
+		flex-grow: 1.75;
+	}
+
+	&[data-function="space"] {
+		flex-grow: 4;
+		background: #ffffff;
+	}
+}
+
+.layout-share-heading {
+	font-size: 2.4rem;
+	font-weight: 500;
+	text-align: center;
+	margin-top: 9.6rem;
+	margin-bottom: 1.6rem;
+	scroll-margin-top: 12rem;
+}
+
+.layout-store-empty {
+	color: var(--color-text-secondary);
+}
