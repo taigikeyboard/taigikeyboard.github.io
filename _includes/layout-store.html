@@ -1,26 +1,30 @@
 {% comment %}
 The layout store's gallery, on the layout page (_includes/layout.html): one keyboard picture per
 community layout (site.data.community_layouts, built by `make layouts-data` from taigikeyboard's
-docs/community-layouts/), each leading to its own page (_plugins/layout_pages.rb).
-Every field is contributor text: escape it.
+docs/community-layouts/), its name, contributor and a button that copies its share code.
+Every field is contributor text: escape it. assets/layout-store.js draws the pictures and copies.
 {% endcomment %}
 {% assign s = translation.layout_store %}
-{% assign layouts = site.data.community_layouts %}
-{% assign tps_layouts = layouts | where_exp: "entry", "entry.layout.base == 'tps'" %}
-{% if layouts.size > 0 %}
-{% if tps_layouts.size > 0 and tps_layouts.size < layouts.size %}
-<div class="layout-store-filters" role="group" aria-label="{{ s.filter }}" hidden>
-	<button type="button" class="install-tab" data-filter="" aria-pressed="true">{{ s.all }}</button>
-	<button type="button" class="install-tab" data-filter="romanization" aria-pressed="false">{{ s.romanization }}</button>
-	<button type="button" class="install-tab" data-filter="tps" aria-pressed="false">{{ s.tps }}</button>
-</div>
-{% endif %}
+{% if site.data.community_layouts.size > 0 %}
 <div class="layout-store-grid">
-	{% for entry in layouts %}
-	{% include layout-card.html entry=entry %}
+	{% for entry in site.data.community_layouts %}
+	<article>
+		<div class="layout-store-preview" data-layout="{{ entry.layout | jsonify | escape }}" aria-hidden="true"></div>
+		<div class="layout-store-caption">
+			<h2>{{ entry.title | escape }}</h2>
+			<span class="layout-store-by">@{{ entry.contributor | escape }}</span>
+			<button type="button" class="layout-store-copy" data-code="{{ entry.code | escape }}" title="{{ s.copy }}" aria-label="{{ s.copy }} {{ entry.title | escape }}">
+				<svg class="layout-store-copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1" /></svg>
+				<svg class="layout-store-copied-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+			</button>
+		</div>
+	</article>
 	{% endfor %}
 </div>
+<span id="layout-store-status" class="visually-hidden" role="status"></span>
 {% else %}
 <p class="layout-store-empty">{{ s.empty }}</p>
 {% endif %}
-{% include layout-store-scripts.html %}
+<script type="application/json" id="layout-store-geometry">{{ site.data.layout_geometry | jsonify | replace: "<", "\u003c" }}</script>
+<script type="application/json" id="layout-store-strings">{{ s | jsonify }}</script>
+<script src="{{ '/assets/layout-store.js' | relative_url }}" defer></script>

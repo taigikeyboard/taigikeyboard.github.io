@@ -1,5 +1,5 @@
 // Layout store: draws each community layout's keyboard from its record and the base geometry
-// (taigikeyboard tools/layouts/geometry/), filters the gallery, and copies a layout's share code. previewRows is also loaded by
+// (taigikeyboard tools/layouts/geometry/), and copies a layout's share code. previewRows is also loaded by
 // tools/layout-store.test.mjs, which checks it against taigikeyboard's preview fixture.
 (function () {
 	'use strict';
@@ -90,11 +90,12 @@
 	function copyCode(button, strings) {
 		var code = button.dataset.code;
 		function done() {
-			// The status beside the button says it to a screen reader.
-			var status = button.nextElementSibling;
-			button.textContent = status.textContent = strings.copied;
+			// The status says it to a screen reader.
+			var status = document.getElementById('layout-store-status');
+			button.classList.add('is-copied');
+			status.textContent = strings.copied;
 			setTimeout(function () {
-				button.textContent = strings.copy;
+				button.classList.remove('is-copied');
 				status.textContent = '';
 			}, 2000);
 		}
@@ -115,20 +116,6 @@
 	document.querySelectorAll('.layout-store-copy').forEach(function (button) {
 		button.addEventListener('click', function () { copyCode(button, strings); });
 	});
-	var filters = document.querySelector('.layout-store-filters');
-	if (filters) {
-		filters.hidden = false;
-		filters.addEventListener('click', function (event) {
-			var chosen = event.target.closest('button');
-			if (!chosen) return;
-			filters.querySelectorAll('button').forEach(function (button) {
-				button.setAttribute('aria-pressed', String(button === chosen));
-			});
-			document.querySelectorAll('.layout-store-card').forEach(function (card) {
-				card.hidden = Boolean(chosen.dataset.filter) && card.dataset.kind !== chosen.dataset.filter;
-			});
-		});
-	}
 	document.querySelectorAll('.layout-store-preview').forEach(function (container) {
 		var rows = previewRows(geometry, JSON.parse(container.dataset.layout));
 		if (rows) drawPreview(container, rows);

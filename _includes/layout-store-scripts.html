@@ -1,4 +1,0 @@
-{% comment %} What assets/layout-store.js reads: the base keyboards' geometry and its button labels. {% endcomment %}
-<script type="application/json" id="layout-store-geometry">{{ site.data.layout_geometry | jsonify | replace: "<", "\u003c" }}</script>
-<script type="application/json" id="layout-store-strings">{{ translation.layout_store | jsonify }}</script>
-<script src="{{ '/assets/layout-store.js' | relative_url }}" defer></script>

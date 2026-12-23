@@ -56,82 +56,71 @@
 	}
 }
 
-.layout-store-filters {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.8rem;
-	margin-bottom: 3.2rem;
-
-	&[hidden] {
-		display: none;
-	}
-
-	button {
-		border: 0;
-		font-family: inherit;
-
-		&[aria-pressed="true"] {
-			background-color: var(--color-secondary);
-			color: #ffffff;
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--color-secondary);
-			outline-offset: 2px;
-		}
-	}
-}
-
 .layout-store-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr));
 	gap: 4rem 2.4rem;
 }
 
-// A picture and its name: the whole of it is the link to the layout's page. The class is doubled to
-// outrank the page's link rule (_landing.scss), whose underline and weight would reach every key.
-.policy-content a.layout-store-card.layout-store-card[href] {
-	display: block;
-	min-width: 0;
-	font-weight: 400;
-
-	&[hidden] {
-		display: none;
-	}
-
-	&:hover,
-	&:focus-visible {
-		text-decoration: none;
-
-		.layout-store-name {
-			text-decoration: underline;
-		}
-	}
-}
-
 .layout-store-caption {
 	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 1.2rem;
-	margin-top: 1.2rem;
+	align-items: center;
+	gap: 0.8rem;
+	margin-top: 0.8rem;
 	line-height: 1.5;
-}
 
-.layout-store-name {
-	font-size: 1.7rem;
-	font-weight: 600;
-	color: var(--color-text-primary);
+	h2 {
+		font-size: 1.7rem;
+		font-weight: 600;
+	}
 }
 
 .layout-store-by {
 	font-size: 1.4rem;
-	font-weight: 400;
 	color: var(--color-text-secondary);
 }
 
+.layout-store-copy {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 4.4rem;
+	height: 4.4rem;
+	// The icon, not its 44px target, ends at the picture's edge.
+	margin: 0 -1.2rem 0 auto;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--color-text-secondary);
+	cursor: pointer;
+
+	&:hover {
+		color: var(--color-text-primary);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--color-secondary);
+	}
+
+	svg {
+		width: 2rem;
+		height: 2rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.75;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	&.is-copied .layout-store-copy-icon,
+	&:not(.is-copied) .layout-store-copied-icon {
+		display: none;
+	}
+}
+
 // A keyboard drawn like the app's: rows of keys, function keys wider and tinted. Every picture has
-// one shape, and its measures follow its own width (cqw), so a thumbnail and the large one match.
+// one shape, and its measures follow its own width (cqw).
 .layout-store-preview {
 	container-type: inline-size;
 	aspect-ratio: 5 / 3;
@@ -204,136 +193,4 @@
 
 .layout-store-empty {
 	color: var(--color-text-secondary);
-}
-
-// A layout's own page (_includes/layout-detail.html): pictures left, name and share code right.
-.layout-detail {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	align-items: start;
-	gap: 4.8rem;
-	font-size: 1.7rem;
-	line-height: 1.5;
-
-	h1 {
-		font-size: 3.2rem;
-		font-weight: 600;
-		line-height: 1.25;
-		margin: 0.8rem 0 1.6rem;
-	}
-
-	h2 {
-		font-size: 1.7rem;
-		font-weight: 600;
-		margin: 4rem 0 1.2rem;
-	}
-}
-
-.layout-detail-back {
-	font-size: 1.5rem;
-}
-
-.layout-detail-facts {
-	margin: 2.4rem 0;
-
-	div {
-		display: flex;
-		justify-content: space-between;
-		gap: 1.6rem;
-		padding: 1.2rem 0;
-		border-top: 1px solid var(--color-border);
-
-		&:last-child {
-			border-bottom: 1px solid var(--color-border);
-		}
-	}
-
-	dt {
-		color: var(--color-text-secondary);
-	}
-
-	dd {
-		text-align: right;
-	}
-}
-
-.layout-detail-intro {
-	margin-top: 1.2rem;
-	font-size: 1.5rem;
-	color: var(--color-text-secondary);
-}
-
-.layout-detail-callouts {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
-	gap: 1.2rem 2.4rem;
-
-	div {
-		display: flex;
-		gap: 1.2rem;
-	}
-
-	dt,
-	span {
-		min-width: 3.2rem;
-		padding: 0.2rem 0.6rem;
-		border-radius: 5px;
-		text-align: center;
-	}
-
-	dt {
-		flex: none;
-		align-self: start;
-		min-width: 4.4rem;
-		background: #d1d4da;
-		font-weight: 600;
-	}
-
-	dd {
-		display: flex;
-		flex-wrap: wrap;
-		align-content: flex-start;
-		gap: 0.4rem;
-	}
-
-	span {
-		background: var(--color-band);
-	}
-}
-
-.layout-detail-others {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 2.4rem 1.6rem;
-
-	.layout-store-caption {
-		flex-direction: column;
-		gap: 0;
-		margin-top: 0.8rem;
-	}
-
-	.layout-store-name {
-		font-size: 1.5rem;
-	}
-}
-
-@media (max-width: 768px) {
-	.layout-detail {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 3.2rem;
-	}
-
-	// The name and share code follow the keyboard; the long-press keys come last.
-	.layout-detail-pictures {
-		display: contents;
-
-		h2,
-		.layout-detail-callouts {
-			order: 1;
-		}
-
-		h2 {
-			margin: 0 0 -2rem;
-		}
-	}
 }

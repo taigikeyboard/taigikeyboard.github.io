@@ -328,16 +328,6 @@ layout:
   error_character: 內底有看袂著抑是無支援的字元。
   error_url: 文字傷長，無法度送出，請縮短一寡。
 layout_store:
-  all: 全部
-  romanization: 羅馬字
-  tps: 方音符號
-  filter: 齒盤類型
-  back: 所有的齒盤
-  callouts: 長揤
-  other: 別人的齒盤
-  intro: "揤「khóo-phih 分享碼」，佇 App 的佈局頁揤「新佈局…」，貼佇「匯入佈局」。"
-  app_name: App 內底的名
-  contributor: 分享者
   copy: khóo-phih 分享碼
   copied: khóo-phih 好矣
   empty: 猶無人分享齒盤。
