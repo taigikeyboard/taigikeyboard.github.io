@@ -1,6 +1,10 @@
-{% comment %}The button that copies a layout's share code. Parameter: entry, a site.data.community_layouts record.{% endcomment %}
+{% comment %}
+The button that copies a layout's share code. Parameters: entry, a site.data.community_layouts record;
+wide, true for the detail page's wide button with a text label (an icon alone on a gallery card).
+{% endcomment %}
 {% assign s = translation.layout_store %}
-<button type="button" class="layout-store-copy" data-code="{{ include.entry.code | escape }}" title="{{ s.copy }}" aria-label="{{ s.copy }} {{ include.entry.title | escape }}">
+<button type="button" class="layout-store-copy{% if include.wide %} layout-detail-copy{% endif %}" data-code="{{ include.entry.code | escape }}"{% unless include.wide %} title="{{ s.copy }}" aria-label="{{ s.copy }} {{ include.entry.title | escape }}"{% endunless %}>
 	<svg class="layout-store-copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1" /></svg>
 	<svg class="layout-store-copied-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+	{% if include.wide %}<span>{{ s.copy_layout }}</span>{% endif %}
 </button>

@@ -352,6 +352,7 @@ layout:
   error_url: The text is too long to send. Please shorten it.
 layout_store:
   copy: Copy share code
+  copy_layout: Copy this layout
   copied: Copied
   empty: No layouts shared yet.
 translate:

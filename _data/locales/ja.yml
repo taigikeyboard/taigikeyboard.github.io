@@ -329,6 +329,7 @@ layout:
   error_url: テキストが長すぎて送信できません。短くしてください。
 layout_store:
   copy: 共有コードをコピー
+  copy_layout: この配列をコピー
   copied: コピーしました
   empty: まだ共有された配列はありません。
 translate:

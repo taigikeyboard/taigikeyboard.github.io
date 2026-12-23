@@ -329,6 +329,7 @@ layout:
   error_url: 文字傷長，無法度送出，請縮短一寡。
 layout_store:
   copy: khóo-phih 分享碼
+  copy_layout: khóo-phih 這个齒盤
   copied: khóo-phih 好矣
   empty: 猶無人分享齒盤。
 translate:
