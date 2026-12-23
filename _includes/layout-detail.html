@@ -1,22 +1,27 @@
 {% comment %}
-One community layout's page (_plugins/layout_details.rb): its picture, and beside it the name, copy
-button, contributor and description. Every field of page.entry is contributor text: escape it.
+One community layout's page (_plugins/layout_details.rb): its picture, and beside it the name with a
+copy button, the contributor's GitHub account and the description, labelled as in the submission form
+(_includes/layout.html). Every field of page.entry is contributor text: escape it.
 {% endcomment %}
 {% include locale.html %}
 {% assign entry = page.entry %}
+{% assign t = translation.layout %}
 <article class="layout-detail">
 	<div class="layout-store-preview" data-layout="{{ entry.layout | jsonify | escape }}" aria-hidden="true"></div>
-	<div>
-		<div class="layout-detail-heading">
+	<dl class="layout-detail-fields">
+		<dt>{{ t.name }}</dt>
+		<dd class="layout-detail-name">
 			<h1>{{ entry.title | escape }}</h1>
 			{% include layout-store-copy.html entry=entry %}
-		</div>
-		<a class="layout-store-by" href="https://github.com/{{ entry.contributor | url_encode }}" target="_blank" rel="noopener noreferrer">@{{ entry.contributor | escape }}</a>
-		<div class="layout-detail-description">
+		</dd>
+		<dt>GitHub</dt>
+		<dd><a href="https://github.com/{{ entry.contributor | url_encode }}" target="_blank" rel="noopener noreferrer">@{{ entry.contributor | escape }}</a></dd>
+		<dt>{{ t.description }}</dt>
+		<dd>
 			{% for paragraph in entry.description %}
 			<p>{{ paragraph | escape }}</p>
 			{% endfor %}
-		</div>
-	</div>
+		</dd>
+	</dl>
 </article>
 {% include layout-store-script.html %}
