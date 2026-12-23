@@ -211,10 +211,23 @@
 	}
 }
 
-// One layout's page (_includes/layout-detail.html).
+// One layout's page (_includes/layout-detail.html): the picture on the left, its text on the right;
+// stacked on a narrow screen.
 .layout-detail {
-	max-width: 72rem;
-	margin: 0 auto;
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	gap: 2.4rem 4rem;
+	align-items: start;
+
+	@media (max-width: 740px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.layout-detail-heading {
+	display: flex;
+	align-items: center;
+	gap: 0.8rem;
 
 	h1 {
 		margin: 0;
