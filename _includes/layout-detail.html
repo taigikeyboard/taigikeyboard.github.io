@@ -1,0 +1,20 @@
+{% comment %}
+One community layout's page (_plugins/layout_details.rb): its picture, name, contributor, copy button
+and description. Every field of page.entry is contributor text: escape it.
+{% endcomment %}
+{% include locale.html %}
+{% assign entry = page.entry %}
+<article class="layout-detail">
+	<div class="layout-store-preview" data-layout="{{ entry.layout | jsonify | escape }}" aria-hidden="true"></div>
+	<div class="layout-store-caption">
+		<h1>{{ entry.title | escape }}</h1>
+		<span class="layout-store-by">@{{ entry.contributor | escape }}</span>
+		{% include layout-store-copy.html entry=entry %}
+	</div>
+	<div class="layout-detail-description">
+		{% for paragraph in entry.description %}
+		<p>{{ paragraph | escape }}</p>
+		{% endfor %}
+	</div>
+</article>
+{% include layout-store-script.html %}
