@@ -1,0 +1,60 @@
+{% comment %}
+One community layout's page (_plugins/layout_pages.rb): the keyboard and its long-press keys beside
+its name, share code and the other layouts. Every field of page.entry is contributor text: escape it.
+{% endcomment %}
+{% include locale.html %}
+{% assign s = translation.layout_store %}
+{% assign entry = page.entry %}
+<div class="layout-detail">
+	<div class="layout-detail-pictures">
+		<div class="layout-store-preview" data-layout="{{ entry.layout | jsonify | escape }}"></div>
+		{% capture callouts %}{% for callout in entry.layout.callouts %}{% assign characters = callout[1] | join: "" %}{% if characters != callout[0] and characters != "" %}
+			<div>
+				<dt>{{ callout[0] | escape }}</dt>
+				<dd>{% for character in callout[1] %}<span>{{ character | escape }}</span>{% endfor %}</dd>
+			</div>
+		{% endif %}{% endfor %}{% endcapture %}
+		{% assign callouts = callouts | strip %}
+		{% if callouts != "" %}
+		<h2>{{ s.callouts }}</h2>
+		<dl class="layout-detail-callouts">{{ callouts }}</dl>
+		{% endif %}
+	</div>
+	<div class="layout-detail-info">
+		<a class="layout-detail-back" href="{{ home_path | append: 'layout/' | relative_url }}">‹ {{ s.back }}</a>
+		<h1>{{ entry.title | escape }}</h1>
+		{% for paragraph in entry.description %}
+		<p>{{ paragraph | escape }}</p>
+		{% endfor %}
+		<dl class="layout-detail-facts">
+			<div>
+				<dt>{{ s.contributor }}</dt>
+				<dd><a href="https://github.com/{{ entry.contributor | escape }}" target="_blank" rel="noopener noreferrer">@{{ entry.contributor | escape }}</a></dd>
+			</div>
+			<div>
+				<dt>{{ s.app_name }}</dt>
+				<dd>{{ entry.appName | escape }}</dd>
+			</div>
+			<div>
+				<dt>GitHub</dt>
+				<dd><a href="https://github.com/taigikeyboard/taigikeyboard/issues/{{ entry.number }}" target="_blank" rel="noopener noreferrer">#{{ entry.number }}</a></dd>
+			</div>
+		</dl>
+		<button type="button" class="button layout-store-copy" data-code="{{ entry.code | escape }}">{{ s.copy }}</button>
+		<span class="visually-hidden" role="status"></span>
+		<p class="layout-detail-intro">{{ s.intro }}</p>
+		{% if site.data.community_layouts.size > 1 %}
+		<h2>{{ s.other }}</h2>
+		<div class="layout-detail-others">
+			{% assign shown = 0 %}
+			{% for other in site.data.community_layouts %}
+			{% if other.number != entry.number and shown < 4 %}
+			{% assign shown = shown | plus: 1 %}
+			{% include layout-card.html entry=other %}
+			{% endif %}
+			{% endfor %}
+		</div>
+		{% endif %}
+	</div>
+</div>
+{% include layout-store-scripts.html %}

@@ -16,7 +16,7 @@ clean:
 	bundle exec jekyll clean
 	rm -rf .sass-cache
 
-# Generated, not committed: the store index and the base geometry, into _data/ for the /layouts/ pages.
+# Generated, not committed: the store index and the base geometry, into _data/ for the /layout/ pages.
 layouts-data:
 	python3 $(TAIGIKEYBOARD)/tools/layouts/build_index.py _data/community_layouts.json
 	cp $(TAIGIKEYBOARD)/tools/layouts/geometry/base-geometry.json _data/layout_geometry.json

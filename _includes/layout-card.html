@@ -1,0 +1,8 @@
+{% comment %} A layout as a picture and a name, linking to its page. `include.entry`: a community layout. {% endcomment %}
+<a class="layout-store-card" href="{{ home_path | append: 'layout/' | append: include.entry.number | append: '/' | relative_url }}" data-kind="{% if include.entry.layout.base == 'tps' %}tps{% else %}romanization{% endif %}">
+	<div class="layout-store-preview" data-layout="{{ include.entry.layout | jsonify | escape }}" aria-hidden="true"></div>
+	<div class="layout-store-caption">
+		<span class="layout-store-name">{{ include.entry.title | escape }}</span>
+		<span class="layout-store-by">@{{ include.entry.contributor | escape }}</span>
+	</div>
+</a>

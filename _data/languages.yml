@@ -5,8 +5,10 @@
 - id: en
   label: English
   tag: en
+  locale: en_US
   path: /en/
 - id: ja
   label: 日本語
   tag: ja
+  locale: ja_JP
   path: /ja/

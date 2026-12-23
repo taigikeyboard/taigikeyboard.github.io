@@ -351,10 +351,16 @@ layout:
   error_character: The text contains an invisible or unsupported character.
   error_url: The text is too long to send. Please shorten it.
 layout_store:
+  all: All
+  romanization: Romanization
+  tps: Phonetic Symbols
+  filter: Layout type
+  back: All layouts
+  callouts: Long press
+  other: More layouts
   intro: "Copy a share code, then in the app's Layout tab tap New Layout… and paste it into Import Layout."
   app_name: Name in the app
   contributor: Shared by
-  separator: ": "
   copy: Copy share code
   copied: Copied
   empty: No layouts shared yet.

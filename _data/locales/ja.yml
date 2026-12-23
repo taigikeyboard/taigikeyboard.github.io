@@ -328,10 +328,16 @@ layout:
   error_character: 見えない文字または使えない文字が含まれています。
   error_url: テキストが長すぎて送信できません。短くしてください。
 layout_store:
+  all: すべて
+  romanization: ローマ字
+  tps: 方音符号
+  filter: 配列の種類
+  back: すべての配列
+  callouts: 長押し
+  other: ほかの配列
   intro: "共有コードをコピーし、アプリのレイアウト画面で「新しい配列…」をタップして「配列を読み込む」に貼り付けてください。"
   app_name: アプリでの名前
   contributor: 共有者
-  separator: "："
   copy: 共有コードをコピー
   copied: コピーしました
   empty: まだ共有された配列はありません。
