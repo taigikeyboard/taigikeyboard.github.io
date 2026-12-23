@@ -1,5 +1,7 @@
 ---
 app_name: TaigiKeyboard
+# Short name on the page itself: the navbar and the hero title.
+brand_name: TaigiKeyboard
 app_description: A Taiwanese input method
 nav_labels:
   about: About
@@ -14,9 +16,173 @@ nav_labels:
   code_signing: Code signing policy
   translate: Help translate
   layout: Share a layout
+  settings: Settings
 hero:
   subtitle: A free, open-source, cross-platform Taiwanese input method
   try_web: Try it in your browser
+  # The hero's download button: its label before the page knows the visitor's
+  # system (it then jumps to the download center), and the labels it swaps in.
+  download: Choose a download
+  download_for: Download for %s
+  get_on: Get it on %s
+  other_systems: Other systems
+  # Kodama's row of links under the download details.
+  links:
+    keys: "Shortcuts"
+    settings: "Keyboard settings"
+    appearance: "Appearance settings"
+    dictionaries: "Manage Dictionaries"
+    custom_dictionary: "Custom Dictionary"
+    learning_records: "Learning Records"
+  # The line under the download button once it knows the visitor's system: what
+  # the download needs.
+  details:
+    macos: "macOS 14 or later · Apple Silicon & Intel"
+    windows: "Windows 10 or later · Windows 11 on Arm64"
+    ios: "iOS 17, iPadOS 17 or later"
+    android: "Android 9 or later"
+    chromeos: "ChromeOS 116 or later"
+  lead: TaigiKeyboard is an open-source input method designed around how people type Taiwanese. It supports Tâi-lô, Pe̍h-ōe-jī and Phonetic Symbols, so everyone can type and teach Taiwanese their own way.
+demo:
+  title: See it in action
+  fallback: Your browser doesn't support video. The description below covers what it shows.
+  videos:
+    web-tl:
+      title: "A typing engine designed for Taiwanese: fast, smart, smooth and natural."
+    android:
+      title: "Just as easy on a phone"
+      description: "Candidates sit above the keyboard, Han characters and romanization side by side."
+    web-poj:
+      title: "Pe̍h-ōe-jī works too"
+      description: "Switch between Tâi-lô and Pe̍h-ōe-jī at any time; both are easy to type."
+    web-tps:
+      title: "Full support for Phonetic Symbols"
+      description: "Don't know romanization? You can type with Phonetic Symbols instead."
+    web-look:
+      title: "Customize the colours and candidate window"
+      description: "Plenty of keyboard settings let you create the look you like."
+    web-pairing:
+      title: "Hanji–Romanization Pairing"
+      description: "Han characters and romanization sit side by side, easy to compare."
+    web-mixed:
+      title: "Hanji with Romanization"
+      description: "Han characters and romanization share one list, for experienced writers who mix the two."
+    web-roman:
+      title: "Romanization Only"
+      description: "Only romanization is listed, with no Han characters, for those who write entirely in romanization."
+  modes:
+    title: "Three display modes"
+    description: "The keyboard offers three display modes; pick the one that suits how you type."
+
+# The desktop Shortcuts pane's wording (taigikeyboard strings/generated.rs);
+# the keys themselves are _data/shortcuts.yml.
+keys:
+  title: "Shortcuts"
+  note: "These are the defaults; most can be changed on the Shortcuts page of the settings."
+  action: "Action"
+  groups:
+    candidate_selection: "Candidate Selection"
+    output: "Output"
+    romanization: "Romanization"
+    tps: "Phonetic Symbols"
+    other: "Other"
+  actions:
+    next_candidate: "Next Candidate"
+    previous_candidate: "Previous Candidate"
+    page_next: "Next Page"
+    page_previous: "Previous Page"
+    move_caret: "Fix What You Are Typing"
+    confirm: "Confirm Key"
+    commit_literal: "Output What You Are Typing"
+    commit_alternate: "Output the Other Script (Hanji / Romanization)"
+    toggle_romanization: "Switch Tâi-lô or Pe̍h-ōe-jī"
+    toggle_translate_swapped: "Switch Hanji or Romanization"
+    cycle_display: "Switch Candidate Display"
+    toggle_tps: "Switch Phonetic Symbols"
+    show_tps_keyboard: "Show Phonetic Symbols Mini Keyboard"
+    symbol_picker: "Open Symbol Menu"
+    telex_guide: "Open Telex Guide"
+    open_settings: "Open Settings Menu"
+# Every setting in the desktop Settings window, by its pages, under the app's own
+# names (taigikeyboard i18n/settings.json, desktop.json, dictionary.json,
+# common.json); the Shortcuts page is `keys` above. The
+# General and Appearance pages carry fuller titles, to stand alone here. A
+# platform is named where a setting is not on all three.
+settings:
+  note: "The desktop settings, page by page as in the app. The mobile apps differ slightly."
+  name: "Setting"
+  options: "Description"
+  groups:
+    - id: settings
+      title: "Keyboard settings"
+      rows:
+        - {name: "Input Script", options: "Tâi-lô, Pe̍h-ōe-jī, Phonetic Symbols"}
+        - {name: "Keyboard Layout", options: "QWERTY, Dvorak, Colemak (macOS, Windows)"}
+        - {name: "Tone Keys", options: "Numeric Tones (tai5 → tâi), or Telex (letters for tones)"}
+        - {name: "Romanized Words as Candidates", options: "Adds each word's romanization as its own candidate, for mixed writing"}
+        - {name: "Type ts / ch with c", options: "Press c for ts or ch"}
+        - {name: "Type - with f", options: "Press f for a hyphen"}
+        - {name: "Phonetic Symbol Correction", options: "Corrects Phonetic Symbols as you type"}
+        - {name: "Show Candidate Window", options: "Turn it off to type with no candidate window"}
+        - {name: "Show Typed Text First", options: "Puts what you typed in the first slot of the window"}
+        - {name: "Output Script", options: "Hanji, Romanization"}
+        - {name: "Annotate in Brackets", options: "Enters Hanji and romanization together, as in 台語 (Tâi-gí)"}
+        - {name: "Neutral Tone in Hanji (--)", options: "Adds the neutral-tone mark to Hanji, as in 會記--得"}
+        - {name: "Syllable Separator", options: "Hyphen (tâi-uân), Space (tâi uân), None (tâiuân)"}
+        - {name: "Nasal mark in POJ capitals", options: "ᴺ (SIÂᴺ), ⁿ (SIÂⁿ)"}
+        - {name: "Auto-Space", options: "Adds a space after romanization"}
+        - {name: "Display Language", options: "Automatic, 漢字, English, 日本語, Tâi-lô, Pe̍h-ōe-jī"}
+        - {name: "Version and updates", options: "Shows your version, and updates it when a new one is out"}
+    - id: appearance
+      title: "Appearance settings"
+      rows:
+        - {name: "Candidate Window Layout", options: "Horizontal, Vertical, Horizontal Expandable, Vertical Expandable"}
+        - {name: "Candidate Display", options: "Hanji–Romanization Pairing, Hanji with Romanization, Romanization Only"}
+        - {name: "Primary Text Size", options: "Size of the leading script (macOS, Linux)"}
+        - {name: "Secondary Text Size", options: "Size of the second script (macOS, Linux)"}
+        - {name: "Candidate Window Size", options: "A number on macOS and Linux; five sizes on Windows"}
+        - {name: "Corner Radius", options: "How round the window's corners are (macOS, Linux)"}
+        - {name: "Highlight Fill", options: "How much of the cell the highlight fills (macOS, Linux)"}
+        - {name: "Colors", options: "Your own text, background and highlight colours; Linux also has ready-made themes (macOS, Linux)"}
+        - {name: "Translucent Background", options: "Makes the window's background translucent (macOS)"}
+        - {name: "Light and dark", options: "Automatic, Light, Dark (Windows)"}
+    - id: dictionaries
+      title: "Manage Dictionaries"
+      rows:
+        - {name: "MOE Dictionary of Common Taiwanese Words", options: "Alternative readings, the surname appendix and ten regional accents can each be switched: Lukang, Sansia, Taipei, Yilan, Tainan, Kaohsiung, Kinmen, Makung, Hsinchu, Taichung"}
+        - {name: "PTS Taigi New-Word Lexicon", options: "Taigi terms for new words"}
+        - {name: "NTCRI Taiwanese Craft Glossary", options: "Craft terms: ceramics, woodwork, metalwork and more"}
+        - {name: "MOE Academic Subject Terminology (Taigi)", options: "School-subject terms: language, mathematics, science and more"}
+        - {name: "iTaigi", options: "An open, crowd-edited dictionary"}
+        - {name: "Taiwanese-Japanese Dictionary (Taigi Edition)", options: "Compiled by Ogawa Naoyoshi in the Japanese era"}
+        - {name: "Taigi-Mandarin Online Cross-Reference", options: "Data from Tīng Liông-uí, edited by Iûnn Ín-giân"}
+        - {name: "Taiwan Plant Name Glossary", options: "Taigi names of Taiwanese plants"}
+        - {name: "Variant Characters", options: "Variant characters from the MOE dictionary"}
+        - {name: "Conventional Characters", options: "Characters used by Tsuí Tâi-bûn and Tâi-jī-tshân"}
+        - {name: "Accent Variations", options: "More regional accent differences"}
+        - {name: "Han-Lo Recommended Characters", options: "Suggested by the Lí Kang-Khioh Taigi foundation"}
+        - {name: "Supplementary Word List", options: "Extra words: names, places, numbers, times and more"}
+    - id: custom-dictionary
+      title: "Custom Dictionary"
+      rows:
+        - {name: "Enable Custom Dictionary", options: "Words you add appear among the candidates"}
+        - {name: "Your words", options: "Add, edit, search and delete"}
+        - {name: "Import / Export", options: "As a CSV file"}
+    - id: learning-records
+      title: "Learning Records"
+      rows:
+        - {name: "Word Frequency", options: "Words you type often; edit their counts or delete them"}
+        - {name: "Phrases", options: "Phrases it has learned; add them to your Custom Dictionary"}
+        - {name: "Sort By", options: "Most Used, Most Recent"}
+        - {name: "Backup and Restore", options: "Export or import your words and records all at once"}
+        - {name: "Delete Learning Records", options: "Clears everything learned so far"}
+    - id: fonts
+      title: "Manage Fonts"
+      rows:
+        - {name: "Hanji Font", options: "System, Open Huninn, Iansui, GenYoMin, GenYoGothic, or any font on your computer"}
+        - {name: "Romanization Font", options: "Same as Hanji, or one of its own"}
+        - {name: "Add a Font", options: "Add your own font files (macOS, Windows)"}
+        - {name: "Weight", options: "Choose how bold the font is (macOS, Windows)"}
 about:
   title: About TaigiKeyboard
   paragraphs:
@@ -102,10 +268,6 @@ install:
     - description: Select TaigiKeyboard, click the left arrow, then Apply. Control + Alt
         + S opens keyboard settings.
       screenshots: linux-add
-  signing_note_html: >-
-    Windows releases are currently unsigned. <a href="/codesigning.html">Code signing policy</a>
-    <br>Signing: <a href="https://about.signpath.io" rel="noopener">SignPath.io</a> ·
-    Certificate: <a href="https://signpath.org" rel="noopener">SignPath Foundation</a>
 sponsor:
   action: Support the project
   choose_method: Choose how to support

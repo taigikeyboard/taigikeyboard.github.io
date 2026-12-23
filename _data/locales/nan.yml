@@ -1,5 +1,7 @@
 ---
 app_name: TaigiKeyboard 台語齒盤
+# Short name on the page itself: the navbar and the hero title.
+brand_name: 台語齒盤
 app_description: 台語輸入法
 nav_labels:
   about: 關於齒盤
@@ -13,10 +15,174 @@ nav_labels:
   privacy_policy: 隱私政策
   code_signing: 程式碼簽章政策
   translate: 翻譯校對
-  layout: 分享佈局
+  layout: 分享齒盤
+  settings: 齒盤設定
 hero:
   subtitle: 免費、開源、跨裝置 ê 台灣話拍字家私
-  try_web: 台語齒盤網頁版
+  try_web: 免安裝，先試拍看覓
+  # The hero's download button: its label before the page knows the visitor's
+  # system (it then jumps to the download center), and the labels it swaps in.
+  download: 揀版本 táng-lóo
+  download_for: Táng-lóo %s 版
+  get_on: 佇 %s táng-lóo
+  other_systems: 其他系統
+  # Kodama's row of links under the download details.
+  links:
+    keys: "快速齒"
+    settings: "齒盤設定"
+    appearance: "外觀設定"
+    dictionaries: "辭典管理"
+    custom_dictionary: "自訂詞庫"
+    learning_records: "學習紀錄"
+  # The line under the download button once it knows the visitor's system: what
+  # the download needs.
+  details:
+    macos: "macOS 14 以上 · Apple Silicon 佮 Intel"
+    windows: "Windows 10 以上 · Arm64 愛 Windows 11"
+    ios: "iOS 17、iPadOS 17 以上"
+    android: "Android 9 以上"
+    chromeos: "ChromeOS 116 以上"
+  lead: 台語齒盤是一个開源 ê 台語輸入法，依照台語 ê 拍字習慣設計，支援台羅、白話字佮方音符號，予逐家攏會當照家己的習慣拍台語、教台語。
+demo:
+  title: 實際操作
+  fallback: 你 ê 瀏覽器無支援影片，內容請看下跤 ê 說明。
+  videos:
+    web-tl:
+      title: "專為台語特別設計 ê 拍字 ia̋n-jín，速度緊、巧、自然平順 ê 拍字體驗。"
+    android:
+      title: "手機仔嘛仝款好拍"
+      description: "候選詞排佇齒盤頂懸，漢字佮羅馬字做伙看。"
+    web-poj:
+      title: "白話字嘛會通"
+      description: "台羅、白話字隨時切換，2 種系統攏方便拍。"
+    web-tps:
+      title: "完整支援方音符號"
+      description: "袂曉羅馬字嘛無要緊，閣有方音符號會使拍。"
+    web-look:
+      title: "自由調整色水、選字窗"
+      description: "齒盤設定濟，自由調整你佮意 ê 外觀。"
+    web-pairing:
+      title: "漢羅對應"
+      description: "漢字、羅馬字並排，方便對照看。"
+    web-mixed:
+      title: "漢羅濫"
+      description: "漢字、羅馬字做伙排，適合拍漢羅濫 ê 熟手。"
+    web-roman:
+      title: "全羅馬字"
+      description: "干焦出現羅馬字，無任何漢字，適合全羅使用者。"
+  modes:
+    title: "三種顯示方式"
+    description: "齒盤提供三種顯示方式，依照你 ê 拍字習慣揀。"
+
+# The desktop Shortcuts pane's wording (taigikeyboard strings/generated.rs);
+# the keys themselves are _data/shortcuts.yml.
+keys:
+  title: "快速齒"
+  note: "遮 ê 齒攏是預設值，大部份會當佇設定 ê「快速齒」頁改。"
+  action: "功能"
+  groups:
+    candidate_selection: "選字"
+    output: "輸出"
+    romanization: "羅馬字"
+    tps: "方音符號"
+    other: "其他"
+  actions:
+    next_candidate: "後一个字"
+    previous_candidate: "頂一个字"
+    page_next: "後一頁"
+    page_previous: "頂一頁"
+    move_caret: "修正拍的字"
+    confirm: "確定齒"
+    commit_literal: "輸出拍的字"
+    commit_alternate: "輸出對換的文字（漢字/羅馬字）"
+    toggle_romanization: "切換台羅/白話字"
+    toggle_translate_swapped: "切換漢字/羅馬字"
+    cycle_display: "切換羅馬字顯示"
+    toggle_tps: "切換方音符號"
+    show_tps_keyboard: "顯示方音符號小齒盤"
+    symbol_picker: "拍開符號選單"
+    telex_guide: "拍開 Telex 說明"
+    open_settings: "拍開設定選單"
+# Every setting in the desktop Settings window, by its pages, under the app's own
+# names (taigikeyboard i18n/settings.json, desktop.json, dictionary.json,
+# common.json); the Shortcuts page is `keys` above. The
+# General and Appearance pages carry fuller titles, to stand alone here. A
+# platform is named where a setting is not on all three.
+settings:
+  note: "遮是電腦版 ê 設定，照 App 內底 ê 頁面排。手機版 ê 項目小可無仝。"
+  name: "設定"
+  options: "說明"
+  groups:
+    - id: settings
+      title: "齒盤設定"
+      rows:
+        - {name: "輸入文字", options: "台羅、白話字、方音符號"}
+        - {name: "齒盤佈局", options: "QWERTY、Dvorak、Colemak（macOS、Windows）"}
+        - {name: "聲調拍法", options: "數字調 (tai5 → tâi)、Telex（用字母拍聲調）"}
+        - {name: "羅馬字候選項", options: "逐个詞攏加羅馬字候選詞，方便漢羅濫寫"}
+        - {name: "用 c 拍 ts／ch", options: "拍 c 就會出 ts 抑是 ch"}
+        - {name: "用 f 拍 -", options: "拍 f 就會出連字符"}
+        - {name: "方音符號自動校正", options: "拍方音符號 ê 時自動校正"}
+        - {name: "顯示選字窗", options: "關起來就無選字窗，直接送出拍 ê 字"}
+        - {name: "選字窗顯示原本拍的字", options: "選字窗頭一格顯示你拍 ê 字"}
+        - {name: "輸出文字", options: "漢字、羅馬字"}
+        - {name: "括號標註", options: "漢字佮羅馬字做伙送出，像台語 (Tâi-gí)"}
+        - {name: "漢字顯示輕聲（--）", options: "漢字加輕聲符號，像會記--得"}
+        - {name: "音節分隔", options: "連字符 (tâi-uân)、空白 (tâi uân)、無 (tâiuân)"}
+        - {name: "白話字大本字的鼻音符號輸出", options: "ᴺ (SIÂᴺ)、ⁿ (SIÂⁿ)"}
+        - {name: "自動插入空白", options: "送出羅馬字了後自動加空白"}
+        - {name: "介面語言", options: "自動、漢字、English、日本語、Tâi-lô、Pe̍h-ōe-jī"}
+        - {name: "版本佮更新", options: "看這馬 ê 版本，有新版就更新"}
+    - id: appearance
+      title: "外觀設定"
+      rows:
+        - {name: "選字窗排列", options: "水平、徛直、水平展開、徛直展開"}
+        - {name: "候選詞顯示", options: "漢羅對應、漢羅濫、全羅馬字"}
+        - {name: "主文字寸尺", options: "頭一種文字 ê 大細（macOS、Linux）"}
+        - {name: "副文字寸尺", options: "第二種文字 ê 大細（macOS、Linux）"}
+        - {name: "選字窗寸尺", options: "macOS、Linux 用數字調；Windows 有上細到上大 5 種"}
+        - {name: "圓角", options: "選字窗 ê 角欲偌圓（macOS、Linux）"}
+        - {name: "候選底色寸尺", options: "選著彼个詞 ê 底色欲偌大（macOS、Linux）"}
+        - {name: "色水設定", options: "文字、底色佮候選詞 ê 色水家己調；Linux 閣有現成 ê 色彩主題（macOS、Linux）"}
+        - {name: "半透明底色", options: "選字窗 ê 底色半透明（macOS）"}
+        - {name: "淺色佮深色", options: "自動、淺色、深色（Windows）"}
+    - id: dictionaries
+      title: "辭典管理"
+      rows:
+        - {name: "教育部臺灣台語常用詞辭典", options: "閣會當分開揀又唸作、姓名附錄，佮鹿港、三峽、臺北、宜蘭、臺南、高雄、金門、馬公、新竹、臺中 10 个所在 ê 腔口"}
+        - {name: "公視台語台台語新詞辭庫", options: "新詞 ê 台語講法"}
+        - {name: "工藝中心臺灣台語工藝詞庫", options: "陶瓷、木藝、金工等工藝用詞"}
+        - {name: "教育部學科術語臺灣台語對譯", options: "語文、數學、自然科學等學科用詞"}
+        - {name: "iTaigi愛台語", options: "逐家做伙編 ê 開放辭典"}
+        - {name: "臺日大辭典台語譯本", options: "日本時代小川尚義編 ê 辭典"}
+        - {name: "台華線頂對照典", options: "鄭良偉提供資料、楊允言編修"}
+        - {name: "台灣植物名彙", options: "台灣植物 ê 台語名"}
+        - {name: "異用字", options: "照教典標示異用字"}
+        - {name: "在來字", options: "加入「水台文」佮「台字田」用 ê 在來字"}
+        - {name: "腔口差", options: "補充各地 ê 腔口差"}
+        - {name: "漢羅合用建議用字", options: "李江却台語文教基金會 ê 建議用字"}
+        - {name: "詞庫增補檔案", options: "人名、行政區、數字、時間等補充詞"}
+    - id: custom-dictionary
+      title: "自訂詞庫"
+      rows:
+        - {name: "啟用自訂詞庫", options: "家己加 ê 詞會出現佇候選詞內底"}
+        - {name: "管理自訂詞", options: "加入、編輯、揣字、刪除"}
+        - {name: "匯入佮匯出", options: "用 CSV 檔案"}
+    - id: learning-records
+      title: "學習紀錄"
+      rows:
+        - {name: "詞頻紀錄", options: "看你定定拍 ê 詞，會當改數量、刪除"}
+        - {name: "詞句紀錄", options: "看學著 ê 詞句，會當加入自訂詞庫"}
+        - {name: "排序", options: "上捷用、最近用"}
+        - {name: "備份復原", options: "自訂詞庫佮學習紀錄做一擺匯出、匯入"}
+        - {name: "刪除學習紀錄", options: "全部清掉，重新學"}
+    - id: fonts
+      title: "字型管理"
+      rows:
+        - {name: "漢字字型", options: "系統、粉圓、芫荽、源樣明體、源樣烏體，抑是電腦內底 ê 字型"}
+        - {name: "羅馬字字型", options: "會當佮漢字仝款，抑是另外揀"}
+        - {name: "加入字型", options: "家己加字型檔案（macOS、Windows）"}
+        - {name: "字重", options: "揀字型 ê 粗幼（macOS、Windows）"}
 about:
   title: 關於台語齒盤
   paragraphs:
@@ -79,15 +245,11 @@ install:
     - description: Táng-lóo 頂頭符合發行版的套件，佇終端機安裝。了後重新啟動輸入法，抑是登出閣登入。
       screenshots: linux-install
       commands_label: 安裝指令
-      commands_note: VERSION 換做下載的版本。
+      commands_note: VERSION 換做 táng-lóo 的版本。
     - description: Fcitx5 用 fcitx5-configtool，取消語言篩選，揣 taigi；IBus 佇系統輸入來源加入「台語齒盤」。
       screenshots: linux-find
     - description: 揀「台語齒盤」，揤向左箭頭加入閣揤 Apply。Control + Alt + S 拍開齒盤設定。
       screenshots: linux-add
-  signing_note_html: >-
-    Windows 版本目前猶未簽章。<a href="/codesigning.html">程式碼簽章政策</a>
-    <br>簽章服務：<a href="https://about.signpath.io" rel="noopener">SignPath.io</a> ·
-    憑證：<a href="https://signpath.org" rel="noopener">SignPath Foundation</a>
 sponsor:
   action: 贊助支持
   choose_method: 揀贊助方式

@@ -6,13 +6,24 @@
 	--color-accent: #0071e3;
 	--color-bg: #ffffff;
 	--color-surface: #fbfbfd;
+	// Apple's light grey, for every other section band and the footer.
+	--color-band: #f5f5f7;
+	// apple.com's buttons: filled blue for the main action, a blue outline for
+	// the second.
+	--color-button: #0071e3;
+	--color-button-hover: #0076df;
+	--color-button-active: #006edb;
+	--color-button-outline: #0066cc;
+	// One vertical rhythm for every section and every demo row: Mozkey's 104px
+	// section padding (67px on phones), as on Apple's pages.
+	--section-space: 10.4rem;
 	--color-text-primary: #1d1d1f;
 	--color-text-secondary: #6b6b70;
 	--color-border: rgba(0, 0, 0, 0.08);
 	--font-size-body: 2.1rem;
-	// Shared by the navbar, every section and the footer; excludes the 2rem
-	// side gutters.
-	--content-width: 106rem;
+	// Shared by the navbar, every section and the footer (Mozkey's 1180px);
+	// excludes the 2rem side gutters.
+	--content-width: 118rem;
 	// Reading measure for prose inside the wider content column.
 	--prose-width: 76rem;
 	--navbar-height: 7rem;
@@ -40,16 +51,36 @@ body {
 }
 
 
-// The hero alone fills the first screen below the sticky navbar
-// (--navbar-height tracks its one-row and two-row layouts).
+// The hero: its copy beside the first demo video, close under the navbar, in
+// Mozkey's proportions (copy column slightly wider).
 .hero {
-	display: flex;
-	flex-direction: column;
+	display: grid;
+	grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
 	align-items: center;
-	justify-content: center;
-	min-height: calc(100svh - var(--navbar-height));
-	padding: 6rem 2rem 10rem;
-	text-align: center;
+	gap: clamp(2.8rem, 4vw, 5.6rem);
+	// As tall as its content, with the same space above and below, so the
+	// next section shows on the first screen as on apple.com.
+	padding: 6.4rem 2rem;
+}
+
+// The hero's video takes its caption underneath, in small type.
+.hero .demo {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.2rem;
+}
+
+.hero .demo figcaption {
+	order: 1;
+	max-width: none;
+}
+
+// Its caption is one plain sentence, no headline.
+.hero .demo-title {
+	font-size: 1.4rem;
+	font-weight: 400;
+	line-height: 1.6;
+	letter-spacing: 0;
+	color: var(--color-text-secondary);
 }
 
 .policy-content {
@@ -63,7 +94,7 @@ body {
 	white-space: pre-wrap;
 }
 
-:is(.policy-content, .prose, .install-steps, .install-signing-note,
+:is(.policy-content, .prose, .install-steps,
 	.feature-card-content, .issues-section) a[href]:not(.social-links a) {
 	color: var(--color-secondary);
 	font-weight: 500;
@@ -81,28 +112,55 @@ body {
 	}
 }
 
+// The app icon beside the product name, like Mozkey's.
 .hero-logo {
-	width: 68px;
-	height: 68px;
-	border-radius: 13px;
-	margin-bottom: 1.5rem;
+	display: block;
+	width: 56px;
+	height: 56px;
+	border-radius: 12px;
+	// The icon is white: a hairline shows its tile on the white page.
+	box-shadow: 0 0 0 1px var(--color-border);
 }
 
+// The product name, small like Mozkey's: the subtitle below is the headline.
+// One line at every width.
 .hero h1 {
-	font-size: 5.6rem;
-	font-weight: 500;
+	display: flex;
+	align-items: center;
+	gap: 1.4rem;
+	font-size: 2.8rem;
+	font-weight: 600;
 	line-height: 1.2;
-	margin-bottom: 3.6rem;
+	white-space: nowrap;
+	margin-bottom: 1.6rem;
 	color: var(--color-text-primary);
 	letter-spacing: -0.015em;
 }
 
+// Mozkey's bold headline above its lead: the largest type in the hero.
 .hero-subtitle {
-	font-size: 2.6rem;
+	font-size: clamp(3.2rem, 3.5vw, 5.2rem);
+	color: var(--color-text-primary);
+	margin-bottom: 1.9rem;
+	font-weight: 700;
+	line-height: 1.38;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+	// Break at spaces and 、 marks, never inside a word.
+	word-break: keep-all;
+}
+
+// Japanese runs without spaces: let it break anywhere, balanced.
+:lang(ja) .hero-subtitle {
+	word-break: normal;
+}
+
+.hero-lead {
+	margin-bottom: 0;
+	font-size: clamp(1.5rem, 1.25vw, 1.8rem);
+	line-height: 1.95;
+	text-wrap: balance;
 	color: var(--color-text-secondary);
-	margin-bottom: 8rem;
-	font-weight: 400;
-	line-height: 1.45;
 }
 
 // Download center: a centred column, one group per device class with its
@@ -242,9 +300,19 @@ body {
 }
 
 section {
-	padding: 12rem 2rem;
+	padding: var(--section-space) 2rem;
 	max-width: calc(var(--content-width) + 4rem);
 	margin: 0 auto;
+}
+
+// Sections alternate Apple white and grey, edge to edge: the hero white,
+// the next grey, and so on down to the grey footer. The shadow paints the band
+// past the section's max-width; the clip keeps it off the sections above and
+// below.
+main > section:nth-of-type(even) {
+	background-color: var(--color-band);
+	box-shadow: 0 0 0 100vmax var(--color-band);
+	clip-path: inset(0 -100vmax);
 }
 
 .section-title {
@@ -273,8 +341,176 @@ section {
 	margin-bottom: 0;
 }
 
+// One demo per row: caption beside video, sides alternating from the hero's
+// (video first on odd rows), the video column slightly wider; one column with
+// the caption first on narrow screens. The phone recording carries its own
+// device frame, so it gets no box of its own.
+.demo-list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--section-space);
+}
+
+.demo {
+	display: grid;
+	grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+	align-items: center;
+	gap: clamp(4rem, 6vw, 8rem);
+	margin: 0;
+}
+
+.demo-list > .demo:nth-child(odd) {
+	grid-template-columns: minmax(0, 1.07fr) minmax(0, 0.93fr);
+}
+
+.demo-frame {
+	position: relative;
+	justify-self: center;
+	width: 100%;
+	overflow: hidden;
+}
+
+// Mozkey's frame corners, over the recordings' own dark background.
+.demo-frame-desktop {
+	border: 1px solid var(--color-border);
+	border-radius: 15px;
+	background-color: #111;
+}
+
+.demo-frame-phone {
+	max-width: 32rem;
+}
+
+.demo-video {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+// The recording's background is white: cut it along the phone's outline (78px
+// corners in the 600 x 1270 video), trimming the side buttons that stick out.
+.demo-frame-phone .demo-video {
+	clip-path: inset(0 1% 0.1% 0 round 13% / 6.14%);
+}
+
+.demo figcaption {
+	display: grid;
+	gap: 1.2rem;
+	max-width: 46rem;
+	text-wrap: balance;
+}
+
+.demo-list > .demo:nth-child(odd) figcaption {
+	order: 1;
+}
+
+// The display modes: one passage in three videos under a shared heading,
+// captions below so the videos line up.
+.demo-modes {
+	text-align: center;
+	text-wrap: balance;
+}
+
+.demo-modes-row {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 2.4rem;
+	margin-top: 4.8rem;
+}
+
+.demo-modes .demo {
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+	gap: 2rem;
+}
+
+.demo-modes .demo figcaption {
+	order: 1;
+	gap: 0.6rem;
+	justify-self: center;
+	max-width: 32rem;
+}
+
+.demo-title {
+	font-size: 3.6rem;
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: -0.01em;
+}
+
+.demo-description {
+	font-size: 1.8rem;
+	line-height: 1.8;
+	color: var(--color-text-secondary);
+}
+
+.demo-modes > .demo-title,
+.demo-modes > .demo-description {
+	margin: 0;
+}
+
+.demo-modes > .demo-description {
+	margin-top: 1.2rem;
+}
+
+.demo-modes .demo .demo-title {
+	font-size: 2rem;
+}
+
+.demo-modes .demo .demo-description {
+	font-size: 1.5rem;
+	line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+	.demo-frame-desktop {
+		border-radius: 11px;
+	}
+
+	// One column like the rows above: left-aligned, caption first.
+	.demo-modes {
+		text-align: left;
+	}
+
+	.demo-modes-row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 4.8rem;
+	}
+
+	.demo-modes .demo figcaption {
+		order: 0;
+		justify-self: start;
+		max-width: none;
+	}
+
+	.hero,
+	.demo,
+	.demo-list > .demo:nth-child(odd) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.4rem;
+	}
+
+	.hero {
+		padding-top: 4rem;
+	}
+
+	.demo-list > .demo:nth-child(odd) figcaption {
+		order: 0;
+	}
+
+	.demo-title {
+		font-size: 2.8rem;
+	}
+}
+
+@media print {
+	.demo {
+		break-inside: avoid;
+	}
+}
+
 .features-grid-section {
-	padding: 8rem 2rem;
+	padding: var(--section-space) 2rem;
 	background-color: var(--color-bg);
 }
 
@@ -565,12 +801,9 @@ section {
 }
 
 .install-screenshot {
-	--stage-height: 360px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 100%;
-	height: var(--stage-height);
+	display: block;
+	width: min(100%, 56rem);
+	margin: 0 auto;
 	border-radius: 8px;
 }
 
@@ -578,36 +811,47 @@ section {
 	display: contents;
 }
 
-.install-screenshot img {
-	display: block;
+// Every capture sits in the same 4:3 card, whatever its own size or platform.
+.install-frame {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: 8px;
+	background: var(--color-bg);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.install-frame img {
 	max-width: 100%;
 	max-height: 100%;
 	width: auto;
 	height: auto;
-	border-radius: 8px;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+	// Hides the dark corners a window capture keeps; percentages scale with the
+	// preview.
+	border-radius: calc(100% * var(--corner, 0) / var(--image-width)) / calc(100% * var(--corner, 0) / var(--image-height));
 }
 
-// Focus the preview on the relevant controls; the link retains the complete capture.
-.install-image-crop {
-	position: relative;
-	display: block;
-	width: min(100%, calc(var(--crop-width) * 1.4px), calc(var(--stage-height) * var(--crop-width) / var(--crop-height)));
-	aspect-ratio: var(--crop-width) / var(--crop-height);
-	overflow: hidden;
-	border-radius: 8px;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+// The system's own window corner radius, in capture pixels.
+#install-macos {
+	--corner: 18;
 }
 
-.install-image-crop img {
+#install-windows {
+	--corner: 8;
+}
+
+// Focus the preview on the relevant controls; the link retains the complete
+// capture. A crop gives x, y and width; its height follows from the 4:3 card.
+.install-frame.is-cropped img {
 	position: absolute;
 	left: calc(-100% * var(--crop-x) / var(--crop-width));
-	top: calc(-100% * var(--crop-y) / var(--crop-height));
+	top: calc(-100% * var(--crop-y) / (var(--crop-width) * 3 / 4));
 	width: calc(100% * var(--image-width) / var(--crop-width));
 	max-width: none;
 	max-height: none;
-	border-radius: 0;
-	box-shadow: none;
 }
 
 .install-screenshot:focus-visible {
@@ -756,10 +1000,6 @@ section {
 		grid-column: 1 / -1;
 		padding: 1.6rem;
 	}
-
-	.install-screenshot {
-		--stage-height: 240px;
-	}
 }
 
 @media print {
@@ -790,14 +1030,6 @@ section {
 	}
 }
 
-.install-signing-note {
-	margin: 2.4rem 0 0;
-	font-size: 1.5rem;
-	line-height: 1.7;
-	opacity: 0.75;
-	text-align: center;
-}
-
 .install-step .step-number {
 	font-size: inherit;
 	line-height: inherit;
@@ -818,41 +1050,227 @@ section {
 
 .button {
 	display: inline-block;
-	padding: 1rem 2.4rem;
+	padding: 1.1rem 2.1rem;
 	border: 0;
 	font: inherit;
 	font-size: 1.7rem;
-	font-weight: 600;
-	line-height: 1.5;
+	font-weight: 400;
+	line-height: 1.18;
+	letter-spacing: -0.022em;
 	color: #ffffff;
-	background-color: var(--color-secondary);
-	border-radius: 8px;
+	background-color: var(--color-button);
+	border-radius: 980px;
 	list-style: none;
 	cursor: pointer;
 }
 
-// The hero's only action: a plain text link, its arrow marking that it
-// leaves the page.
-.hero-action {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.8rem;
-	min-height: 44px;
-	font-size: 2.2rem;
-	font-weight: 600;
-	line-height: 1.4;
+// Kodama's links under the download details: install guide, key reference,
+// settings.
+.hero-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem 2rem;
+	margin: 0;
+	font-size: 1.4rem;
+}
+
+.hero-links a {
 	color: var(--color-secondary);
 	text-decoration: none;
 	text-underline-offset: 0.2em;
 }
 
-.hero-action:hover {
+.hero-links a:hover {
 	text-decoration: underline;
 }
 
-.hero-action svg {
-	width: 0.9em;
-	height: 0.9em;
+// The shortcuts, as the desktop Shortcuts pane lists them: one centred
+// table, its blocks under small titles, each chord drawn as a keycap.
+.keys-table {
+	width: 100%;
+	max-width: 88rem;
+	margin: 0 auto;
+	border-collapse: collapse;
+	font-size: 1.5rem;
+	line-height: 1.5;
+}
+
+.keys-table thead th {
+	padding: 0 1.6rem 0.8rem 0;
+	font-size: 1.2rem;
+	font-weight: 600;
+	text-align: left;
+	color: var(--color-text-secondary);
+	border-bottom: 1px solid var(--color-border);
+}
+
+.keys-table .keys-group th {
+	padding: 3.2rem 0 0.8rem;
+	font-size: 1.7rem;
+	font-weight: 600;
+	text-align: left;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.keys-table tbody tr:not(.keys-group) th,
+.keys-table tbody td {
+	padding: 1.1rem 1.6rem 1.1rem 0;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.keys-table tbody tr:not(.keys-group) th {
+	width: 40%;
+	font-weight: 400;
+}
+
+.keys-table td {
+	width: 30%;
+}
+
+.keys-table kbd {
+	display: inline-block;
+	margin: 0 0.6rem 0.4rem 0;
+	padding: 0.1rem 0.7rem;
+	font: inherit;
+	font-size: 1.3rem;
+	white-space: nowrap;
+	color: var(--color-text-primary);
+	background-color: var(--color-band);
+	border: 1px solid var(--color-border);
+	border-radius: 6px;
+}
+
+// The table sits on a grey band; keycaps stay white there.
+main > section:nth-of-type(even) .keys-table kbd {
+	background-color: #ffffff;
+}
+
+// The settings table: the same table with one column of choices.
+.settings-table td {
+	width: 60%;
+}
+
+.table-note {
+	max-width: 88rem;
+	margin: 0 auto 2.4rem;
+	font-size: 1.5rem;
+	color: var(--color-text-secondary);
+}
+
+// Phones: each row stacks its action over the two platforms, each named.
+@media (max-width: 768px) {
+	.keys-table thead {
+		display: none;
+	}
+
+	.keys-table tbody tr:not(.keys-group) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.4rem;
+		padding: 1.1rem 0;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.keys-table tbody tr:not(.keys-group) th,
+	.keys-table tbody td {
+		width: auto;
+		padding: 0;
+		border-bottom: 0;
+	}
+
+	.keys-table td::before {
+		content: attr(data-platform);
+		display: inline-block;
+		min-width: 11rem;
+		font-size: 1.2rem;
+		color: var(--color-text-secondary);
+	}
+
+	.settings-table tbody td {
+		color: var(--color-text-secondary);
+	}
+
+	.settings-table td::before {
+		content: none;
+	}
+
+	.keys-table .keys-group,
+	.keys-table .keys-group th {
+		display: block;
+	}
+}
+
+// The hero's download button and the web version to try without installing
+// beside it, as apple.com's pill buttons (filled blue, then outlined).
+.hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.2rem 1.6rem;
+	margin: 3.2rem 0 1.6rem;
+}
+
+// What the picked system's download is and needs, under the buttons once the
+// page knows the system.
+.hero-details {
+	margin: -0.6rem 0 1.6rem;
+	font-size: 1.3rem;
+	line-height: 1.6;
+	color: var(--color-text-secondary);
+}
+
+.hero-details[hidden] {
+	display: none;
+}
+
+.hero-download,
+.hero-try {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.8rem;
+	min-height: 44px;
+	padding: 1.1rem 2.1rem;
+	border: 1px solid transparent;
+	border-radius: 980px;
+	font-size: 1.7rem;
+	font-weight: 400;
+	line-height: 1.18;
+	letter-spacing: -0.022em;
+	text-decoration: none;
+	transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.hero-download {
+	color: #ffffff;
+	background-color: var(--color-button);
+}
+
+.hero-download:hover {
+	background-color: var(--color-button-hover);
+}
+
+.hero-download:active {
+	background-color: var(--color-button-active);
+}
+
+.hero-download-icon {
+	flex: 0 0 auto;
+	width: 1.7rem;
+	height: 1.7rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+// Marks a store page that opens in a new tab, as the web-version link does.
+.hero-download-external {
+	width: 1.4rem;
+	height: 1.4rem;
+	margin-left: 0.2rem;
 	fill: none;
 	stroke: currentColor;
 	stroke-width: 2.2;
@@ -860,16 +1278,51 @@ section {
 	stroke-linejoin: round;
 }
 
+.hero-download-external[hidden] {
+	display: none;
+}
+
+.hero-try {
+	color: var(--color-button-outline);
+	border-color: var(--color-button-outline);
+}
+
+.hero-try:hover {
+	color: #ffffff;
+	background-color: var(--color-button-outline);
+}
+
+.hero-try[hidden] {
+	display: none;
+}
+
+// "Other systems": a text link at the end of the details.
+.hero-other {
+	color: var(--color-secondary);
+	text-decoration: none;
+	text-underline-offset: 0.2em;
+}
+
+.hero-other:hover {
+	text-decoration: underline;
+}
+
 .button::-webkit-details-marker {
 	display: none;
 }
 
 .button:hover {
-	background-color: #0077ed;
+	background-color: var(--color-button-hover);
+}
+
+.button:active {
+	background-color: var(--color-button-active);
 }
 
 .button:focus-visible,
-.hero-action:focus-visible,
+.hero-download:focus-visible,
+.hero-try:focus-visible,
+.hero-other:focus-visible,
 .sponsor-close:focus-visible,
 .sponsor-method:focus-visible,
 .download-row:focus-visible {
@@ -1021,7 +1474,7 @@ section {
 }
 
 footer {
-	background: #f5f5f7;
+	background: var(--color-band);
 	border-top: 1px solid var(--color-border);
 	padding: 4rem 2rem;
 	text-align: center;
@@ -1141,23 +1594,11 @@ footer {
 		height: 554px;
 	}
 
-	.hero h1 {
-		font-size: 3.6rem;
-	}
-
-	.hero-logo {
-		width: 56px;
-		height: 56px;
-	}
-
-	.hero-subtitle {
-		font-size: 2rem;
-	}
 }
 
 @media (max-width: 768px) {
-	section {
-		padding: 8rem 2rem;
+	:root {
+		--section-space: 6.7rem;
 	}
 
 	.section-title {
@@ -1222,18 +1663,19 @@ footer {
 	}
 
 	.hero h1 {
-		font-size: 2.8rem;
-		margin-bottom: 2.8rem;
+		font-size: 2.2rem;
+		margin-bottom: 1.2rem;
 	}
 
 	.hero-logo {
-		width: 48px;
-		height: 48px;
+		width: 44px;
+		height: 44px;
+		border-radius: 10px;
 	}
 
 	.hero-subtitle {
-		font-size: 1.8rem;
-		margin-bottom: 5.6rem;
+		font-size: 2.8rem;
+		margin-bottom: 1.2rem;
 	}
 
 	.phone-preview {
@@ -1271,16 +1713,17 @@ footer {
 
 @media (max-width: 480px) {
 	.hero h1 {
-		font-size: 2.4rem;
+		font-size: 2rem;
 	}
 
 	.hero-logo {
 		width: 40px;
 		height: 40px;
+		border-radius: 9px;
 	}
 
 	.hero-subtitle {
-		font-size: 1.6rem;
+		font-size: 2.4rem;
 	}
 
 	.section-note {
