@@ -354,6 +354,7 @@ layout_store:
   copy: Copy share code
   copy_layout: Copy this layout
   copied: Copied
+  submitted: Submitted
   empty: No layouts shared yet.
 translate:
   title: TaigiKeyboard Translation Review Project

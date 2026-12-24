@@ -1,6 +1,6 @@
 {% comment %}
 One community layout's page (_plugins/layout_details.rb): its picture, and beside it the name, the
-contributor's GitHub account and the description, labelled as in the submission form
+contributor's GitHub account, the submission date and the description, labelled as in the submission form
 (_includes/layout.html), above the copy button. Every field of page.entry is contributor text: escape it.
 {% endcomment %}
 {% include locale.html %}
@@ -14,6 +14,8 @@ contributor's GitHub account and the description, labelled as in the submission 
 			<dd><h1 class="layout-store-name">{{ entry.title | escape }}</h1></dd>
 			<dt>GitHub</dt>
 			<dd><a href="https://github.com/{{ entry.contributor | url_encode }}" target="_blank" rel="noopener noreferrer">@{{ entry.contributor | escape }}</a></dd>
+			<dt>{{ translation.layout_store.submitted }}</dt>
+			<dd><time>{{ entry.submitted }}</time></dd>
 			<dt>{{ t.description }}</dt>
 			<dd>
 				{% for paragraph in entry.description %}
