@@ -11,7 +11,7 @@ contributor's GitHub account and the description, labelled as in the submission 
 	<div>
 		<dl class="layout-detail-fields">
 			<dt>{{ t.name }}</dt>
-			<dd><h1>{{ entry.title | escape }}</h1></dd>
+			<dd><h1 class="layout-store-name">{{ entry.title | escape }}</h1></dd>
 			<dt>GitHub</dt>
 			<dd><a href="https://github.com/{{ entry.contributor | url_encode }}" target="_blank" rel="noopener noreferrer">@{{ entry.contributor | escape }}</a></dd>
 			<dt>{{ t.description }}</dt>

@@ -93,6 +93,15 @@
 	}
 }
 
+// A name stays on one line: assets/layout-store.js shrinks one too long for its place, and one still
+// too long at the smallest size ends in an ellipsis.
+.layout-store-name {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
 // The whole card opens the layout's page; the copy button stays above the link.
 .layout-store-link::after {
 	content: "";
@@ -107,6 +116,11 @@
 }
 
 .layout-store-by {
+	flex: none;
+	max-width: 50%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 	font-size: 1.4rem;
 	color: var(--color-text-secondary);
 }
@@ -128,6 +142,7 @@
 	font: inherit;
 	font-size: 1.6rem;
 	font-weight: 500;
+	white-space: nowrap;
 	cursor: pointer;
 
 	&:focus-visible {
