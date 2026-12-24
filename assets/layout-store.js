@@ -110,6 +110,15 @@
 		}
 	}
 
+	// Shrinks a name to its place on one line, down to MIN_NAME_SIZE px.
+	var MIN_NAME_SIZE = 12;
+	function fitName(name) {
+		name.style.fontSize = '';
+		if (name.scrollWidth <= name.clientWidth) return;
+		var size = parseFloat(getComputedStyle(name).fontSize);
+		name.style.fontSize = Math.max(MIN_NAME_SIZE, Math.floor(size * name.clientWidth / name.scrollWidth)) + 'px';
+	}
+
 	var geometry = JSON.parse(document.getElementById('layout-store-geometry').textContent);
 	var strings = JSON.parse(document.getElementById('layout-store-strings').textContent);
 	// Copy buttons first: a preview that fails to draw never leaves them dead.
@@ -120,4 +129,9 @@
 		var rows = previewRows(geometry, JSON.parse(container.dataset.layout));
 		if (rows) drawPreview(container, rows);
 	});
+	function fitNames() {
+		document.querySelectorAll('.layout-store-name').forEach(fitName);
+	}
+	fitNames();
+	window.addEventListener('resize', fitNames);
 })();

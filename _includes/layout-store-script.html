@@ -1,0 +1,5 @@
+{% comment %}What assets/layout-store.js needs to draw the pictures and copy share codes; once per page, after them.{% endcomment %}
+<span id="layout-store-status" class="visually-hidden" role="status"></span>
+<script type="application/json" id="layout-store-geometry">{{ site.data.layout_geometry | jsonify | replace: "<", "\u003c" }}</script>
+<script type="application/json" id="layout-store-strings">{{ translation.layout_store | jsonify }}</script>
+<script src="{{ '/assets/layout-store.js' | relative_url }}" defer></script>
