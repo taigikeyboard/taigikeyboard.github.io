@@ -1,9 +1,8 @@
 {% comment %}
-One author's page (_plugins/layout_details.rb): the GitHub account and the gallery of its layouts.
+One author's page (_plugins/layout_details.rb): the name, linked to the GitHub account, and the gallery of its layouts.
 {% endcomment %}
 {% include locale.html %}
 <div class="translate-page layout-page">
-	<h1>@{{ page.author_login | escape }}</h1>
-	<p class="layout-author-account"><a href="https://github.com/{{ page.author_login | url_encode }}" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+	<h1><a href="https://github.com/{{ page.author_login | url_encode }}" target="_blank" rel="noopener noreferrer">@{{ page.author_login | escape }}</a></h1>
 	{% include layout-store.html entries=page.entries %}
 </div>
