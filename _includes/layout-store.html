@@ -1,18 +1,20 @@
 {% comment %}
-The layout store's gallery, on the layout page (_includes/layout.html): one keyboard picture per
-community layout (site.data.community_layouts, built by `make layouts-data` from taigikeyboard's
-docs/community-layouts/), its name, contributor and a button that copies its share code. A card opens
-the layout's own page (_plugins/layout_details.rb), which adds the description.
+The layout store's gallery, on the layout page (_includes/layout.html) and an author's page
+(_includes/layout-author.html): one keyboard picture per community layout, its name, contributor and a
+button that copies its share code. A card opens the layout's own page, its contributor the author's
+page (_plugins/layout_details.rb).
+Parameter: entries, records of site.data.community_layouts, which `make layouts-data` builds from
+taigikeyboard's docs/community-layouts/.
 Every field is contributor text: escape it. assets/layout-store.js draws the pictures and copies.
 {% endcomment %}
-{% if site.data.community_layouts.size > 0 %}
+{% if include.entries.size > 0 %}
 <div class="layout-store-grid">
-	{% for entry in site.data.community_layouts %}
+	{% for entry in include.entries %}
 	<article>
 		<div class="layout-store-preview" data-layout="{{ entry.layout | jsonify | escape }}" aria-hidden="true"></div>
 		<div class="layout-store-caption">
 			<h2 class="layout-store-name"><a class="layout-store-link" href="{{ home_path | append: 'layout/' | append: entry.number | append: '/' | relative_url }}">{{ entry.title | escape }}</a></h2>
-			<span class="layout-store-by">@{{ entry.contributor | escape }}</span>
+			<a class="layout-store-by" href="{{ home_path | append: 'layout/by/' | append: entry.contributor | append: '/' | relative_url }}">@{{ entry.contributor | escape }}</a>
 			{% include layout-store-copy.html entry=entry %}
 		</div>
 	</article>

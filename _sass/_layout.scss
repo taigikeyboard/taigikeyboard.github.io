@@ -129,7 +129,20 @@
 	text-overflow: ellipsis;
 	white-space: nowrap;
 	font-size: 1.4rem;
+}
+
+// The contributor opens the author's page, above the card's own link; muted beside the name.
+.layout-page .layout-store-grid .layout-store-caption .layout-store-by[href] {
+	position: relative;
+	z-index: 1;
+	font-weight: inherit;
 	color: var(--color-text-secondary);
+}
+
+// An author's page (_includes/layout-author.html): the GitHub account under the title.
+.layout-author-account {
+	margin-bottom: 2.4rem;
+	text-align: center;
 }
 
 .layout-store-copy {
