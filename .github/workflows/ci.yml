@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
       - name: Check layout edits
         # temporary: the pull request that adds the check has no base version of it; drop once merged
-        if: hashFiles('_base/tools/layouts/validate.mjs') != ''
+        if: github.event.pull_request.number != 67
         working-directory: _head
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

@@ -46,7 +46,8 @@ function showSignedIn(user) {
 
 function mark(name, code) {
   byId(`${name}-problem`).textContent = code ? strings[PROBLEMS[`${name}_${code}`] ?? PROBLEMS[code]] : '';
-  fields[name].toggleAttribute('aria-invalid', Boolean(code));
+  if (code) fields[name].setAttribute('aria-invalid', 'true');
+  else fields[name].removeAttribute('aria-invalid');
 }
 
 function showIssues(issues) {
@@ -66,8 +67,11 @@ function fillForm(id, values = {}) {
   byId('cancel').hidden = !id;
 }
 
-// An edit survives going to GitHub to sign in and back.
-const saveDraft = () => sessionStorage.setItem(DRAFT, JSON.stringify({ id: editing, ...Object.fromEntries(FIELDS.map((name) => [name, fields[name].value])) }));
+// What was typed survives going to GitHub to sign in and back.
+function saveDraft() {
+  const values = Object.fromEntries(FIELDS.map((name) => [name, fields[name].value]));
+  if (editing || Object.values(values).some(Boolean)) sessionStorage.setItem(DRAFT, JSON.stringify({ id: editing, ...values }));
+}
 function restoreDraft() {
   const draft = sessionStorage.getItem(DRAFT);
   sessionStorage.removeItem(DRAFT);
@@ -78,10 +82,7 @@ function restoreDraft() {
 
 function showError(error) {
   const { code, data } = error;
-  if (code === 'signed_out') {
-    if (editing) saveDraft();
-    showSignedIn(null);
-  }
+  if (code === 'signed_out') showSignedIn(null);
   if (code === 'invalid') showIssues(data.issues);
   else if (code === 'repeated') showIssues([{ field: 'code', code }]);
   else say(errorText(error));
@@ -153,7 +154,10 @@ form.addEventListener('submit', (event) => {
 });
 for (const name of FIELDS) fields[name].addEventListener('input', () => mark(name, null));
 byId('cancel').addEventListener('click', () => fillForm(null));
-byId('sign-in').addEventListener('click', () => signIn(`${root}#mine`));
+byId('sign-in').addEventListener('click', () => {
+  saveDraft();
+  signIn(`${root}#mine`);
+});
 byId('sign-out').addEventListener('click', async () => {
   // a failure leaves the session to expire on its own
   await call('POST', '/logout').catch(() => {});

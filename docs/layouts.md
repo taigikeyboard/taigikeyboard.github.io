@@ -28,8 +28,8 @@ edit / delete ────────────────────▶  /
 - **Who** — a contributor changes only their own layouts. The Worker checks it, and `tools/layouts/validate.mjs` checks it again in CI, from the base revision's code.
 - **What merges by itself** — an edit waits for the maintainer. A delete takes effect once `build` passes, which the ruleset `require-checks` requires. The Worker turns on auto-merge for `layout-delete/` branches only, and the check passes such a branch only when it is one commit deleting one layout of its author's. The Worker never merges anything itself.
 - **Limits** — five waiting edits per contributor, 100 in all, 20 pull requests per contributor in 24 hours, and a Cloudflare rate limit per account.
-- **Repeats** — an edit into a layout that is already on the site or waiting is refused.
-- **Stuck deletes** — one that conflicts, or that GitHub would not auto-merge, shows "Not deleted yet"; deleting again repairs it.
+- **Repeats** — an edit into a layout that is already on the site or waiting is refused. Of identical submissions the site shows the earliest. A layout that was deleted or edited into another may be submitted again.
+- **Stuck deletes** — one that conflicts, that GitHub would not auto-merge, or that is still open after 15 minutes (a failed check) shows "Not deleted yet"; deleting again makes a new commit on the current `main` and starts over.
 - **Credit** — the contributor is the commit author and named in `Co-authored-by`.
 
 Merge an edit at the commit you reviewed, since its contributor can send another at any time: `gh pr merge <number> --merge --match-head-commit <sha>`. To bring back a deleted layout, remove its file from `layout-edits/`.

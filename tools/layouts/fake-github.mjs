@@ -25,6 +25,8 @@ export function fakeGitHub(records, files = {}) {
     revoked: [],
     // what enablePullRequestAutoMerge answers with, when it fails
     autoMergeError: null,
+    // commits whose checks passed: GitHub refuses to turn auto-merge on there
+    checked: new Set(),
     refs,
     // a branch's files, and its newest commit
     files: (branch) => trees.get(commits.get(refs.get(branch)).tree),
@@ -47,7 +49,7 @@ export function fakeGitHub(records, files = {}) {
     },
   };
   const reply = (status, data) => new Response(data === undefined ? null : JSON.stringify(data), { status });
-  const target = (sha) => ({ target: { oid: sha, tree: { oid: commits.get(sha).tree } } });
+  const target = (sha) => ({ target: { oid: sha, committedDate: commits.get(sha).date, tree: { oid: commits.get(sha).tree } } });
   const read = (expression) => {
     const [sha, path] = expression.split(':');
     return trees.get(commits.get(sha).tree).get(path);
@@ -68,6 +70,7 @@ export function fakeGitHub(records, files = {}) {
       if (gh.autoMergeError) return { errors: [{ message: gh.autoMergeError }] };
       const pr = gh.pulls.find(({ nodeId }) => nodeId === variables.pullRequest);
       assert.equal(variables.head, refs.get(pr.branch), 'expectedHeadOid must be the head');
+      if (gh.checked.has(variables.head)) return { errors: [{ message: 'Pull request Pull request is in clean status' }] };
       pr.autoMerge = true;
       return { data: {} };
     }
@@ -141,7 +144,7 @@ export function fakeGitHub(records, files = {}) {
     }
     if (method === 'POST' && path === '/git/commits') {
       const sha = `c${commits.size}`;
-      commits.set(sha, body);
+      commits.set(sha, { ...body, date: new Date().toISOString() });
       return reply(201, { sha });
     }
     if (method === 'POST' && path === '/git/refs') {

@@ -126,7 +126,7 @@ test('the next edit joins the one that waits', async () => {
 });
 
 test('sending the layout as it is changes nothing', async () => {
-  assert.equal((await post('/edit', { id: '1494', name: '我 ê 齒盤', description: '說明\n\n第二段', code: shareCode(LAYOUT) })).error, 'unchanged');
+  assert.equal((await post('/edit', { id: '1494', name: '我 ê 齒盤', description: '說明\n第二段', code: shareCode(LAYOUT) })).error, 'unchanged');
 });
 
 test('what a contributor typed stays out of the pull request text', async () => {
@@ -255,6 +255,25 @@ test('a delete GitHub will not merge by itself shows as stuck, is never merged h
   gh.autoMergeError = null;
   assert.equal((await post('/delete', { id: '1494' })).state, 'deleting');
   assert.deepEqual([await states(), gh.pulls.length], [[['1494', 'deleting']], 1]);
+});
+
+test('a delete whose checks failed shows as stuck after a while, and asking again runs them anew', async () => {
+  await post('/delete', { id: '1494' });
+  const branch = 'layout-delete/583231/1494';
+  const first = gh.refs.get(branch);
+  gh.commit(branch).date = new Date(Date.now() - 16 * 60_000).toISOString();
+  assert.deepEqual(await states(), [['1494', 'stuck']]);
+  assert.equal((await post('/delete', { id: '1494' })).state, 'deleting');
+  assert.notEqual(gh.refs.get(branch), first);
+  assert.deepEqual([await states(), gh.pulls.length], [[['1494', 'deleting']], 1]);
+});
+
+test('a delete whose checks passed before auto-merge was on is repaired by a new commit', async () => {
+  gh.autoMergeError = 'try again';
+  await post('/delete', { id: '1494' });
+  gh.autoMergeError = null;
+  gh.checked.add(gh.refs.get('layout-delete/583231/1494'));
+  assert.equal((await post('/delete', { id: '1494' })).state, 'deleting');
 });
 
 test('a delete that conflicts is rebuilt on the current main', async () => {

@@ -69,7 +69,7 @@ export function validatePullRequest(root, base, head, mode, records) {
 }
 
 // The files' errors a pull request answers for: those of the files it changes, and a repeat of a layout
-// it changes. A bad file already on main never blocks everyone's next edit.
+// it changes. A bad file already on main stops the build itself (`make layouts-data`), naming that file.
 export const errorsOf = (errors, changed) => errors.filter(({ path, other }) => changed.includes(path) || changed.includes(other));
 
 function main() {
@@ -79,7 +79,7 @@ function main() {
   const mode = pullRequestMode({ author: env.PR_AUTHOR, association: env.PR_AUTHOR_ASSOCIATION, headRepo: env.PR_HEAD_REPO, repo: env.GITHUB_REPOSITORY, headRef: env.PR_HEAD_REF });
   const pr = validatePullRequest('.', values.base, values.head, mode, records);
   const tree = readEdits('.');
-  const files = errorsOf([...tree.errors, ...repeats(applyEdits(records, tree.edits))], pr.changed);
+  const files = errorsOf([...tree.errors, ...repeats(records, applyEdits(records, tree.edits))], pr.changed);
   const errors = [...files.map(({ path, text }) => `${path}: ${text}`), ...pr.errors];
   for (const error of errors) console.error(`::error::${error}`);
   console.log(`${mode} pull request: ${errors.length === 0 ? 'ok' : `${errors.length} errors`}`);

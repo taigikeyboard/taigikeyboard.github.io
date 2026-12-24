@@ -1,4 +1,4 @@
-import { editPath, EDITS_DIR, fromRecord, isLayoutId, issue, layoutIdentity, parseEditPath, prepareForm, readEdit, serializeEdit, withEdit } from '../../assets/layout-record.js';
+import { editPath, EDITS_DIR, fromRecord, isLayoutId, issue, layoutIdentity, parseEditPath, prepareForm, readEdit, serializeEdit, withEdit, withoutRepeats } from '../../assets/layout-record.js';
 import { api, GitHubError, graphql, installationToken } from './github.js';
 
 // Editing, deleting and listing a contributor's own layouts (docs/layouts.md). A layout is its first
@@ -15,6 +15,8 @@ const DAY = 24 * 3600_000;
 // open pull requests are read 100 to a page; past this many pages (fork spam) the Worker refuses to
 // work rather than miss one
 const MAX_PAGES = 3;
+// The checks take a minute or two. A delete still open after this long failed them, or GitHub dropped it.
+const DELETE_TIME = 15 * 60_000;
 
 const PULL_REQUESTS = `query PullRequests($owner: String!, $name: String!, $base: String!, $after: String) {
   repository(owner: $owner, name: $name) {
@@ -33,7 +35,7 @@ const PULL_REQUESTS = `query PullRequests($owner: String!, $name: String!, $base
         mergeable
         autoMergeRequest { enabledAt }
         commits { totalCount }
-        headRef { target { ... on Commit { oid tree { oid } } } }
+        headRef { target { ... on Commit { oid committedDate tree { oid } } } }
       }
     }
   }
@@ -111,7 +113,7 @@ class Repo {
 
   // → { base, layouts, open, recent }: main's tip and its layouts [{ id, entry, layout }]; this
   // Worker's open pull requests [{ kind, account, id, nodeId, number, url, branch, commits, head,
-  // autoMerge, conflicting, file }] with the layout as an edit would leave it as `file`; and its newest
+  // committedAt, autoMerge, conflicting, file }] with the layout as an edit would leave it as `file`; and its newest
   // ones of any state [{ account, createdAt }].
   async snapshot() {
     const open = [];
@@ -129,7 +131,7 @@ class Repo {
         const match = pr.isCrossRepository ? null : BRANCH_RE.exec(pr.headRefName);
         const head = commitOf(pr.headRef);
         if (!match || !head || !isLayoutId(match[3])) continue;
-        open.push({ kind: match[1], account: Number(match[2]), id: match[3], nodeId: pr.id, number: pr.number, url: pr.url, branch: pr.headRefName, commits: pr.commits.totalCount, head, autoMerge: pr.autoMergeRequest !== null, conflicting: pr.mergeable === 'CONFLICTING' });
+        open.push({ kind: match[1], account: Number(match[2]), id: match[3], nodeId: pr.id, number: pr.number, url: pr.url, branch: pr.headRefName, commits: pr.commits.totalCount, head, committedAt: Date.parse(pr.headRef.target.committedDate), autoMerge: pr.autoMergeRequest !== null, conflicting: pr.mergeable === 'CONFLICTING' });
       }
       if (!repository.open.pageInfo.hasNextPage) break;
       if (page === MAX_PAGES) throw new Error(`more than ${MAX_PAGES * 100} open pull requests; close some before submissions can resume`);
@@ -148,7 +150,7 @@ class Repo {
       const id = parseEditPath(`${EDITS_DIR}/${name}`);
       return id === null ? [] : [[id, readFile(id, object?.text)]];
     }));
-    const layouts = records.map((file) => withEdit(file, edits.get(file.id))).filter(Boolean);
+    const layouts = withoutRepeats(records.map((file) => withEdit(file, edits.get(file.id))).filter(Boolean));
     waiting.forEach((pr, i) => {
       const edit = readFile(pr.id, files.repository[`e${i}`]?.text);
       const file = layouts.find(({ id }) => id === pr.id);
@@ -199,8 +201,8 @@ class Repo {
   }
 
   // Lets a delete merge once the required checks pass → whether it will. Any refusal leaves the pull
-  // request open, listed as stuck, and deleting again comes back here. GitHub also refuses when no
-  // check is required ("clean status"): then nothing may merge by itself.
+  // request open, listed as stuck, and deleting again comes back here with a new commit. GitHub also
+  // refuses when no required check is outstanding ("clean status").
   async mergeWhenChecked({ nodeId, number }, head) {
     try {
       await this.query('AutoMerge', AUTO_MERGE, { pullRequest: nodeId, head });
@@ -270,7 +272,7 @@ function ownLayout({ layouts, open }, user, id) {
 }
 
 // A delete that will not merge by itself as it stands.
-const isStuck = ({ autoMerge, conflicting }) => !autoMerge || conflicting;
+const isStuck = ({ autoMerge, conflicting, committedAt }, now) => !autoMerge || conflicting || now - committedAt > DELETE_TIME;
 
 const answer = (id, state, pr) => ({ id, state, pullRequest: pr && { number: pr.number, url: pr.url } });
 
@@ -300,27 +302,25 @@ export async function editLayout(env, user, body, now = Date.now()) {
 }
 
 // A delete that is on its way is left alone, so asking again starts no new checks. One that got stuck
-// is repaired: rebuilt on the current main if it conflicts, and auto-merge asked for again. A waiting
-// edit is closed after the delete exists, so a failure in between loses nothing.
+// is rebuilt on the current main, whatever stopped it: a new commit runs the checks again, and GitHub
+// turns auto-merge on only while they are outstanding. A waiting edit is closed after the delete
+// exists, so a failure in between loses nothing.
 export async function deleteLayout(env, user, body, now = Date.now()) {
   const id = readId(body);
   const repo = await openRepo(env);
   const state = await repo.snapshot();
   const { submission, deletion } = ownLayout(state, user, id);
   let pr = deletion;
-  let merging = deletion !== null && !isStuck(deletion);
+  let merging = deletion !== null && !isStuck(deletion, now);
   if (!merging) {
     const branch = `${DELETE}/${user.id}/${id}`;
     const title = `Delete layout ${id}`;
-    let head = deletion?.head.oid;
-    if (!deletion) {
-      checkDailyCap(env, user, state, now);
-      head = await repo.commit(state.base, id, serializeEdit(null), title, user);
+    if (!deletion) checkDailyCap(env, user, state, now);
+    const head = await repo.commit(state.base, id, serializeEdit(null), title, user);
+    if (deletion) await repo.moveBranch(branch, head, true);
+    else {
       await repo.putBranch(branch, head);
       pr = await repo.openPullRequest(branch, title, user);
-    } else if (deletion.conflicting) {
-      head = await repo.commit(state.base, id, serializeEdit(null), title, user);
-      await repo.moveBranch(branch, head, true);
     }
     merging = (deletion?.autoMerge ?? false) || (await repo.mergeWhenChecked(pr, head));
   }
@@ -340,14 +340,14 @@ export async function withdraw(env, user, body) {
 // The contributor's own layouts, newest first: [{ id, state, entry, pullRequest }], `state` being
 // published, edited (an edit waiting; `entry` is the edit), deleting, or stuck (a delete that needs
 // asking for again).
-export async function listOwn(env, user) {
+export async function listOwn(env, user, now = Date.now()) {
   const state = await (await openRepo(env)).snapshot();
   return state.layouts
     .filter(({ entry }) => entry.contributor_id === user.id)
     .sort((a, b) => Number(b.id) - Number(a.id))
     .map(({ id, entry }) => {
       const { submission, deletion } = ownLayout(state, user, id);
-      if (deletion) return { ...answer(id, isStuck(deletion) ? 'stuck' : 'deleting', deletion), entry };
+      if (deletion) return { ...answer(id, isStuck(deletion, now) ? 'stuck' : 'deleting', deletion), entry };
       return { ...answer(id, submission ? 'edited' : 'published', submission), entry: submission?.file?.entry ?? entry };
     });
 }

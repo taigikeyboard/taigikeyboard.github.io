@@ -1,7 +1,8 @@
 name: Dependabot auto-merge
 
 # Squash-merges Dependabot patch and minor updates once the required checks pass, then
-# redeploys. .github/dependabot.yml adds weekly grouped updates of the actions.
+# redeploys. .github/dependabot.yml adds weekly grouped updates of the actions. npm (worker/) is left to
+# the maintainer: the check of the Worker's bundle, ci.yml job `worker`, is not a required one.
 # pull_request, not pull_request_target: GitHub blocks pull_request_target by
 # default on public repos since 2026-12-02 (runs end in startup_failure). Dependabot PRs
 # may still raise GITHUB_TOKEN to the job permissions below.
@@ -22,6 +23,7 @@ jobs:
     if: >-
       github.event.pull_request.user.login == 'dependabot[bot]' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
+      !startsWith(github.event.pull_request.head.ref, 'dependabot/npm_and_yarn/') &&
       !github.event.pull_request.draft
     runs-on: ubuntu-latest
     permissions:

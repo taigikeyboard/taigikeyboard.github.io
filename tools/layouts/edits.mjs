@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { editPath, EDITS_DIR, fromRecord, layoutIdentity, parseEditPath, readEdit, withEdit } from '../../assets/layout-record.js';
+import { editPath, EDITS_DIR, fromRecord, layoutIdentity, parseEditPath, readEdit, withEdit, withoutRepeats } from '../../assets/layout-record.js';
 
 // layout-edits/ under `root` → { edits: Map of layout id to readEdit's, errors: [{ path, text }] }.
 export function readEdits(root) {
@@ -12,7 +12,7 @@ export function readEdits(root) {
   const errors = [];
   const folder = join(root, EDITS_DIR);
   for (const file of existsSync(folder) ? readdirSync(folder) : []) {
-    if (file === 'README.md') continue;
+    if (file === 'README.md' || file === '.DS_Store') continue;
     const path = `${EDITS_DIR}/${file}`;
     const id = parseEditPath(path);
     if (id === null) {
@@ -26,24 +26,29 @@ export function readEdits(root) {
   return { edits, errors };
 }
 
-// Every layout as the site shows it: [{ id, entry, layout }], in the records' order (newest first).
+// Every layout that is not deleted, repeats included: [{ id, entry, layout }], in the records' order (newest first).
 export const applyEdits = (records, edits) => records.map(fromRecord).map((file) => withEdit(file, edits.get(file.id))).filter(Boolean);
 
-// Two edited layouts that are the same → [{ path, text, other }], for the newer one.
-export function repeats(files) {
+// Layouts an edit made the same as another → [{ path, text, other }], for the newer one. Two that were
+// submitted the same are nobody's edit: the site shows the earlier one.
+export function repeats(records, files) {
+  const submitted = new Map(records.map(({ number, layout }) => [String(number), layoutIdentity(layout)]));
   const seen = new Map();
   return files.toReversed().flatMap(({ id, layout }) => {
     const identity = layoutIdentity(layout);
     const first = seen.get(identity);
     if (first === undefined) seen.set(identity, id);
-    return first === undefined ? [] : [{ path: editPath(id), text: `the same layout as ${first}`, other: editPath(first) }];
+    return first === undefined || (submitted.get(id) === identity && submitted.get(first) === identity) ? [] : [{ path: editPath(id), text: `the same layout as ${first}`, other: editPath(first) }];
   });
 }
+
+// JSON that Jekyll, which reads it as YAML, takes too: YAML refuses these characters unescaped.
+export const toData = (value) => JSON.stringify(value).replace(/[\x7f-\x9f\ufffe\uffff]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`);
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [records, output] = process.argv.slice(2);
   const { edits, errors } = readEdits('.');
   if (errors.length > 0) throw new Error(errors.map(({ path, text }) => `${path}: ${text}`).join('\n'));
-  const layouts = applyEdits(JSON.parse(readFileSync(records, 'utf8')), edits).map(({ id, entry, layout }) => ({ number: Number(id), ...entry, description: entry.description.split(/\n+/), layout }));
-  writeFileSync(output, JSON.stringify(layouts));
+  const layouts = withoutRepeats(applyEdits(JSON.parse(readFileSync(records, 'utf8')), edits)).map(({ id, entry, layout }) => ({ number: Number(id), ...entry, description: entry.description.split(/\n+/), layout }));
+  writeFileSync(output, toData(layouts));
 }

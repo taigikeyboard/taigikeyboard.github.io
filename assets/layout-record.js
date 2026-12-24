@@ -16,7 +16,8 @@ const GOODTAIGI_PREFIX = 'taigi-goodtaigi:';
 
 // Each base's character keys below its digit row, per script, and the function keys of its rows:
 // the counts of taigikeyboard's tools/layouts/geometry/base-geometry.json, which
-// tools/layouts/record.test.mjs compares with this table. Both apps refuse a layout with other counts or other function keys.
+// tools/layouts/record.test.mjs compares with this table. Both apps refuse a layout with other counts
+// or other function keys.
 const ROMANIZATION_ROWS = [['shift', 'backspace'], ['numeric', 'emoji', 'space', 'translate', 'return']];
 export const BASES = Object.freeze({
   phahTaigi: { keys: { tl: 27, poj: 27 }, functionRows: ROMANIZATION_ROWS },
@@ -95,6 +96,13 @@ export function layoutIdentity(layout) {
   );
 }
 
+// Of identical layouts only the earliest submission is shown. `files` is newest first, as is the result.
+export function withoutRepeats(files) {
+  const seen = new Set();
+  const isFirst = ({ layout }) => seen.size < seen.add(layoutIdentity(layout)).size;
+  return files.toReversed().filter(isFirst).reverse();
+}
+
 function textIssue(value, field) {
   if (typeof value !== 'string' || value === '') return issue(field, 'empty');
   if (Array.from(value).length > LIMITS[field]) return issue(field, 'too_long', { max: LIMITS[field] });
@@ -158,7 +166,7 @@ export const fromRecord = (record) => ({
   id: String(record.number),
   entry: {
     name: record.title,
-    description: record.description.join('\n\n'),
+    description: record.description.join('\n'),
     code: record.code,
     contributor: record.contributor,
     contributor_id: record.contributorId,

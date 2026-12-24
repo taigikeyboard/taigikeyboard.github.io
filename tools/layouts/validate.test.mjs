@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { serializeEdit } from '../../assets/layout-record.js';
-import { applyEdits, readEdits, repeats } from './edits.mjs';
+import { applyEdits, readEdits, repeats, toData } from './edits.mjs';
 import { formOf, LAYOUT, recordOf, shareCode } from './fixtures.mjs';
 import { errorsOf, pullRequestMode, validatePullRequest } from './validate.mjs';
 
@@ -117,7 +117,18 @@ test('an edit that repeats another layout, a stray file and a broken one are fou
   const { root } = repository(t, { 'layout-edits/9.json': serializeEdit(formOf(1, { code: seven })), 'layout-edits/notes.txt': 'x', 'layout-edits/1.json': '{}' });
   const { edits, errors } = readEdits(root);
   assert.ok(errors.some(({ path }) => path === 'layout-edits/notes.txt') && errors.some(({ path }) => path === 'layout-edits/1.json'));
-  assert.deepEqual(repeats(applyEdits(RECORDS, edits)), [{ path: 'layout-edits/9.json', text: 'the same layout as 7', other: 'layout-edits/7.json' }]);
+  assert.deepEqual(repeats(RECORDS, applyEdits(RECORDS, edits)), [{ path: 'layout-edits/9.json', text: 'the same layout as 7', other: 'layout-edits/7.json' }]);
+});
+
+test('two layouts submitted the same block neither contributor\'s next edit', () => {
+  const records = [recordOf({ number: 2 }), recordOf({ number: 1 })];
+  assert.deepEqual(repeats(records, applyEdits(records, new Map())), []);
+});
+
+test('the data holds no character YAML refuses', () => {
+  const value = { keys: ['a\x80b', '\x7f', '\uffff', '𪜶ㆠ'] };
+  assert.match(toData(value), /^[^\x7f-\x9f\uffff]*$/);
+  assert.deepEqual(JSON.parse(toData(value)), value);
 });
 
 test('a pull request answers only for the files it changes', () => {

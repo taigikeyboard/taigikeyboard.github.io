@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { BASES, editPath, fromRecord, layoutIdentity, parseEditPath, prepareForm, readEdit, readShareCode, serializeEdit, withEdit } from '../../assets/layout-record.js';
+import { BASES, editPath, fromRecord, layoutIdentity, parseEditPath, prepareForm, readEdit, readShareCode, serializeEdit, withEdit, withoutRepeats } from '../../assets/layout-record.js';
 import { formOf, KEYS, LAYOUT, recordOf, shareCode } from './fixtures.mjs';
 
 const codes = (body) => prepareForm({ name: 'n', description: 'd', code: shareCode(LAYOUT), ...body }).issues.map(({ field, code }) => `${field}: ${code}`);
@@ -77,6 +77,12 @@ test('an edit changes the text and the layout, never whose it is or when it was 
   assert.equal(withEdit(file, readEdit(serializeEdit(null))), null);
   const { id, entry, layout } = withEdit(file, readEdit(serializeEdit(formOf(1))));
   assert.deepEqual([id, entry, layout.name], ['1494', { ...formOf(1), contributor: 'octocat', contributor_id: 583231, submitted: '2026-12-24' }, 'n1']);
+});
+
+test('of identical layouts the earliest is shown, and the next one once that is deleted', () => {
+  const files = [3, 2, 1].map((number) => fromRecord(recordOf({ number, ...(number === 2 && { layout: { ...LAYOUT, name: 'two' } }) })));
+  assert.deepEqual(withoutRepeats(files).map(({ id }) => id), ['2', '1']);
+  assert.deepEqual(withoutRepeats(files.slice(0, 2)).map(({ id }) => id), ['3', '2']);
 });
 
 test("the bases match the key geometry of taigikeyboard's apps", () => {
