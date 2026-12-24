@@ -15,7 +15,7 @@ contributor's GitHub account, the submission date and the description, labelled 
 			<dt>GitHub</dt>
 			<dd><a href="https://github.com/{{ entry.contributor | url_encode }}" target="_blank" rel="noopener noreferrer">@{{ entry.contributor | escape }}</a></dd>
 			<dt>{{ translation.layout_store.submitted }}</dt>
-			<dd><time>{{ entry.submitted }}</time></dd>
+			<dd><time>{{ entry.submitted | escape }}</time></dd>
 			<dt>{{ t.description }}</dt>
 			<dd>
 				{% for paragraph in entry.description %}

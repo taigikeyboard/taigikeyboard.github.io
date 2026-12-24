@@ -109,6 +109,17 @@
 .layout-page .layout-store-grid h2 .layout-store-link[href] {
 	color: inherit;
 	font-weight: inherit;
+
+	// The focus ring goes around the card: the name's own box clips it.
+	&:focus-visible {
+		outline: none;
+
+		&::after {
+			outline: 2px solid var(--color-secondary);
+			outline-offset: 4px;
+			border-radius: 8px;
+		}
+	}
 }
 
 .layout-store-by {
