@@ -1,14 +1,24 @@
 {% comment %}
-Layout page body: the layout store (_includes/layout-store.html), then the submission form.
-assets/layout.js checks the three fields and opens taigikeyboard's
-.github/ISSUE_TEMPLATE/layout.yml with them prefilled; the issue becomes a record in
-docs/community-layouts/ there (.github/workflows/layout-submission.yml).
+Layout page body: the layout store (_includes/layout-store.html), the signed-in contributor's own
+layouts, then the submission form, which also edits one of those. assets/layout.js runs both
+(docs/layouts.md).
 {% endcomment %}
 {% include locale.html %}
 {% assign t = translation.layout %}
 <div class="translate-page layout-page">
 	<h1>{{ t.title }}</h1>
 	{% include layout-store.html entries=site.data.community_layouts %}
+
+	<h2 class="layout-share-heading">{{ t.own }}</h2>
+	{% comment %}Both parts start hidden: assets/layout.js shows one once it knows who is signed in.{% endcomment %}
+	<div id="layout-account" class="layout-account">
+		<div id="layout-signed-out" class="translate-actions layout-sign-in" hidden><button type="button" id="layout-sign-in" class="translate-confirm">{{ t.sign_in }}</button></div>
+		<div id="layout-signed-in" hidden>
+			<p class="layout-account-who"><span id="layout-who"></span><button type="button" id="layout-sign-out" class="translate-suggest">{{ t.sign_out }}</button></p>
+			<ul id="layout-own-list" class="layout-own"></ul>
+		</div>
+		<p id="layout-account-status" class="layout-status" role="status"></p>
+	</div>
 
 	<h2 id="share" class="layout-share-heading">{{ t.share }}</h2>
 	<p class="translate-notice" role="note">
@@ -31,9 +41,10 @@ docs/community-layouts/ there (.github/workflows/layout-submission.yml).
 		<p id="layout-description-problem" class="translate-problem" role="alert"></p>
 
 		<div class="translate-actions">
-			<button type="submit" class="translate-confirm">{{ t.submit }}</button>
+			<button type="button" id="layout-cancel" class="translate-cancel" hidden>{{ site.data.layout_actions.cancel }}</button>
+			<button type="submit" class="translate-confirm">{{ site.data.layout_actions.submit }}</button>
 		</div>
 	</form>
 </div>
-<script type="application/json" id="layout-strings">{{ t | jsonify }}</script>
-<script src="{{ '/assets/layout.js' | relative_url }}" defer></script>
+{% include layout-own-data.html %}
+<script type="module" src="{{ '/assets/layout.js' | relative_url }}"></script>

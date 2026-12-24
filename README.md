@@ -20,8 +20,9 @@ Visit `http://localhost:4000` to preview the site.
 The layout store (`/layout/`) reads its layouts and keyboard geometry from a
 taigikeyboard checkout: `make serve` and `make build` generate them into `_data/`
 from `../taigikeyboard` (another path: `TAIGIKEYBOARD=<path>`), and `make test`
-checks the store's keyboard previews against it. Plain `jekyll serve` shows an
-empty store.
+runs its tests. Plain `jekyll serve` shows an empty store. How contributors edit and
+delete their layouts: [`docs/layouts.md`](docs/layouts.md); `make layouts-preview`
+runs that on this machine with a fake GitHub (Node 24 or later).
 
 ## Configuration
 

@@ -319,9 +319,13 @@ layout:
   code_hint: "アプリのレイアウト画面で配列カードの「共有」をタップし、taigi-layout:v1. で始まるテキストをコピーしてください。"
   name: 配列名
   description: 説明
-  submit: 送信
+  sign_in: GitHub でログイン
+  sign_out: ログアウト
+  own: 自分の配列
   error_empty: この欄が空です。
   error_code: "共有コードが見つかりません。共有コードは taigi-layout:v1. で始まります。"
+  error_goodtaigi: "GoodTaigi の配列はここでは共有できません。"
+  error_broken: "共有コードが不完全です。もう一度コピーしてください。"
   error_name_long: 配列名が 40 文字を超えています。
   error_description_long: 説明が 1,000 文字を超えています。
   error_line: 配列名は 1 行で入力してください。

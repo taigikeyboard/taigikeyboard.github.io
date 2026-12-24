@@ -1,4 +1,4 @@
-.PHONY: serve start build clean install webp webp-all webp-svg check-cwebp check-webp-tools layouts-data test
+.PHONY: serve start build clean install webp webp-all webp-svg check-cwebp check-webp-tools layouts-data layouts-preview test
 
 # The taigikeyboard checkout the layout store page reads: its community layout records and the
 # custom-layout geometry (taigikeyboard docs/architecture/custom-layouts-roadmap.md § Layout store).
@@ -16,14 +16,20 @@ clean:
 	bundle exec jekyll clean
 	rm -rf .sass-cache
 
-# Generated, not committed: the store index and the base geometry, into _data/ for the /layout/ pages.
+# Generated, not committed: the first submissions (the Worker reads them from the site), those with
+# layout-edits/ applied, and the base geometry, for the /layout/ pages.
 layouts-data:
-	python3 $(TAIGIKEYBOARD)/tools/layouts/build_index.py _data/community_layouts.json
+	python3 $(TAIGIKEYBOARD)/tools/layouts/build_index.py layout/records.json
+	node tools/layouts/edits.mjs layout/records.json _data/community_layouts.json
 	cp $(TAIGIKEYBOARD)/tools/layouts/geometry/base-geometry.json _data/layout_geometry.json
 
-# The store preview's key rows against taigikeyboard's preview fixture.
+# The whole site at http://127.0.0.1:8000/layout/, with the layout Worker against a fake GitHub.
+layouts-preview: layouts-data
+	node tools/layouts/preview.mjs
+
+# The layout pages' scripts, checks and Worker; the key geometry against taigikeyboard's.
 test:
-	TAIGIKEYBOARD=$(TAIGIKEYBOARD) node --test tools/layout-store.test.mjs
+	TAIGIKEYBOARD=$(TAIGIKEYBOARD) node --test 'tools/layouts/*.test.mjs'
 
 install:
 	bundle install

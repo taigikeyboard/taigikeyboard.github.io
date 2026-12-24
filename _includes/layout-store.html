@@ -13,7 +13,7 @@ Every field is contributor text: escape it. assets/layout-store.js draws the pic
 	<article>
 		<div class="layout-store-preview" data-layout="{{ entry.layout | jsonify | escape }}" aria-hidden="true"></div>
 		<div class="layout-store-caption">
-			<h2 class="layout-store-name"><a class="layout-store-link" href="{{ home_path | append: 'layout/' | append: entry.number | append: '/' | relative_url }}">{{ entry.title | escape }}</a></h2>
+			<h2 class="layout-store-name"><a class="layout-store-link" href="{{ home_path | append: 'layout/' | append: entry.number | append: '/' | relative_url }}">{{ entry.name | escape }}</a></h2>
 			<a class="layout-store-by" href="{{ home_path | append: 'layout/by/' | append: entry.contributor | append: '/' | relative_url }}">@{{ entry.contributor | escape }}</a>
 			{% include layout-store-copy.html entry=entry %}
 		</div>

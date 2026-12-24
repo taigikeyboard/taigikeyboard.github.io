@@ -1,7 +1,8 @@
 {% comment %}
 One community layout's page (_plugins/layout_details.rb): its picture, and beside it the name, the
 contributor (a link to the author's page), the submission date and the description, labelled as in the submission form
-(_includes/layout.html), above the copy button. Every field of page.entry is contributor text: escape it.
+(_includes/layout.html), above the copy button and, for its
+contributor once signed in, the buttons that edit and delete it (assets/layout-detail.js). Every field of page.entry is contributor text: escape it.
 {% endcomment %}
 {% include locale.html %}
 {% assign entry = page.entry %}
@@ -11,7 +12,7 @@ contributor (a link to the author's page), the submission date and the descripti
 	<div>
 		<dl class="layout-detail-fields">
 			<dt>{{ t.name }}</dt>
-			<dd><h1 class="layout-store-name">{{ entry.title | escape }}</h1></dd>
+			<dd><h1 class="layout-store-name">{{ entry.name | escape }}</h1></dd>
 			<dt>{{ translation.layout_store.author }}</dt>
 			<dd><a href="{{ home_path | append: 'layout/by/' | append: entry.contributor | append: '/' | relative_url }}">@{{ entry.contributor | escape }}</a></dd>
 			<dt>{{ translation.layout_store.submitted }}</dt>
@@ -24,6 +25,10 @@ contributor (a link to the author's page), the submission date and the descripti
 			</dd>
 		</dl>
 		{% include layout-store-copy.html entry=entry wide=true %}
+		<div id="layout-owner" class="layout-owner" data-id="{{ entry.number }}" data-account="{{ entry.contributor_id }}" hidden></div>
+		<p id="layout-owner-status" class="translate-problem" role="alert"></p>
 	</div>
 </article>
 {% include layout-store-script.html %}
+{% include layout-own-data.html %}
+<script type="module" src="{{ '/assets/layout-detail.js' | relative_url }}"></script>

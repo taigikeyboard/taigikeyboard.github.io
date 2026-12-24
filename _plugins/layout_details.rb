@@ -26,7 +26,7 @@ class LayoutDetails < Jekyll::Generator
 
   def detail(site, store, entry)
     page(site, store, Integer(entry["number"]).to_s, "layout-detail.html",
-         "title" => entry["title"], "description" => entry["description"].join(" "), "entry" => entry)
+         "title" => entry["name"], "description" => entry["description"].join(" "), "entry" => entry)
   end
 
   def author(site, store, login, entries)

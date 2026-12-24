@@ -89,6 +89,9 @@ side_projects:
     link: https://taigikeyboard.tw/taigi-converter/
     icon: web-logo.svg
 
+# The Worker behind the layout pages' sign-in, edit and delete (worker/, docs/layouts.md).
+layout_worker: https://layout-api.taigikeyboard.tw
+
 # =============================================================================
 # Social & Contact
 # =============================================================================
@@ -122,6 +125,9 @@ exclude:
   - .bundle
   - planning.md
   - tools
+  - docs
+  - layout-edits
+  - worker
 
 collections:
   pages:

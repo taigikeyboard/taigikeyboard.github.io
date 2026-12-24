@@ -1,6 +1,6 @@
 // Layout store: draws each community layout's keyboard from its record and the base geometry
 // (taigikeyboard tools/layouts/geometry/), and copies a layout's share code. previewRows is also loaded by
-// tools/layout-store.test.mjs, which checks it against taigikeyboard's preview fixture.
+// tools/layouts/store.test.mjs, which checks it against taigikeyboard's preview fixture.
 (function () {
 	'use strict';
 

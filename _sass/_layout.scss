@@ -45,6 +45,7 @@
 .layout-page {
 	.translate-notice,
 	.layout-form,
+	.layout-account,
 	.layout-share-heading {
 		max-width: 60rem;
 		margin-left: auto;
@@ -312,4 +313,82 @@
 
 .layout-store-empty {
 	color: var(--color-text-secondary);
+}
+
+// The contributor's own layouts: a sign-in button, or who is signed in and the list. The height is the
+// button's, before either is shown.
+.layout-account {
+	min-height: 7rem;
+}
+
+.layout-account-who {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1.2rem;
+	font-size: 1.7rem;
+}
+
+.layout-sign-in {
+	display: flex;
+	justify-content: center;
+}
+
+.layout-account [hidden],
+.layout-owner[hidden] {
+	display: none;
+}
+
+.layout-own li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem 1.6rem;
+	padding: 1.2rem 0;
+	border-bottom: 1px solid var(--color-border);
+	font-size: 1.7rem;
+	list-style: none;
+}
+
+.layout-own-name {
+	flex: 1 1 12rem;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.layout-own-actions {
+	display: flex;
+	align-items: baseline;
+	gap: 1.6rem;
+	margin-left: auto;
+
+	button:disabled {
+		opacity: 0.4;
+		cursor: default;
+		text-decoration: none;
+	}
+}
+
+.layout-own-state {
+	flex: none;
+	font-size: 1.4rem;
+	color: var(--color-text-secondary);
+}
+
+.layout-status {
+	min-height: 1.5em;
+	font-size: 1.5rem;
+	color: var(--color-text-secondary);
+}
+
+// The contributor's buttons on a layout's page; the height is theirs before they are drawn.
+.layout-owner {
+	min-height: 2.4rem;
+	margin-top: 1.6rem;
+
+	.layout-own-actions {
+		margin-left: 0;
+	}
 }
