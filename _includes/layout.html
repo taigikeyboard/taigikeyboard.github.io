@@ -8,7 +8,7 @@ docs/community-layouts/ there (.github/workflows/layout-submission.yml).
 {% assign t = translation.layout %}
 <div class="translate-page layout-page">
 	<h1>{{ t.title }}</h1>
-	{% include layout-store.html %}
+	{% include layout-store.html entries=site.data.community_layouts %}
 
 	<h2 id="share" class="layout-share-heading">{{ t.share }}</h2>
 	<p class="translate-notice" role="note">
