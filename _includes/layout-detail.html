@@ -12,7 +12,7 @@ contributor's GitHub account, the submission date and the description, labelled 
 		<dl class="layout-detail-fields">
 			<dt>{{ t.name }}</dt>
 			<dd><h1 class="layout-store-name">{{ entry.title | escape }}</h1></dd>
-			<dt>GitHub</dt>
+			<dt>{{ translation.layout_store.author }}</dt>
 			<dd><a href="https://github.com/{{ entry.contributor | url_encode }}" target="_blank" rel="noopener noreferrer">@{{ entry.contributor | escape }}</a></dd>
 			<dt>{{ translation.layout_store.submitted }}</dt>
 			<dd><time>{{ entry.submitted | escape }}</time></dd>

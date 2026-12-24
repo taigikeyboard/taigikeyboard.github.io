@@ -354,6 +354,7 @@ layout_store:
   copy: Copy share code
   copy_layout: Copy this layout
   copied: Copied
+  author: Author
   submitted: Date
   empty: No layouts shared yet.
 translate:

@@ -331,6 +331,7 @@ layout_store:
   copy: 共有コードをコピー
   copy_layout: この配列をコピー
   copied: コピーしました
+  author: 作者
   submitted: 日付
   empty: まだ共有された配列はありません。
 translate:
