@@ -331,7 +331,7 @@ layout_store:
   copy: 共有コードをコピー
   copy_layout: この配列をコピー
   copied: コピーしました
-  submitted: 投稿日
+  submitted: 日付
   empty: まだ共有された配列はありません。
 translate:
   title: 台語齒盤 翻訳校正プロジェクト
