@@ -342,9 +342,13 @@ layout:
   code_hint: "In the app's Layout tab, tap Share on the layout card and copy the text starting with taigi-layout:v1."
   name: Layout name
   description: Description
-  submit: Submit
+  sign_in: Sign in with GitHub
+  sign_out: Sign out
+  own: Your layouts
   error_empty: This field is empty.
   error_code: "No share code found. A share code starts with taigi-layout:v1."
+  error_goodtaigi: "GoodTaigi layouts cannot be shared here."
+  error_broken: "The share code is incomplete. Please copy it again."
   error_name_long: The name is longer than 40 characters.
   error_description_long: The description is longer than 1,000 characters.
   error_line: The name must be one line.

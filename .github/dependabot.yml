@@ -10,3 +10,8 @@ updates:
       minor-and-patch:
         applies-to: version-updates
         update-types: [minor, patch]
+  # wrangler, the only package there; it deploys the layout Worker and is no part of it.
+  - package-ecosystem: npm
+    directory: /worker
+    schedule:
+      interval: monthly

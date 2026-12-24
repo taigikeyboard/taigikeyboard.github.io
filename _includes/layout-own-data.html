@@ -1,0 +1,3 @@
+{% comment %}What assets/layout-own.js needs on a page: its text, the Worker's address and this language's gallery page.{% endcomment %}
+<script type="application/json" id="layout-strings">{{ translation.layout | jsonify }}</script>
+<script type="application/json" id="layout-actions" data-worker="{{ site.layout_worker }}" data-root="{{ home_path | append: 'layout/' | relative_url }}">{{ site.data.layout_actions | jsonify }}</script>

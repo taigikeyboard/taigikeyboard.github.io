@@ -1,0 +1,15 @@
+# Submitting, editing and deleting a layout: English in every language until the maintainer has worded
+# the others (then they move into _data/locales/). `error_*` are the Worker's refusals (worker/src/).
+submit: Submit
+cancel: Cancel
+editing: Edit layout
+edit: Edit
+delete: Delete
+withdraw: Withdraw edit
+stuck: Not deleted yet
+sent: Sent. It will be published after review.
+error_repeated: This layout has already been shared.
+error_unchanged: Nothing was changed.
+error_cap_contributor: Several of your layouts are still in review. Please submit again once they are reviewed.
+error_signed_out: Your sign-in has expired. Please sign in again.
+error_try_later: Could not send right now. Please try again later.

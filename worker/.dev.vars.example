@@ -1,0 +1,6 @@
+# Copy to .dev.vars for `npm run dev --prefix worker`. Never commit .dev.vars.
+GITHUB_CLIENT_SECRET=
+# PKCS#8 PEM on one line with \n escapes: openssl pkcs8 -topk8 -nocrypt -in app.pem | awk 'NF {printf "%s\\n", $0}'
+GITHUB_APP_PRIVATE_KEY=
+# Any long random string: openssl rand -base64 48
+SESSION_KEY=

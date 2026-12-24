@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import test from 'node:test';
 
-const { previewRows } = createRequire(import.meta.url)('../assets/layout-store.js');
+const { previewRows } = createRequire(import.meta.url)('../../assets/layout-store.js');
 const geometryDir = join(process.env.TAIGIKEYBOARD ?? '../taigikeyboard', 'tools/layouts/geometry');
 const read = (name) => JSON.parse(readFileSync(join(geometryDir, name), 'utf8'));
 const geometry = read('base-geometry.json');

@@ -14,7 +14,7 @@ jobs:
         with:
           persist-credentials: false
       # The layout store reads taigikeyboard's community layout records and custom-layout geometry
-      # (public repository, no token): the store index and geometry go into _data/ (make layouts-data).
+      # (public repository, no token); make layouts-data applies layout-edits/ to them.
       - name: Checkout taigikeyboard layout data
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -24,9 +24,41 @@ jobs:
           sparse-checkout: |
             tools/layouts
             docs/community-layouts
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      # Who may change layout-edits/ (docs/layouts.md), judged by the base revision's code before any of
+      # the pull request's own runs: a contributor's delete merges by itself once this job passes.
+      - name: Checkout the base revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: _base
+          persist-credentials: false
+      - name: Checkout the pull request's own commits
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: _head
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check layout edits
+        # temporary: the pull request that adds the check has no base version of it; drop once merged
+        if: hashFiles('_base/tools/layouts/validate.mjs') != ''
+        working-directory: _head
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_AUTHOR_ASSOCIATION: ${{ github.event.pull_request.author_association }}
+          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          python3 ../_taigikeyboard/tools/layouts/build_index.py "$RUNNER_TEMP/records.json"
+          node ../_base/tools/layouts/validate.mjs --records "$RUNNER_TEMP/records.json" --base "$BASE_SHA" --head "$HEAD_SHA"
       - name: Build layout store data
         run: make layouts-data TAIGIKEYBOARD=_taigikeyboard
-      - name: Check layout store previews
+      - name: Test the layout pages and Worker
         run: make test TAIGIKEYBOARD=_taigikeyboard
       - name: Install WebP tools
         run: sudo apt-get update && sudo apt-get install --yes webp
@@ -40,3 +72,22 @@ jobs:
         run: make webp-all && bundle exec jekyll build
         env:
           JEKYLL_ENV: production
+
+  # The layout Worker's bundle: a wrangler update that breaks it fails here, not at the next deploy.
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - run: npm ci
+      - run: npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker"

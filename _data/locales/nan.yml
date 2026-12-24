@@ -319,9 +319,13 @@ layout:
   code_hint: "佇 App 的佈局頁，揤佈局卡片的「分享」，khóo-phih taigi-layout:v1. 起頭的文字。"
   name: 佈局名稱
   description: 說明
-  submit: 送出
+  sign_in: 登入 GitHub
+  sign_out: 登出
+  own: 你的齒盤
   error_empty: 這格是空的。
   error_code: "揣無分享碼，分享碼是 taigi-layout:v1. 起頭。"
+  error_goodtaigi: "遮袂使分享 GoodTaigi 的佈局。"
+  error_broken: "分享碼無完整，請閣 khóo-phih 一擺。"
   error_name_long: 名稱傷長，上濟 40 字。
   error_description_long: 說明傷長，上濟 1,000 字。
   error_line: 名稱袂使換逝。
