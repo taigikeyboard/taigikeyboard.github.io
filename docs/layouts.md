@@ -32,7 +32,7 @@ edit / delete ────────────────────▶  /
 - **Stuck deletes** — one that conflicts, that GitHub would not auto-merge, or that is still open after 15 minutes (a failed check) shows "Not deleted yet"; deleting again makes a new commit on the current `main` and starts over.
 - **Credit** — the contributor is the commit author and named in `Co-authored-by`.
 
-Merge an edit at the commit you reviewed, since its contributor can send another at any time: `gh pr merge <number> --merge --match-head-commit <sha>`. To bring back a deleted layout, remove its file from `layout-edits/`.
+Rerun `build` before merging an edit that has waited: a layout published since may be the same, and the later of the two would drop off the site. Merge at the commit you reviewed, since its contributor can send another at any time: `gh pr merge <number> --merge --match-head-commit <sha>`. To bring back a deleted layout, remove its file from `layout-edits/`.
 
 The buttons and messages for submitting, editing and deleting are in English in every language for now (`_data/layout_actions.yml`).
 

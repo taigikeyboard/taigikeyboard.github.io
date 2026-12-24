@@ -49,6 +49,9 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [records, output] = process.argv.slice(2);
   const { edits, errors } = readEdits('.');
   if (errors.length > 0) throw new Error(errors.map(({ path, text }) => `${path}: ${text}`).join('\n'));
-  const layouts = withoutRepeats(applyEdits(JSON.parse(readFileSync(records, 'utf8')), edits)).map(({ id, entry, layout }) => ({ number: Number(id), ...entry, description: entry.description.split(/\n+/), layout }));
+  const all = applyEdits(JSON.parse(readFileSync(records, 'utf8')), edits);
+  const shown = withoutRepeats(all);
+  for (const { id } of all.filter((file) => !shown.includes(file))) console.warn(`layout ${id} left out: the same as an earlier one`);
+  const layouts = shown.map(({ id, entry, layout }) => ({ number: Number(id), ...entry, description: entry.description.split(/\n+/), layout }));
   writeFileSync(output, toData(layouts));
 }

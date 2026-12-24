@@ -72,11 +72,13 @@ function saveDraft() {
   const values = Object.fromEntries(FIELDS.map((name) => [name, fields[name].value]));
   if (editing || Object.values(values).some(Boolean)) sessionStorage.setItem(DRAFT, JSON.stringify({ id: editing, ...values }));
 }
-function restoreDraft() {
+function restoreDraft(signedIn) {
   const draft = sessionStorage.getItem(DRAFT);
-  sessionStorage.removeItem(DRAFT);
   if (!draft) return;
   const { id, ...values } = JSON.parse(draft);
+  // only an edit needs signing in
+  if (id && !signedIn) return;
+  sessionStorage.removeItem(DRAFT);
   fillForm(id, values);
 }
 
@@ -175,7 +177,7 @@ if (user) {
   }
 }
 showSignedIn(user);
-if (user) restoreDraft();
+restoreDraft(Boolean(user));
 if (location.hash === '#mine') show(byId('account'));
 // arriving from a layout's page (layout-detail.js) to edit it
 const asked = layouts.find(({ id, state }) => editAddress(id).endsWith(`/${location.hash}`) && state !== 'deleting' && state !== 'stuck');
